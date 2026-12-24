@@ -1,0 +1,38 @@
+{
+ "seed": 0,
+ "synthetic": [],
+ "ksdd2": [
+  {
+   "test index": 42,
+   "defect pixels": 5529,
+   "maps": [
+    "GN-RX N=0",
+    "GN-RX N=246"
+   ]
+  },
+  {
+   "test index": 56,
+   "defect pixels": 1564,
+   "maps": [
+    "GN-RX N=0",
+    "GN-RX N=246"
+   ]
+  },
+  {
+   "test index": 68,
+   "defect pixels": 2321,
+   "maps": [
+    "GN-RX N=0",
+    "GN-RX N=246"
+   ]
+  },
+  {
+   "test index": 0,
+   "defect pixels": 0,
+   "maps": [
+    "GN-RX N=0",
+    "GN-RX N=246"
+   ]
+  }
+ ]
+}

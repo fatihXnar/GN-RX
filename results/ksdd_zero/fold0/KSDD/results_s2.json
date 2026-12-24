@@ -1,0 +1,46 @@
+{
+ "Baseline: PaDiM 0%": {
+  "AUPRC": 0.1428715329004603,
+  "AUROC": 0.953138943326304,
+  "image AP (max)": 0.5342229578098647,
+  "image AP (top256)": 0.5256039497200824,
+  "image AUROC (max)": 0.8922127255460589,
+  "fit seconds": 0.6011688709259033,
+  "inference s per image": 0.001404041714138455,
+  "parameters": 2782784,
+  "net size": [
+   560,
+   224
+  ]
+ },
+ "Baseline: PaDiM shared 0%": {
+  "AUPRC": 0.030076066528645532,
+  "AUROC": 0.9163477795072001,
+  "image AP (max)": 0.2529942854809193,
+  "image AP (top256)": 0.2651356425522593,
+  "image AUROC (max)": 0.731718898385565,
+  "fit seconds": 0.6011688709259033,
+  "inference s per image": 0.0011867823424162689,
+  "parameters": 2782784,
+  "net size": [
+   560,
+   224
+  ]
+ },
+ "Baseline: PatchCore 0%": {
+  "AUPRC": 0.10930558776646018,
+  "AUROC": 0.9586312121001551,
+  "image AP (max)": 0.5977145380426194,
+  "image AP (top256)": 0.6022092717040199,
+  "image AUROC (max)": 0.9240265906932573,
+  "fit seconds": 25.54195284843445,
+  "inference s per image": 0.004252160037005389,
+  "parameters": 24862528,
+  "bank": 16384,
+  "training images": 230,
+  "net size": [
+   560,
+   224
+  ]
+ }
+}

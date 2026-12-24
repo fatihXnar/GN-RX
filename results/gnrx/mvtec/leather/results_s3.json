@@ -1,0 +1,116 @@
+{
+ "chance": 0.006484493147581816,
+ "GN-RX+SYN (3 levels) w8 d4 EM RX trim0.9 imap-auto ref-headg top256 head-c pyr4 dil clean 420 epochs 0%": {
+  "AUPRC": 0.5612747415544698,
+  "AUROC": 0.9473974798481032,
+  "per kind": {},
+  "validation AUPRC": NaN,
+  "validation per kind": {},
+  "parameters": 19168,
+  "steps": 11602,
+  "epochs": 420.0,
+  "train seconds": 312.68000507354736,
+  "inference ms per crop": 0.9801233968427104,
+  "a": 20.763164520263672,
+  "t": 2.0353124141693115,
+  "model": "gnrx",
+  "rx": "em",
+  "trim": 0.9,
+  "em steps": 1,
+  "ridge": "joint",
+  "lam_r": 0.1,
+  "L_R every 500 steps": [
+   1.2209,
+   0.4944,
+   0.4272,
+   0.4758,
+   0.4447,
+   0.4385,
+   0.393,
+   0.4633,
+   0.4766,
+   0.4974,
+   0.4479,
+   0.4026,
+   0.3949,
+   0.4248,
+   0.4356,
+   0.4241,
+   0.4264,
+   0.3915,
+   0.4342,
+   0.3699,
+   0.4239,
+   0.3904,
+   0.3787,
+   0.4464
+  ],
+  "device": "cuda",
+  "torch": "2.15.0+cu132",
+  "packed": 2,
+  "area rho": 0.1,
+  "area hinge active share": {
+   "all steps": 0.04147991725564558,
+   "last fifth": 0.04051724137931034
+  },
+  "ridge value": 0.03,
+  "head mode": "center",
+  "head std": 0.0,
+  "a max": 0.0,
+  "head bound": 0.0,
+  "backbone": "none",
+  "backbone dim": 16,
+  "backbone stage": 3,
+  "backbone frozen parameters": 0,
+  "d": 4,
+  "head lr": 0.001,
+  "act": "gelu",
+  "sin per level": 0,
+  "gate": 0.0,
+  "crop": 0,
+  "head bias": -0.06490185856819153,
+  "numeric": {
+   "nonfinite scores": 0,
+   "nonfinite steps": 0,
+   "cond max": 482.74346050730173,
+   "cond bound": 501.0,
+   "cond bound counts phi": true,
+   "logit min": -80.47441864013672,
+   "logit max": 108.31478881835938,
+   "flagged clean": 4.673004150390625e-05,
+   "flagged clean max": 0.00018310546875,
+   "clean crops over half flagged": 0,
+   "f64 max logit diff": 0.008324481368944703,
+   "f64 AUPRC diff": 3.379899203848069e-06,
+   "stress": {
+    "constant": {
+     "finite": true,
+     "flagged": 0.0
+    },
+    "nearly constant": {
+     "finite": true,
+     "flagged": 0.9721527099609375
+    },
+    "saturated": {
+     "finite": true,
+     "flagged": 0.007495880126953125
+    },
+    "spike": {
+     "finite": true,
+     "flagged": 0.013946533203125
+    },
+    "raw scale": {
+     "finite": true,
+     "flagged": 0.00428009033203125
+    }
+   },
+   "gate": true,
+   "gate fails": []
+  },
+  "score seconds": {
+   "scores": 0.47,
+   "numerical checks": 0.4,
+   "extra tests": 0.0
+  }
+ }
+}

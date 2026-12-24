@@ -1,0 +1,140 @@
+{
+ "torch": "2.15.0+cu132",
+ "results": [
+  {
+   "input": "256 x 256",
+   "model": "PaDiM",
+   "device": "NVIDIA GeForce RTX 5090",
+   "parameters": 2782784,
+   "ms per image": 1.8177709996234626
+  },
+  {
+   "input": "256 x 256",
+   "model": "PatchCore",
+   "device": "NVIDIA GeForce RTX 5090",
+   "parameters": 24862528,
+   "ms per image": 4.875107000116259
+  },
+  {
+   "input": "KolektorSDD2",
+   "model": "PaDiM",
+   "device": "NVIDIA GeForce RTX 5090",
+   "parameters": 2782784,
+   "ms per image": 1.8374310003127903
+  },
+  {
+   "input": "KolektorSDD2",
+   "model": "PatchCore",
+   "device": "NVIDIA GeForce RTX 5090",
+   "parameters": 24862528,
+   "ms per image": 6.161814000224695
+  },
+  {
+   "input": "256 x 256",
+   "model": "EfficientAD-S",
+   "device": "NVIDIA GeForce RTX 5090",
+   "parameters": 8057856,
+   "ms per image": 2.118297999841161
+  },
+  {
+   "input": "KolektorSDD2",
+   "model": "EfficientAD-S, resized",
+   "device": "NVIDIA GeForce RTX 5090",
+   "parameters": 8057856,
+   "ms per image": 2.124871000414714
+  },
+  {
+   "input": "KolektorSDD2",
+   "model": "EfficientAD-S, tiles",
+   "device": "NVIDIA GeForce RTX 5090",
+   "parameters": 8057856,
+   "ms per image": 4.365080999559723
+  },
+  {
+   "input": "256 x 256",
+   "model": "GN-RX",
+   "device": "NVIDIA GeForce RTX 5090",
+   "parameters": 19168,
+   "ms per image": 0.9393979999003932
+  },
+  {
+   "input": "KolektorSDD2",
+   "model": "GN-RX",
+   "device": "NVIDIA GeForce RTX 5090",
+   "parameters": 19168,
+   "ms per image": 1.2811779999174178
+  },
+  {
+   "input": "256 x 256",
+   "model": "PaDiM",
+   "device": "CPU, 1 thread",
+   "parameters": 2782784,
+   "ms per image": 61.67741999961436,
+   "GFLOP": 2.872776704
+  },
+  {
+   "input": "256 x 256",
+   "model": "PatchCore",
+   "device": "CPU, 1 thread",
+   "parameters": 24862528,
+   "ms per image": 542.9225900035817,
+   "GFLOP": 18.378264576
+  },
+  {
+   "input": "KolektorSDD2",
+   "model": "PaDiM",
+   "device": "CPU, 1 thread",
+   "parameters": 2782784,
+   "ms per image": 171.1053200007882,
+   "GFLOP": 8.20793344
+  },
+  {
+   "input": "KolektorSDD2",
+   "model": "PatchCore",
+   "device": "CPU, 1 thread",
+   "parameters": 24862528,
+   "ms per image": 1522.7296500001103,
+   "GFLOP": 52.50932736
+  },
+  {
+   "input": "256 x 256",
+   "model": "EfficientAD-S",
+   "device": "CPU, 1 thread",
+   "parameters": 8057856,
+   "ms per image": 818.6996200005524,
+   "GFLOP": 75.8945792
+  },
+  {
+   "input": "KolektorSDD2",
+   "model": "EfficientAD-S, resized",
+   "device": "CPU, 1 thread",
+   "parameters": 8057856,
+   "ms per image": 818.8057399995159,
+   "GFLOP": 75.8945792
+  },
+  {
+   "input": "KolektorSDD2",
+   "model": "EfficientAD-S, tiles",
+   "device": "CPU, 1 thread",
+   "parameters": 8057856,
+   "ms per image": 2469.7541799978353,
+   "GFLOP": 227.6837376
+  },
+  {
+   "input": "256 x 256",
+   "model": "GN-RX",
+   "device": "CPU, 1 thread",
+   "parameters": 19168,
+   "ms per image": 48.1549600022845,
+   "GFLOP": 0.69301318
+  },
+  {
+   "input": "KolektorSDD2",
+   "model": "GN-RX",
+   "device": "CPU, 1 thread",
+   "parameters": 19168,
+   "ms per image": 149.57014999818057,
+   "GFLOP": 1.761133308
+  }
+ ]
+}

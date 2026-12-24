@@ -1,0 +1,148 @@
+{
+ "chance": 0.002907323418185115,
+ "GN-RX (3 levels) w8 d4 EM RX trim0.9 imap-auto ref-headg seg0 mixed1 top256 head-c pyr4 dil 200 epochs 100%": {
+  "AUPRC": 0.5368579297631711,
+  "AUROC": 0.9312439710471722,
+  "per kind": {},
+  "validation AUPRC": 0.5403190234530618,
+  "validation per kind": {},
+  "parameters": 19168,
+  "steps": 12300,
+  "epochs": 200.0,
+  "train seconds": 499.3702292442322,
+  "inference ms per crop": 1.1256743237316846,
+  "a": 1.0723305940628052,
+  "t": 1.6071120500564575,
+  "model": "gnrx",
+  "rx": "em",
+  "trim": 0.9,
+  "em steps": 1,
+  "ridge": "joint",
+  "lam_r": 0.1,
+  "L_R every 500 steps": [
+   1.0853,
+   1.1221,
+   0.8138,
+   0.8519,
+   1.0312,
+   0.9118,
+   0.8365,
+   0.7741,
+   1.5838,
+   0.8063,
+   1.0232,
+   0.7496,
+   0.7467,
+   0.7276,
+   0.7149,
+   0.7651,
+   0.7791,
+   0.9586,
+   0.8176,
+   0.7916,
+   0.7711,
+   0.9204,
+   0.8819,
+   0.8076,
+   0.7375
+  ],
+  "device": "cuda",
+  "torch": "2.15.0+cu132",
+  "image AP": 0.9292739804595936,
+  "validation image AP": 1.0,
+  "image top-k": 256,
+  "image AP max": 0.9178678367049066,
+  "validation image AP max": 1.0,
+  "image AP top16": 0.9213615953241476,
+  "validation image AP top16": 1.0,
+  "validation image AP by k": {
+   "1": 1.0,
+   "4": 1.0,
+   "16": 1.0,
+   "64": 1.0,
+   "256": 1.0,
+   "1024": 0.9790695415695415
+  },
+  "validation image AP by rule": {
+   "top k16": 1.0,
+   "top k256": 1.0,
+   "top-median k16": 0.3998864199807822,
+   "top-median k256": 0.47206582007164455,
+   "top-z k16": 0.5487484451418523,
+   "top-z k256": 0.7089759734303078
+  },
+  "image AP by k": {
+   "1": 0.9178678367049066,
+   "4": 0.9178124460025953,
+   "16": 0.9213615953241476,
+   "64": 0.924053808539087,
+   "256": 0.9292739804595936,
+   "1024": 0.9260424825795872
+  },
+  "packed": 2,
+  "area rho": 0.1,
+  "area hinge active share": {
+   "all steps": 0.0027642276422764228,
+   "last fifth": 0.0
+  },
+  "ridge value": 0.03,
+  "head mode": "center",
+  "head std": 0.0,
+  "a max": 0.0,
+  "head bound": 0.0,
+  "backbone": "none",
+  "backbone dim": 16,
+  "backbone stage": 3,
+  "backbone frozen parameters": 0,
+  "d": 4,
+  "head lr": 0.001,
+  "act": "gelu",
+  "sin per level": 0,
+  "gate": 0.0,
+  "crop": 0,
+  "head bias": -0.022081853821873665,
+  "numeric": {
+   "nonfinite scores": 0,
+   "nonfinite steps": 0,
+   "cond max": 384.88433671062825,
+   "cond bound": 501.0,
+   "cond bound counts phi": true,
+   "logit min": -257.1791076660156,
+   "logit max": 17.583175659179688,
+   "flagged clean": 7.795129931764677e-05,
+   "flagged clean max": 0.007128456141799688,
+   "clean crops over half flagged": 0,
+   "f64 max logit diff": 0.03538588454117075,
+   "f64 AUPRC diff": 0.0,
+   "stress": {
+    "constant": {
+     "finite": true,
+     "flagged": 0.0
+    },
+    "nearly constant": {
+     "finite": true,
+     "flagged": 0.06446812301874161
+    },
+    "saturated": {
+     "finite": true,
+     "flagged": 0.0
+    },
+    "spike": {
+     "finite": true,
+     "flagged": 0.00010800691234180704
+    },
+    "raw scale": {
+     "finite": true,
+     "flagged": 0.0
+    }
+   },
+   "gate": true,
+   "gate fails": []
+  },
+  "score seconds": {
+   "scores": 6.27,
+   "numerical checks": 3.43,
+   "extra tests": 0.0
+  }
+ }
+}

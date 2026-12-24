@@ -1,0 +1,44 @@
+{
+ "chance": 0.07037979364395142,
+ "Baseline: PaDiM 0%": {
+  "AUPRC": 0.36636082829260136,
+  "AUROC": 0.9159662646507208,
+  "per kind": {},
+  "parameters": 2782784,
+  "train seconds": 0.15362095832824707,
+  "inference ms per crop": 0.23803140363122663,
+  "device": "cuda",
+  "steps": 3000,
+  "training crops": 207,
+  "training data": "all unlabeled crops (with anomalies)",
+  "note": "ResNet-18 ImageNet weights, no training (refit in about 1 s, nothing saved)"
+ },
+ "Baseline: PaDiM shared 0%": {
+  "AUPRC": 0.29284895034945796,
+  "AUROC": 0.8609384694892195,
+  "per kind": {},
+  "parameters": 2782784,
+  "train seconds": 0.15362095832824707,
+  "inference ms per crop": 0.2125185779017261,
+  "device": "cuda",
+  "steps": 3000,
+  "training crops": 207,
+  "training data": "all unlabeled crops (with anomalies)",
+  "note": "ResNet-18 ImageNet weights, no training (refit in about 1 s, nothing saved)"
+ },
+ "Baseline: PatchCore 0%": {
+  "AUPRC": 0.5955291197865913,
+  "AUROC": 0.9546806308893097,
+  "per kind": {},
+  "parameters": 24862528,
+  "train seconds": 7.859471797943115,
+  "inference ms per crop": 1.1700340825268347,
+  "device": "cuda",
+  "steps": 3000,
+  "training crops": 207,
+  "training data": "all unlabeled crops (with anomalies)",
+  "memory bank patches": 16229,
+  "coreset": "10%, at most 16384",
+  "note": "Wide-ResNet-50-2 ImageNet weights, no training, nothing saved"
+ }
+}

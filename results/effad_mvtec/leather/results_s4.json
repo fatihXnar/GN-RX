@@ -1,0 +1,14 @@
+{
+ "Baseline: EfficientAD-S 0%": {
+  "AUPRC": 0.613821136658126,
+  "AUROC": 0.9752086978767761,
+  "AUPRO": 0.9850569067301409,
+  "image AUROC": 1.0,
+  "train seconds": 844.6189413070679,
+  "inference s per image": 0.0014243712190721855,
+  "parameters": 8057856,
+  "steps": 70000,
+  "penalty images": "DTD",
+  "input": "resized to 256 x 256"
+ }
+}

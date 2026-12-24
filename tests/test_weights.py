@@ -1,0 +1,32 @@
+"""Saved weights rebuild the same model (cnrx/weights.py). No data needed."""
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "scripts"))
+
+import torch
+
+import train_cnrx as TC
+import train_fair as TF
+from cnrx.weights import load_model, save_weights, weight_path
+
+
+def test_roundtrip(tmp_path):
+    x = torch.randn(2, 3, 40, 56)
+    torch.manual_seed(0)
+    m = TC.CNRX(3, 3)
+    with torch.no_grad():
+        m.update_reference(m.phi(x), torch.ones(2, 40 * 56)); m.b.fill_(2.0)
+    m.eval()
+    p = save_weights(weight_path(tmp_path, "Asphalt", "CN-RX (3 levels) 10%", 1), "CNRX", {"in_channels": 3, "levels": 3},
+                     {"model": m})
+    assert p.name == "CN-RX_3_levels_10_s1.pt"
+    with torch.no_grad():
+        assert torch.equal(m(x)[0], load_model(p)(x)[0])
+    for kind in ("PW", "UN"):
+        n = TF.build(kind, 3).eval()
+        q = save_weights(tmp_path / f"{kind}.pt", kind, {"in_channels": 3}, {"model": n})
+        x8 = torch.randn(2, 3, 64, 64)
+        with torch.no_grad():
+            assert torch.equal(n(x8)[0], load_model(q)(x8)[0])

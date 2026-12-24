@@ -1,0 +1,650 @@
+{
+ "N_0_r1": {
+  "fold 0": {
+   "pixel AUPRC": 0.02096220146419127,
+   "image AP": 0.9511107220666044,
+   "image AP (largest pixel score)": 0.6638637156714111,
+   "test images": 135,
+   "defective test images": 18
+  },
+  "fold 1": {
+   "pixel AUPRC": 0.0005718785269762638,
+   "image AP": 0.9357954284630929,
+   "image AP (largest pixel score)": 0.5907734299855881,
+   "test images": 136,
+   "defective test images": 18
+  },
+  "fold 2": {
+   "pixel AUPRC": 0.00454214500902778,
+   "image AP": 0.8841089466089467,
+   "image AP (largest pixel score)": 0.4832444581429579,
+   "test images": 128,
+   "defective test images": 16
+  },
+  "pooled": {
+   "pixel AUPRC": 0.006239283350482617,
+   "image AP": 0.9204185641345944,
+   "image AP (largest pixel score)": 0.5295839455966873,
+   "test images": 399,
+   "defective test images": 52
+  },
+  "mean over folds": {
+   "pixel AUPRC": 0.008692075000065103,
+   "image AP": 0.9236716990462147,
+   "image AP (largest pixel score)": 0.5792938679333189
+  },
+  "parameters": 15637213
+ },
+ "N_5_r1": {
+  "fold 0": {
+   "pixel AUPRC": 0.3768767577085424,
+   "image AP": 0.9879227053140096,
+   "image AP (largest pixel score)": 0.9619952659426343,
+   "test images": 135,
+   "defective test images": 18
+  },
+  "fold 1": {
+   "pixel AUPRC": 0.0007768268832911038,
+   "image AP": 0.3142388890840292,
+   "image AP (largest pixel score)": 0.2140356998917517,
+   "test images": 136,
+   "defective test images": 18
+  },
+  "fold 2": {
+   "pixel AUPRC": 0.41021380749643893,
+   "image AP": 0.9882506127450981,
+   "image AP (largest pixel score)": 0.9882506127450981,
+   "test images": 128,
+   "defective test images": 16
+  },
+  "pooled": {
+   "pixel AUPRC": 0.25260494087094687,
+   "image AP": 0.7991586851091645,
+   "image AP (largest pixel score)": 0.6867956190666026,
+   "test images": 399,
+   "defective test images": 52
+  },
+  "mean over folds": {
+   "pixel AUPRC": 0.26262246402942413,
+   "image AP": 0.763470735714379,
+   "image AP (largest pixel score)": 0.7214271928598279
+  },
+  "parameters": 15637213
+ },
+ "N_10_r1": {
+  "fold 0": {
+   "pixel AUPRC": 0.45893400992750205,
+   "image AP": 1.0,
+   "image AP (largest pixel score)": 0.9809141249092229,
+   "test images": 135,
+   "defective test images": 18
+  },
+  "fold 1": {
+   "pixel AUPRC": 0.4805425626287011,
+   "image AP": 1.0,
+   "image AP (largest pixel score)": 1.0,
+   "test images": 136,
+   "defective test images": 18
+  },
+  "fold 2": {
+   "pixel AUPRC": 0.44525953455722433,
+   "image AP": 0.9829545454545454,
+   "image AP (largest pixel score)": 0.9901315789473684,
+   "test images": 128,
+   "defective test images": 16
+  },
+  "pooled": {
+   "pixel AUPRC": 0.4592983831516222,
+   "image AP": 0.9930692595076158,
+   "image AP (largest pixel score)": 0.9846311612458977,
+   "test images": 399,
+   "defective test images": 52
+  },
+  "mean over folds": {
+   "pixel AUPRC": 0.46157870237114246,
+   "image AP": 0.9943181818181818,
+   "image AP (largest pixel score)": 0.990348567952197
+  },
+  "parameters": 15637213
+ },
+ "N_15_r1": {
+  "fold 0": {
+   "pixel AUPRC": 0.5765897015253153,
+   "image AP": 1.0,
+   "image AP (largest pixel score)": 0.975303945614833,
+   "test images": 135,
+   "defective test images": 18
+  },
+  "fold 1": {
+   "pixel AUPRC": 0.4659045265669948,
+   "image AP": 0.9657210401891253,
+   "image AP (largest pixel score)": 0.9567783094098883,
+   "test images": 136,
+   "defective test images": 18
+  },
+  "fold 2": {
+   "pixel AUPRC": 0.48811447785857953,
+   "image AP": 0.9428052866716308,
+   "image AP (largest pixel score)": 0.9393101092896176,
+   "test images": 128,
+   "defective test images": 16
+  },
+  "pooled": {
+   "pixel AUPRC": 0.5122544254013388,
+   "image AP": 0.9688594580056704,
+   "image AP (largest pixel score)": 0.9579709261684181,
+   "test images": 399,
+   "defective test images": 52
+  },
+  "mean over folds": {
+   "pixel AUPRC": 0.5102029019836299,
+   "image AP": 0.969508775620252,
+   "image AP (largest pixel score)": 0.9571307881047796
+  },
+  "parameters": 15637213
+ },
+ "N_20_r1": {
+  "fold 0": {
+   "pixel AUPRC": 0.5341577765456385,
+   "image AP": 1.0,
+   "image AP (largest pixel score)": 0.9656238109346983,
+   "test images": 135,
+   "defective test images": 18
+  },
+  "fold 1": {
+   "pixel AUPRC": 0.5252773712652896,
+   "image AP": 0.9970760233918128,
+   "image AP (largest pixel score)": 0.9691358024691358,
+   "test images": 136,
+   "defective test images": 18
+  },
+  "fold 2": {
+   "pixel AUPRC": 0.5452038525903282,
+   "image AP": 0.9625,
+   "image AP (largest pixel score)": 0.9475,
+   "test images": 128,
+   "defective test images": 16
+  },
+  "pooled": {
+   "pixel AUPRC": 0.5330730386121074,
+   "image AP": 0.9828576837193681,
+   "image AP (largest pixel score)": 0.962415397715327,
+   "test images": 399,
+   "defective test images": 52
+  },
+  "mean over folds": {
+   "pixel AUPRC": 0.5348796668004188,
+   "image AP": 0.9865253411306042,
+   "image AP (largest pixel score)": 0.9607532044679447
+  },
+  "parameters": 15637213
+ },
+ "N_33_r1": {
+  "fold 0": {
+   "pixel AUPRC": 0.5878527512383392,
+   "image AP": 1.0,
+   "image AP (largest pixel score)": 1.0,
+   "test images": 135,
+   "defective test images": 18
+  },
+  "fold 1": {
+   "pixel AUPRC": 0.5845390928991846,
+   "image AP": 1.0,
+   "image AP (largest pixel score)": 0.9944444444444445,
+   "test images": 136,
+   "defective test images": 18
+  },
+  "fold 2": {
+   "pixel AUPRC": 0.5527418450216424,
+   "image AP": 0.985702614379085,
+   "image AP (largest pixel score)": 0.9930555555555556,
+   "test images": 128,
+   "defective test images": 16
+  },
+  "pooled": {
+   "pixel AUPRC": 0.5744045918619844,
+   "image AP": 0.9958564124809064,
+   "image AP (largest pixel score)": 0.9899755291677903,
+   "test images": 399,
+   "defective test images": 52
+  },
+  "mean over folds": {
+   "pixel AUPRC": 0.5750445630530554,
+   "image AP": 0.9952342047930284,
+   "image AP (largest pixel score)": 0.9958333333333332
+  },
+  "parameters": 15637213
+ },
+ "N_0_r2": {
+  "fold 0": {
+   "pixel AUPRC": 0.002840610609272579,
+   "image AP": 0.9686618507051942,
+   "image AP (largest pixel score)": 0.5456465957501621,
+   "test images": 135,
+   "defective test images": 18
+  },
+  "fold 1": {
+   "pixel AUPRC": 0.0010381209943783726,
+   "image AP": 0.9129761986379632,
+   "image AP (largest pixel score)": 0.3660909677759214,
+   "test images": 136,
+   "defective test images": 18
+  },
+  "fold 2": {
+   "pixel AUPRC": 0.0007325586975940816,
+   "image AP": 0.8981813524590164,
+   "image AP (largest pixel score)": 0.25488538356818413,
+   "test images": 128,
+   "defective test images": 16
+  },
+  "pooled": {
+   "pixel AUPRC": 0.0015017364019555674,
+   "image AP": 0.9292491542079868,
+   "image AP (largest pixel score)": 0.36928453469481337,
+   "test images": 399,
+   "defective test images": 52
+  },
+  "mean over folds": {
+   "pixel AUPRC": 0.0015370967670816776,
+   "image AP": 0.9266064672673912,
+   "image AP (largest pixel score)": 0.3888743156980892
+  },
+  "parameters": 15637213
+ },
+ "N_5_r2": {
+  "fold 0": {
+   "pixel AUPRC": 0.3922946515436243,
+   "image AP": 1.0,
+   "image AP (largest pixel score)": 0.9517702773185228,
+   "test images": 135,
+   "defective test images": 18
+  },
+  "fold 1": {
+   "pixel AUPRC": 0.4722034092325492,
+   "image AP": 0.9497693437644418,
+   "image AP (largest pixel score)": 0.943042737037835,
+   "test images": 136,
+   "defective test images": 18
+  },
+  "fold 2": {
+   "pixel AUPRC": 0.39090446989629607,
+   "image AP": 1.0,
+   "image AP (largest pixel score)": 1.0,
+   "test images": 128,
+   "defective test images": 16
+  },
+  "pooled": {
+   "pixel AUPRC": 0.41163513986515726,
+   "image AP": 0.9792668888601108,
+   "image AP (largest pixel score)": 0.9668339149049218,
+   "test images": 399,
+   "defective test images": 52
+  },
+  "mean over folds": {
+   "pixel AUPRC": 0.41846751022415657,
+   "image AP": 0.9832564479214806,
+   "image AP (largest pixel score)": 0.9649376714521193
+  },
+  "parameters": 15637213
+ },
+ "N_10_r2": {
+  "fold 0": {
+   "pixel AUPRC": 0.5307421583989813,
+   "image AP": 1.0,
+   "image AP (largest pixel score)": 0.9970760233918128,
+   "test images": 135,
+   "defective test images": 18
+  },
+  "fold 1": {
+   "pixel AUPRC": 0.4546988558958331,
+   "image AP": 0.9944444444444445,
+   "image AP (largest pixel score)": 0.9767025089605734,
+   "test images": 136,
+   "defective test images": 18
+  },
+  "fold 2": {
+   "pixel AUPRC": 0.4526581428055692,
+   "image AP": 0.9891493055555556,
+   "image AP (largest pixel score)": 0.9827786377708978,
+   "test images": 128,
+   "defective test images": 16
+  },
+  "pooled": {
+   "pixel AUPRC": 0.4801287165209798,
+   "image AP": 0.9924577501168483,
+   "image AP (largest pixel score)": 0.9826608651010512,
+   "test images": 399,
+   "defective test images": 52
+  },
+  "mean over folds": {
+   "pixel AUPRC": 0.47936638570012785,
+   "image AP": 0.99453125,
+   "image AP (largest pixel score)": 0.9855190567077613
+  },
+  "parameters": 15637213
+ },
+ "N_15_r2": {
+  "fold 0": {
+   "pixel AUPRC": 0.5501877569039408,
+   "image AP": 0.9970760233918128,
+   "image AP (largest pixel score)": 0.9795774498883374,
+   "test images": 135,
+   "defective test images": 18
+  },
+  "fold 1": {
+   "pixel AUPRC": 0.4768538743836431,
+   "image AP": 0.9688346883468835,
+   "image AP (largest pixel score)": 0.9469276442971554,
+   "test images": 136,
+   "defective test images": 18
+  },
+  "fold 2": {
+   "pixel AUPRC": 0.5010942417456362,
+   "image AP": 0.9719827586206897,
+   "image AP (largest pixel score)": 0.9571078431372548,
+   "test images": 128,
+   "defective test images": 16
+  },
+  "pooled": {
+   "pixel AUPRC": 0.5060388330744289,
+   "image AP": 0.9790464468675951,
+   "image AP (largest pixel score)": 0.960631410679208,
+   "test images": 399,
+   "defective test images": 52
+  },
+  "mean over folds": {
+   "pixel AUPRC": 0.5093786243444067,
+   "image AP": 0.9792978234531287,
+   "image AP (largest pixel score)": 0.9612043124409159
+  },
+  "parameters": 15637213
+ },
+ "N_20_r2": {
+  "fold 0": {
+   "pixel AUPRC": 0.5205297573197711,
+   "image AP": 0.9970760233918128,
+   "image AP (largest pixel score)": 0.9680427370378349,
+   "test images": 135,
+   "defective test images": 18
+  },
+  "fold 1": {
+   "pixel AUPRC": 0.5278192754168046,
+   "image AP": 0.986111111111111,
+   "image AP (largest pixel score)": 0.9600694444444444,
+   "test images": 136,
+   "defective test images": 18
+  },
+  "fold 2": {
+   "pixel AUPRC": 0.47308666378551184,
+   "image AP": 0.9415834845735027,
+   "image AP (largest pixel score)": 0.9390230298396572,
+   "test images": 128,
+   "defective test images": 16
+  },
+  "pooled": {
+   "pixel AUPRC": 0.5075681282208749,
+   "image AP": 0.9759627219068165,
+   "image AP (largest pixel score)": 0.9514209205234404,
+   "test images": 399,
+   "defective test images": 52
+  },
+  "mean over folds": {
+   "pixel AUPRC": 0.5071452321740292,
+   "image AP": 0.9749235396921422,
+   "image AP (largest pixel score)": 0.9557117371073122
+  },
+  "parameters": 15637213
+ },
+ "N_33_r2": {
+  "fold 0": {
+   "pixel AUPRC": 0.5860234850301606,
+   "image AP": 1.0,
+   "image AP (largest pixel score)": 0.987249407560295,
+   "test images": 135,
+   "defective test images": 18
+  },
+  "fold 1": {
+   "pixel AUPRC": 0.5841552172853806,
+   "image AP": 1.0,
+   "image AP (largest pixel score)": 0.9844444444444445,
+   "test images": 136,
+   "defective test images": 18
+  },
+  "fold 2": {
+   "pixel AUPRC": 0.5665812056099457,
+   "image AP": 1.0,
+   "image AP (largest pixel score)": 1.0,
+   "test images": 128,
+   "defective test images": 16
+  },
+  "pooled": {
+   "pixel AUPRC": 0.5790018702891557,
+   "image AP": 0.9978195371747409,
+   "image AP (largest pixel score)": 0.9882788286199794,
+   "test images": 399,
+   "defective test images": 52
+  },
+  "mean over folds": {
+   "pixel AUPRC": 0.5789199693084957,
+   "image AP": 1.0,
+   "image AP (largest pixel score)": 0.9905646173349131
+  },
+  "parameters": 15637213
+ },
+ "N_0_r3": {
+  "fold 0": {
+   "pixel AUPRC": 0.0016217350652681388,
+   "image AP": 0.9346346478666372,
+   "image AP (largest pixel score)": 0.7328501641776863,
+   "test images": 135,
+   "defective test images": 18
+  },
+  "fold 1": {
+   "pixel AUPRC": 0.0008563505223914121,
+   "image AP": 0.9481555042195677,
+   "image AP (largest pixel score)": 0.5364943520399699,
+   "test images": 136,
+   "defective test images": 18
+  },
+  "fold 2": {
+   "pixel AUPRC": 0.0014062611697117406,
+   "image AP": 0.8880387931034484,
+   "image AP (largest pixel score)": 0.5101555288985585,
+   "test images": 128,
+   "defective test images": 16
+  },
+  "pooled": {
+   "pixel AUPRC": 0.001163777580529031,
+   "image AP": 0.9227717471573708,
+   "image AP (largest pixel score)": 0.5521949549829229,
+   "test images": 399,
+   "defective test images": 52
+  },
+  "mean over folds": {
+   "pixel AUPRC": 0.001294782252457097,
+   "image AP": 0.9236096483965511,
+   "image AP (largest pixel score)": 0.593166681705405
+  },
+  "parameters": 15637213
+ },
+ "N_5_r3": {
+  "fold 0": {
+   "pixel AUPRC": 0.4042858362494861,
+   "image AP": 1.0,
+   "image AP (largest pixel score)": 0.9741843374776811,
+   "test images": 135,
+   "defective test images": 18
+  },
+  "fold 1": {
+   "pixel AUPRC": 0.48146739836476826,
+   "image AP": 0.9693400508351488,
+   "image AP (largest pixel score)": 0.9468619806597103,
+   "test images": 136,
+   "defective test images": 18
+  },
+  "fold 2": {
+   "pixel AUPRC": 0.3685283988183014,
+   "image AP": 1.0,
+   "image AP (largest pixel score)": 0.9720552884615384,
+   "test images": 128,
+   "defective test images": 16
+  },
+  "pooled": {
+   "pixel AUPRC": 0.4063985746444073,
+   "image AP": 0.9841134923576746,
+   "image AP (largest pixel score)": 0.9655233761308865,
+   "test images": 399,
+   "defective test images": 52
+  },
+  "mean over folds": {
+   "pixel AUPRC": 0.4180938778108519,
+   "image AP": 0.9897800169450496,
+   "image AP (largest pixel score)": 0.9643672021996433
+  },
+  "parameters": 15637213
+ },
+ "N_10_r3": {
+  "fold 0": {
+   "pixel AUPRC": 0.48809306890976956,
+   "image AP": 1.0,
+   "image AP (largest pixel score)": 0.9835457038565913,
+   "test images": 135,
+   "defective test images": 18
+  },
+  "fold 1": {
+   "pixel AUPRC": 0.44090368684043907,
+   "image AP": 0.9640522875816993,
+   "image AP (largest pixel score)": 0.9646138386448464,
+   "test images": 136,
+   "defective test images": 18
+  },
+  "fold 2": {
+   "pixel AUPRC": 0.41869265505469544,
+   "image AP": 0.9963235294117647,
+   "image AP (largest pixel score)": 0.9924172794117647,
+   "test images": 128,
+   "defective test images": 16
+  },
+  "pooled": {
+   "pixel AUPRC": 0.4517716133624268,
+   "image AP": 0.985275541205801,
+   "image AP (largest pixel score)": 0.9791879130704686,
+   "test images": 399,
+   "defective test images": 52
+  },
+  "mean over folds": {
+   "pixel AUPRC": 0.44922980360163467,
+   "image AP": 0.9867919389978214,
+   "image AP (largest pixel score)": 0.9801922739710675
+  },
+  "parameters": 15637213
+ },
+ "N_15_r3": {
+  "fold 0": {
+   "pixel AUPRC": 0.535590567921841,
+   "image AP": 1.0,
+   "image AP (largest pixel score)": 0.9706743159852035,
+   "test images": 135,
+   "defective test images": 18
+  },
+  "fold 1": {
+   "pixel AUPRC": 0.5007961388439948,
+   "image AP": 0.9801587301587301,
+   "image AP (largest pixel score)": 0.972608024691358,
+   "test images": 136,
+   "defective test images": 18
+  },
+  "fold 2": {
+   "pixel AUPRC": 0.517583128384604,
+   "image AP": 0.9743421052631579,
+   "image AP (largest pixel score)": 0.9790482954545454,
+   "test images": 128,
+   "defective test images": 16
+  },
+  "pooled": {
+   "pixel AUPRC": 0.5169582176907535,
+   "image AP": 0.9841696179258368,
+   "image AP (largest pixel score)": 0.9721073244849799,
+   "test images": 399,
+   "defective test images": 52
+  },
+  "mean over folds": {
+   "pixel AUPRC": 0.5179899450501466,
+   "image AP": 0.984833611807296,
+   "image AP (largest pixel score)": 0.9741102120437023
+  },
+  "parameters": 15637213
+ },
+ "N_20_r3": {
+  "fold 0": {
+   "pixel AUPRC": 0.536716937460863,
+   "image AP": 1.0,
+   "image AP (largest pixel score)": 0.9809141249092229,
+   "test images": 135,
+   "defective test images": 18
+  },
+  "fold 1": {
+   "pixel AUPRC": 0.5422188928571241,
+   "image AP": 0.9970760233918128,
+   "image AP (largest pixel score)": 0.9693659648790441,
+   "test images": 136,
+   "defective test images": 18
+  },
+  "fold 2": {
+   "pixel AUPRC": 0.532958751951273,
+   "image AP": 0.9963235294117647,
+   "image AP (largest pixel score)": 0.9829545454545454,
+   "test images": 128,
+   "defective test images": 16
+  },
+  "pooled": {
+   "pixel AUPRC": 0.5341378120188188,
+   "image AP": 0.9941512336506889,
+   "image AP (largest pixel score)": 0.9789649990506615,
+   "test images": 399,
+   "defective test images": 52
+  },
+  "mean over folds": {
+   "pixel AUPRC": 0.5372981940897534,
+   "image AP": 0.9977998509345257,
+   "image AP (largest pixel score)": 0.9777448784142709
+  },
+  "parameters": 15637213
+ },
+ "N_33_r3": {
+  "fold 0": {
+   "pixel AUPRC": 0.5911864403012015,
+   "image AP": 1.0,
+   "image AP (largest pixel score)": 0.9526327182544932,
+   "test images": 135,
+   "defective test images": 18
+  },
+  "fold 1": {
+   "pixel AUPRC": 0.5981001287314812,
+   "image AP": 1.0,
+   "image AP (largest pixel score)": 0.9970760233918128,
+   "test images": 136,
+   "defective test images": 18
+  },
+  "fold 2": {
+   "pixel AUPRC": 0.5505710190388001,
+   "image AP": 0.9875,
+   "image AP (largest pixel score)": 0.9719611528822056,
+   "test images": 128,
+   "defective test images": 16
+  },
+  "pooled": {
+   "pixel AUPRC": 0.57761450147826,
+   "image AP": 0.9937498524602597,
+   "image AP (largest pixel score)": 0.9723503018258322,
+   "test images": 399,
+   "defective test images": 52
+  },
+  "mean over folds": {
+   "pixel AUPRC": 0.5799525293571609,
+   "image AP": 0.9958333333333332,
+   "image AP (largest pixel score)": 0.9738899648428371
+  },
+  "parameters": 15637213
+ }
+}

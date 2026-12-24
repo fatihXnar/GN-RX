@@ -1,0 +1,10 @@
+{
+ "frozen": "--mixed --pyramid 4 --dilate --img-topk 256 --epochs 200 --refine headg --pack 2",
+ "device": "NVIDIA GeForce RTX 5090",
+ "input": "672 x 248 (real 640 x 232), batch 1",
+ "parameters": 19168,
+ "GFLOP": 1.761133308,
+ "torch": "2.15.0+cu132",
+ "ms per image (infer)": 1.2991209999502946,
+ "ms per image (plain call)": 7.275667000018681
+}

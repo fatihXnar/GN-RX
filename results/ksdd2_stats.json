@@ -1,0 +1,600 @@
+{
+ "pixel AUPRC": {
+  "Božič et al.": {
+   "0": {
+    "runs": [
+     5,
+     3
+    ],
+    "GN-RX": 0.5790175785808024,
+    "baseline": 0.009877535276609306,
+    "difference": 0.5691400433041931,
+    "ci95": [
+     0.519233776454342,
+     0.6035373380791836
+    ],
+    "p": 0.017857142857142856,
+    "min p": 0.017857142857142856,
+    "GN-RX runs above every baseline run": 5,
+    "GN-RX runs below every baseline run": 0
+   },
+   "16": {
+    "runs": [
+     5,
+     3
+    ],
+    "GN-RX": 0.6255979148992222,
+    "baseline": 0.45385524902536317,
+    "difference": 0.17174266587385906,
+    "ci95": [
+     0.14467460018697254,
+     0.19609093628283697
+    ],
+    "p": 0.017857142857142856,
+    "min p": 0.017857142857142856,
+    "GN-RX runs above every baseline run": 5,
+    "GN-RX runs below every baseline run": 0
+   },
+   "53": {
+    "runs": [
+     5,
+     3
+    ],
+    "GN-RX": 0.7077507919966732,
+    "baseline": 0.5230347331878992,
+    "difference": 0.18471605880877406,
+    "ci95": [
+     0.16742299025827656,
+     0.208966161653451
+    ],
+    "p": 0.017857142857142856,
+    "min p": 0.017857142857142856,
+    "GN-RX runs above every baseline run": 5,
+    "GN-RX runs below every baseline run": 0
+   },
+   "126": {
+    "runs": [
+     5,
+     3
+    ],
+    "GN-RX": 0.8018625058428277,
+    "baseline": 0.6137271720401722,
+    "difference": 0.18813533380265546,
+    "ci95": [
+     0.17826620497999357,
+     0.19742864990455622
+    ],
+    "p": 0.017857142857142856,
+    "min p": 0.017857142857142856,
+    "GN-RX runs above every baseline run": 5,
+    "GN-RX runs below every baseline run": 0
+   },
+   "246": {
+    "runs": [
+     5,
+     3
+    ],
+    "GN-RX": 0.814207551951872,
+    "baseline": 0.6763867602677465,
+    "difference": 0.13782079168412553,
+    "ci95": [
+     0.119195863007582,
+     0.15463160501221018
+    ],
+    "p": 0.017857142857142856,
+    "min p": 0.017857142857142856,
+    "GN-RX runs above every baseline run": 5,
+    "GN-RX runs below every baseline run": 0
+   }
+  },
+  "Božič, size-matched": {
+   "0": {
+    "runs": [
+     5,
+     3
+    ],
+    "GN-RX": 0.5790175785808024,
+    "baseline": 0.012645476936022984,
+    "difference": 0.5663721016447794,
+    "ci95": [
+     0.5154830649530744,
+     0.6041883274173132
+    ],
+    "p": 0.017857142857142856,
+    "min p": 0.017857142857142856,
+    "GN-RX runs above every baseline run": 5,
+    "GN-RX runs below every baseline run": 0
+   },
+   "16": {
+    "runs": [
+     5,
+     3
+    ],
+    "GN-RX": 0.6255979148992222,
+    "baseline": 0.150221234377776,
+    "difference": 0.4753766805214462,
+    "ci95": [
+     0.3838726514656563,
+     0.613161356841035
+    ],
+    "p": 0.017857142857142856,
+    "min p": 0.017857142857142856,
+    "GN-RX runs above every baseline run": 5,
+    "GN-RX runs below every baseline run": 0
+   },
+   "53": {
+    "runs": [
+     5,
+     3
+    ],
+    "GN-RX": 0.7077507919966732,
+    "baseline": 0.3132931806305859,
+    "difference": 0.3944576113660873,
+    "ci95": [
+     0.3439073262458283,
+     0.4250935590767712
+    ],
+    "p": 0.017857142857142856,
+    "min p": 0.017857142857142856,
+    "GN-RX runs above every baseline run": 5,
+    "GN-RX runs below every baseline run": 0
+   },
+   "126": {
+    "runs": [
+     5,
+     3
+    ],
+    "GN-RX": 0.8018625058428277,
+    "baseline": 0.35571030801461756,
+    "difference": 0.44615219782821014,
+    "ci95": [
+     0.4214694227232553,
+     0.4757398426663385
+    ],
+    "p": 0.017857142857142856,
+    "min p": 0.017857142857142856,
+    "GN-RX runs above every baseline run": 5,
+    "GN-RX runs below every baseline run": 0
+   },
+   "246": {
+    "runs": [
+     5,
+     3
+    ],
+    "GN-RX": 0.814207551951872,
+    "baseline": 0.37261173471972486,
+    "difference": 0.44159581723214714,
+    "ci95": [
+     0.40715031302985344,
+     0.47767297453135227
+    ],
+    "p": 0.017857142857142856,
+    "min p": 0.017857142857142856,
+    "GN-RX runs above every baseline run": 5,
+    "GN-RX runs below every baseline run": 0
+   }
+  },
+  "SuperSimpleNet, retrained": {
+   "0": {
+    "runs": [
+     5,
+     3
+    ],
+    "GN-RX": 0.5790175785808024,
+    "baseline": 0.4399960927974587,
+    "difference": 0.13902148578334367,
+    "ci95": [
+     0.08665825932018242,
+     0.17798180528378907
+    ],
+    "p": 0.017857142857142856,
+    "min p": 0.017857142857142856,
+    "GN-RX runs above every baseline run": 5,
+    "GN-RX runs below every baseline run": 0
+   },
+   "246": {
+    "runs": [
+     5,
+     3
+    ],
+    "GN-RX": 0.814207551951872,
+    "baseline": 0.8083045892017294,
+    "difference": 0.005902962750142571,
+    "ci95": [
+     -0.010159131515506625,
+     0.019376583137537096
+    ],
+    "p": 0.75,
+    "min p": 0.017857142857142856,
+    "GN-RX runs above every baseline run": 4,
+    "GN-RX runs below every baseline run": 1
+   }
+  },
+  "SuperSimpleNet (published)": {
+   "0": {
+    "runs": [
+     5,
+     0
+    ],
+    "GN-RX": 0.5790175785808024,
+    "baseline": 0.476,
+    "difference": 0.1030175785808024,
+    "ci95": [
+     0.053111311730951294,
+     0.13785462580183894
+    ],
+    "p": 0.0625,
+    "min p": 0.0625,
+    "GN-RX runs above every baseline run": 5,
+    "GN-RX runs below every baseline run": 0
+   },
+   "16": {
+    "runs": [
+     5,
+     0
+    ],
+    "GN-RX": 0.6255979148992222,
+    "baseline": 0.591,
+    "difference": 0.03459791489922226,
+    "ci95": [
+     0.00753569967479506,
+     0.05894618530820017
+    ],
+    "p": 0.125,
+    "min p": 0.0625,
+    "GN-RX runs above every baseline run": 4,
+    "GN-RX runs below every baseline run": 1
+   },
+   "53": {
+    "runs": [
+     5,
+     0
+    ],
+    "GN-RX": 0.7077507919966732,
+    "baseline": 0.68,
+    "difference": 0.027750791996673185,
+    "ci95": [
+     0.021570753840560397,
+     0.03438863006277049
+    ],
+    "p": 0.0625,
+    "min p": 0.0625,
+    "GN-RX runs above every baseline run": 5,
+    "GN-RX runs below every baseline run": 0
+   },
+   "126": {
+    "runs": [
+     5,
+     0
+    ],
+    "GN-RX": 0.8018625058428277,
+    "baseline": 0.765,
+    "difference": 0.036862505842827686,
+    "ci95": [
+     0.028066056331270794,
+     0.0456589553543848
+    ],
+    "p": 0.0625,
+    "min p": 0.0625,
+    "GN-RX runs above every baseline run": 5,
+    "GN-RX runs below every baseline run": 0
+   },
+   "246": {
+    "runs": [
+     5,
+     0
+    ],
+    "GN-RX": 0.814207551951872,
+    "baseline": 0.813,
+    "difference": 0.0012075519518720546,
+    "ci95": [
+     -0.014854542313777142,
+     0.014717374929224983
+    ],
+    "p": 0.875,
+    "min p": 0.0625,
+    "GN-RX runs above every baseline run": 3,
+    "GN-RX runs below every baseline run": 2
+   }
+  }
+ },
+ "image AP": {
+  "Božič et al.": {
+   "0": {
+    "runs": [
+     5,
+     3
+    ],
+    "GN-RX": 0.9192220030466691,
+    "baseline": 0.7635720724003635,
+    "difference": 0.1556499306463056,
+    "ci95": [
+     0.10888696426612754,
+     0.20346598486327505
+    ],
+    "p": 0.017857142857142856,
+    "min p": 0.017857142857142856,
+    "GN-RX runs above every baseline run": 5,
+    "GN-RX runs below every baseline run": 0
+   },
+   "16": {
+    "runs": [
+     5,
+     3
+    ],
+    "GN-RX": 0.934438946404786,
+    "baseline": 0.8737455287564563,
+    "difference": 0.060693417648329695,
+    "ci95": [
+     0.05058925206741571,
+     0.07154730608826493
+    ],
+    "p": 0.017857142857142856,
+    "min p": 0.017857142857142856,
+    "GN-RX runs above every baseline run": 5,
+    "GN-RX runs below every baseline run": 0
+   },
+   "53": {
+    "runs": [
+     5,
+     3
+    ],
+    "GN-RX": 0.9407256766655341,
+    "baseline": 0.8965044594886885,
+    "difference": 0.04422121717684557,
+    "ci95": [
+     0.032440868624295675,
+     0.05679066958554081
+    ],
+    "p": 0.017857142857142856,
+    "min p": 0.017857142857142856,
+    "GN-RX runs above every baseline run": 5,
+    "GN-RX runs below every baseline run": 0
+   },
+   "126": {
+    "runs": [
+     5,
+     3
+    ],
+    "GN-RX": 0.9464525630844773,
+    "baseline": 0.9190910431393889,
+    "difference": 0.027361519945088397,
+    "ci95": [
+     0.01816309033614094,
+     0.03689486275642384
+    ],
+    "p": 0.017857142857142856,
+    "min p": 0.017857142857142856,
+    "GN-RX runs above every baseline run": 5,
+    "GN-RX runs below every baseline run": 0
+   },
+   "246": {
+    "runs": [
+     5,
+     3
+    ],
+    "GN-RX": 0.954406768053054,
+    "baseline": 0.9427967326001397,
+    "difference": 0.01161003545291428,
+    "ci95": [
+     0.0014855792201472484,
+     0.021081380034220665
+    ],
+    "p": 0.125,
+    "min p": 0.017857142857142856,
+    "GN-RX runs above every baseline run": 4,
+    "GN-RX runs below every baseline run": 0
+   }
+  },
+  "Božič, size-matched": {
+   "0": {
+    "runs": [
+     5,
+     3
+    ],
+    "GN-RX": 0.9192220030466691,
+    "baseline": 0.2850690476795236,
+    "difference": 0.6341529553671454,
+    "ci95": [
+     0.4845054067528647,
+     0.7635333139296377
+    ],
+    "p": 0.017857142857142856,
+    "min p": 0.017857142857142856,
+    "GN-RX runs above every baseline run": 5,
+    "GN-RX runs below every baseline run": 0
+   },
+   "16": {
+    "runs": [
+     5,
+     3
+    ],
+    "GN-RX": 0.934438946404786,
+    "baseline": 0.4217356991269156,
+    "difference": 0.5127032472778703,
+    "ci95": [
+     0.34748082323555907,
+     0.8184273901515099
+    ],
+    "p": 0.017857142857142856,
+    "min p": 0.017857142857142856,
+    "GN-RX runs above every baseline run": 5,
+    "GN-RX runs below every baseline run": 0
+   },
+   "53": {
+    "runs": [
+     5,
+     3
+    ],
+    "GN-RX": 0.9407256766655341,
+    "baseline": 0.703721012393042,
+    "difference": 0.23700466427249212,
+    "ci95": [
+     0.1603373592992534,
+     0.29044473255061265
+    ],
+    "p": 0.017857142857142856,
+    "min p": 0.017857142857142856,
+    "GN-RX runs above every baseline run": 5,
+    "GN-RX runs below every baseline run": 0
+   },
+   "126": {
+    "runs": [
+     5,
+     3
+    ],
+    "GN-RX": 0.9464525630844773,
+    "baseline": 0.7106930637704331,
+    "difference": 0.23575949931404427,
+    "ci95": [
+     0.2130506737274224,
+     0.2670659158534414
+    ],
+    "p": 0.017857142857142856,
+    "min p": 0.017857142857142856,
+    "GN-RX runs above every baseline run": 5,
+    "GN-RX runs below every baseline run": 0
+   },
+   "246": {
+    "runs": [
+     5,
+     3
+    ],
+    "GN-RX": 0.954406768053054,
+    "baseline": 0.7640846835339022,
+    "difference": 0.19032208451915178,
+    "ci95": [
+     0.15152235202346753,
+     0.23280348392451033
+    ],
+    "p": 0.017857142857142856,
+    "min p": 0.017857142857142856,
+    "GN-RX runs above every baseline run": 5,
+    "GN-RX runs below every baseline run": 0
+   }
+  },
+  "SuperSimpleNet, retrained": {
+   "0": {
+    "runs": [
+     5,
+     3
+    ],
+    "GN-RX": 0.9192220030466691,
+    "baseline": 0.9716606495201711,
+    "difference": -0.05243864647350194,
+    "ci95": [
+     -0.06400840507416328,
+     -0.04105933345778534
+    ],
+    "p": 0.017857142857142856,
+    "min p": 0.017857142857142856,
+    "GN-RX runs above every baseline run": 0,
+    "GN-RX runs below every baseline run": 5
+   },
+   "246": {
+    "runs": [
+     5,
+     3
+    ],
+    "GN-RX": 0.954406768053054,
+    "baseline": 0.97480502898167,
+    "difference": -0.020398260928615963,
+    "ci95": [
+     -0.02879872534090228,
+     -0.013312229839001932
+    ],
+    "p": 0.03571428571428571,
+    "min p": 0.017857142857142856,
+    "GN-RX runs above every baseline run": 0,
+    "GN-RX runs below every baseline run": 5
+   }
+  },
+  "SuperSimpleNet (published)": {
+   "0": {
+    "runs": [
+     5,
+     0
+    ],
+    "GN-RX": 0.9192220030466691,
+    "baseline": 0.972,
+    "difference": -0.05277799695333085,
+    "ci95": [
+     -0.06366263037985054,
+     -0.042196869875398835
+    ],
+    "p": 0.0625,
+    "min p": 0.0625,
+    "GN-RX runs above every baseline run": 0,
+    "GN-RX runs below every baseline run": 5
+   },
+   "16": {
+    "runs": [
+     5,
+     0
+    ],
+    "GN-RX": 0.934438946404786,
+    "baseline": 0.973,
+    "difference": -0.038561053595214,
+    "ci95": [
+     -0.04458448733721487,
+     -0.0315747266400892
+    ],
+    "p": 0.0625,
+    "min p": 0.0625,
+    "GN-RX runs above every baseline run": 0,
+    "GN-RX runs below every baseline run": 5
+   },
+   "53": {
+    "runs": [
+     5,
+     0
+    ],
+    "GN-RX": 0.9407256766655341,
+    "baseline": 0.977,
+    "difference": -0.0362743233344659,
+    "ci95": [
+     -0.04553181055359201,
+     -0.026617000396773727
+    ],
+    "p": 0.0625,
+    "min p": 0.0625,
+    "GN-RX runs above every baseline run": 0,
+    "GN-RX runs below every baseline run": 5
+   },
+   "126": {
+    "runs": [
+     5,
+     0
+    ],
+    "GN-RX": 0.9464525630844773,
+    "baseline": 0.974,
+    "difference": -0.02754743691552264,
+    "ci95": [
+     -0.0347845581115972,
+     -0.018861932669121506
+    ],
+    "p": 0.0625,
+    "min p": 0.0625,
+    "GN-RX runs above every baseline run": 0,
+    "GN-RX runs below every baseline run": 5
+   },
+   "246": {
+    "runs": [
+     5,
+     0
+    ],
+    "GN-RX": 0.954406768053054,
+    "baseline": 0.978,
+    "difference": -0.02359323194694596,
+    "ci95": [
+     -0.031293847318561996,
+     -0.017015441570873202
+    ],
+    "p": 0.0625,
+    "min p": 0.0625,
+    "GN-RX runs above every baseline run": 0,
+    "GN-RX runs below every baseline run": 5
+   }
+  }
+ }
+}

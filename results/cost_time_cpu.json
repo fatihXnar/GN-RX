@@ -1,0 +1,31 @@
+{
+ "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+ "cores": 20,
+ "torch": "2.15.0+cu132",
+ "frozen": "--mixed --pyramid 4 --dilate --img-topk 256 --epochs 200 --refine headg --pack 2",
+ "n": 20,
+ "warm": 3,
+ "models": {
+  "GN-RX": {
+   "input": "1 x 4 x 672 x 248",
+   "parameters": 19168,
+   "GFLOP": 1.761133308,
+   "ms per image, 1 threads": 171.4645850006491,
+   "ms per image, 20 threads": 53.35878499899991
+  },
+  "Bozic et al.": {
+   "input": "1 x 3 x 640 x 232",
+   "parameters": 15638813,
+   "GFLOP": 95.975919492,
+   "ms per image, 1 threads": 1310.6635150004877,
+   "ms per image, 20 threads": 125.272779999068
+  },
+  "SuperSimpleNet": {
+   "input": "1 x 3 x 640 x 232",
+   "parameters": 33719363,
+   "GFLOP": 219.658702566,
+   "ms per image, 1 threads": 2491.021770000225,
+   "ms per image, 20 threads": 253.35962499957532
+  }
+ }
+}

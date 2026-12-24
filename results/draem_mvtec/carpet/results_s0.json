@@ -1,0 +1,21 @@
+{
+ "chance": 0.016016250476241112,
+ "Baseline: DRAEM 700ep 0%": {
+  "AUPRC": 0.602332593702781,
+  "AUROC": 0.9436698295187775,
+  "per kind": {},
+  "parameters": 97198085,
+  "train seconds": 9210.297051906586,
+  "inference ms per crop": 10.310651909591805,
+  "device": "cuda",
+  "steps": 22400,
+  "training crops": 252,
+  "training data": "all unlabeled crops (with anomalies)",
+  "input size": 256,
+  "lr schedule": "x0.2 at 80% and 90% of the steps",
+  "score": "logit",
+  "precision": "float32",
+  "epochs": 700,
+  "weights": "carpet\\weights\\Baseline_DRAEM_700ep_0_s0.pt"
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "wandb_project": "ssn",
+ "datasets_folder": "..\\Data\\Real",
+ "num_workers": 1,
+ "setup_name": "superSimpleNet",
+ "dt": [
+  3,
+  2
+ ],
+ "dilate": 7,
+ "backbone": "wide_resnet50_2",
+ "layers": [
+  "layer2",
+  "layer3"
+ ],
+ "patch_size": 3,
+ "noise": true,
+ "perlin": true,
+ "no_anomaly": "empty",
+ "bad": true,
+ "overlap": false,
+ "adapt_cls_feat": false,
+ "noise_std": 0.015,
+ "perlin_thr": 0.2,
+ "seed": 456656,
+ "batch": 8,
+ "epochs": 300,
+ "flips": true,
+ "seg_lr": 0.0002,
+ "dec_lr": 0.0002,
+ "adapt_lr": 0.0001,
+ "gamma": 0.4,
+ "stop_grad": false,
+ "clip_grad": true,
+ "eval_step_size": 4,
+ "results_save_path": "runs\\repro_32gb\\ssn",
+ "ratio": 0,
+ "dataset": "ksdd2",
+ "category": "ksdd2",
+ "name": "ksdd2_superSimpleNet"
+}

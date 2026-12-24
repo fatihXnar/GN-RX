@@ -1,0 +1,376 @@
+{
+ "PaDiM": {
+  "carpet": {
+   "0": {
+    "image AUROC": 0.9809523809523809,
+    "pixel AUROC": 0.9889078087225887,
+    "pixel AUPRO": 0.9518415960109952,
+    "pixel AUPRC": 0.6436329349628679,
+    "pixel AUPRC stored": null
+   },
+   "1": {
+    "image AUROC": 0.9873015873015873,
+    "pixel AUROC": 0.9897298379881572,
+    "pixel AUPRO": 0.9601058152511481,
+    "pixel AUPRC": 0.5806928892356581,
+    "pixel AUPRC stored": null
+   },
+   "2": {
+    "image AUROC": 0.9746031746031746,
+    "pixel AUROC": 0.9882851004418569,
+    "pixel AUPRO": 0.9481436528628444,
+    "pixel AUPRC": 0.5955860545747621,
+    "pixel AUPRC stored": null
+   },
+   "3": {
+    "image AUROC": 0.9888888888888889,
+    "pixel AUROC": 0.9883814175401128,
+    "pixel AUPRO": 0.9503805580543783,
+    "pixel AUPRC": 0.6389177354019903,
+    "pixel AUPRC stored": null
+   },
+   "4": {
+    "image AUROC": 0.9857142857142858,
+    "pixel AUROC": 0.9900440254761994,
+    "pixel AUPRO": 0.9611930536788212,
+    "pixel AUPRC": 0.6127378550289356,
+    "pixel AUPRC stored": null
+   }
+  },
+  "grid": {
+   "0": {
+    "image AUROC": 0.9461279461279462,
+    "pixel AUROC": 0.934794761155831,
+    "pixel AUPRO": 0.8778917814174452,
+    "pixel AUPRC": 0.3410860180020865,
+    "pixel AUPRC stored": null
+   },
+   "1": {
+    "image AUROC": 0.9461279461279462,
+    "pixel AUROC": 0.9464144325502782,
+    "pixel AUPRO": 0.8941816186093148,
+    "pixel AUPRC": 0.28776997220457756,
+    "pixel AUPRC stored": null
+   },
+   "2": {
+    "image AUROC": 0.8552188552188552,
+    "pixel AUROC": 0.9162320145449672,
+    "pixel AUPRO": 0.844931621718041,
+    "pixel AUPRC": 0.29030480140158893,
+    "pixel AUPRC stored": null
+   },
+   "3": {
+    "image AUROC": 0.8922558922558923,
+    "pixel AUROC": 0.9057597614291011,
+    "pixel AUPRO": 0.7857508778116894,
+    "pixel AUPRC": 0.22222685914287207,
+    "pixel AUPRC stored": null
+   },
+   "4": {
+    "image AUROC": 0.8417508417508418,
+    "pixel AUROC": 0.8782049414847837,
+    "pixel AUPRO": 0.7596666633527516,
+    "pixel AUPRC": 0.2058618819133827,
+    "pixel AUPRC stored": null
+   }
+  },
+  "leather": {
+   "0": {
+    "image AUROC": 0.9986111111111111,
+    "pixel AUROC": 0.9926902894830661,
+    "pixel AUPRO": 0.9820991736747483,
+    "pixel AUPRC": 0.47794813591642105,
+    "pixel AUPRC stored": null
+   },
+   "1": {
+    "image AUROC": 1.0,
+    "pixel AUROC": 0.988974458785406,
+    "pixel AUPRO": 0.9764794845685358,
+    "pixel AUPRC": 0.32568807178890063,
+    "pixel AUPRC stored": null
+   },
+   "2": {
+    "image AUROC": 1.0,
+    "pixel AUROC": 0.9925906837871817,
+    "pixel AUPRO": 0.9818020827003368,
+    "pixel AUPRC": 0.4569393506652665,
+    "pixel AUPRC stored": null
+   },
+   "3": {
+    "image AUROC": 1.0,
+    "pixel AUROC": 0.9886114115397122,
+    "pixel AUPRO": 0.9759449461560548,
+    "pixel AUPRC": 0.31722795582759733,
+    "pixel AUPRC stored": null
+   },
+   "4": {
+    "image AUROC": 1.0,
+    "pixel AUROC": 0.9900552687418132,
+    "pixel AUPRO": 0.9792532156888906,
+    "pixel AUPRC": 0.34334184406312324,
+    "pixel AUPRC stored": null
+   }
+  },
+  "tile": {
+   "0": {
+    "image AUROC": 0.9705882352941176,
+    "pixel AUROC": 0.9203092197663173,
+    "pixel AUPRO": 0.7467443229752014,
+    "pixel AUPRC": 0.3796650692322989,
+    "pixel AUPRC stored": null
+   },
+   "1": {
+    "image AUROC": 0.9663865546218487,
+    "pixel AUROC": 0.924720799581457,
+    "pixel AUPRO": 0.7807832449613947,
+    "pixel AUPRC": 0.37655840496411064,
+    "pixel AUPRC stored": null
+   },
+   "2": {
+    "image AUROC": 0.9929971988795518,
+    "pixel AUROC": 0.9183786507043316,
+    "pixel AUPRO": 0.7734048346644551,
+    "pixel AUPRC": 0.3476324424995484,
+    "pixel AUPRC stored": null
+   },
+   "3": {
+    "image AUROC": 0.9635854341736695,
+    "pixel AUROC": 0.9121469288097273,
+    "pixel AUPRO": 0.7653399140728373,
+    "pixel AUPRC": 0.37242210867859304,
+    "pixel AUPRC stored": null
+   },
+   "4": {
+    "image AUROC": 0.938375350140056,
+    "pixel AUROC": 0.8930413896935905,
+    "pixel AUPRO": 0.7391492955550966,
+    "pixel AUPRC": 0.3080510023669658,
+    "pixel AUPRC stored": null
+   }
+  },
+  "wood": {
+   "0": {
+    "image AUROC": 0.9962962962962963,
+    "pixel AUROC": 0.9287021077731934,
+    "pixel AUPRO": 0.8944977169325834,
+    "pixel AUPRC": 0.46193694665681484,
+    "pixel AUPRC stored": null
+   },
+   "1": {
+    "image AUROC": 0.9925925925925926,
+    "pixel AUROC": 0.9311026390810087,
+    "pixel AUPRO": 0.8960873088850307,
+    "pixel AUPRC": 0.3927973385849935,
+    "pixel AUPRC stored": null
+   },
+   "2": {
+    "image AUROC": 0.9962962962962963,
+    "pixel AUROC": 0.9261527403431689,
+    "pixel AUPRO": 0.8859682949155799,
+    "pixel AUPRC": 0.42227219818470824,
+    "pixel AUPRC stored": null
+   },
+   "3": {
+    "image AUROC": 0.9925925925925926,
+    "pixel AUROC": 0.9185295184345041,
+    "pixel AUPRO": 0.8807484195284406,
+    "pixel AUPRC": 0.3489953252395759,
+    "pixel AUPRC stored": null
+   },
+   "4": {
+    "image AUROC": 0.9925925925925926,
+    "pixel AUROC": 0.9150734140044199,
+    "pixel AUPRO": 0.8781129090797365,
+    "pixel AUPRC": 0.3669952133743616,
+    "pixel AUPRC stored": null
+   }
+  }
+ },
+ "PatchCore": {
+  "carpet": {
+   "0": {
+    "image AUROC": 0.9698412698412698,
+    "pixel AUROC": 0.9890928937219529,
+    "pixel AUPRO": 0.9183909875135023,
+    "pixel AUPRC": 0.6457087544220184,
+    "pixel AUPRC stored": null
+   },
+   "1": {
+    "image AUROC": 0.9682539682539683,
+    "pixel AUROC": 0.9889913526806416,
+    "pixel AUPRO": 0.916353815059968,
+    "pixel AUPRC": 0.6436922698947158,
+    "pixel AUPRC stored": null
+   },
+   "2": {
+    "image AUROC": 0.9714285714285714,
+    "pixel AUROC": 0.989103628434685,
+    "pixel AUPRO": 0.9182615414252823,
+    "pixel AUPRC": 0.6466568582329668,
+    "pixel AUPRC stored": null
+   },
+   "3": {
+    "image AUROC": 0.9698412698412698,
+    "pixel AUROC": 0.9891575010870841,
+    "pixel AUPRO": 0.9170652806760492,
+    "pixel AUPRC": 0.6464913184586608,
+    "pixel AUPRC stored": null
+   },
+   "4": {
+    "image AUROC": 0.9666666666666667,
+    "pixel AUROC": 0.989089331684172,
+    "pixel AUPRO": 0.9174483304596892,
+    "pixel AUPRC": 0.6466744321508046,
+    "pixel AUPRC stored": null
+   }
+  },
+  "grid": {
+   "0": {
+    "image AUROC": 0.9932659932659933,
+    "pixel AUROC": 0.9733965196640609,
+    "pixel AUPRO": 0.8756217019798579,
+    "pixel AUPRC": 0.27561228528364257,
+    "pixel AUPRC stored": null
+   },
+   "1": {
+    "image AUROC": 0.9966329966329966,
+    "pixel AUROC": 0.9742903800725541,
+    "pixel AUPRO": 0.8809844338644742,
+    "pixel AUPRC": 0.27897663525510036,
+    "pixel AUPRC stored": null
+   },
+   "2": {
+    "image AUROC": 0.9932659932659933,
+    "pixel AUROC": 0.9735172984806231,
+    "pixel AUPRO": 0.8756755902925083,
+    "pixel AUPRC": 0.2788573120576018,
+    "pixel AUPRC stored": null
+   },
+   "3": {
+    "image AUROC": 0.9966329966329966,
+    "pixel AUROC": 0.9730091041887169,
+    "pixel AUPRO": 0.8708500654129419,
+    "pixel AUPRC": 0.2764008274057447,
+    "pixel AUPRC stored": null
+   },
+   "4": {
+    "image AUROC": 1.0,
+    "pixel AUROC": 0.9735024323534146,
+    "pixel AUPRO": 0.8772567393236343,
+    "pixel AUPRC": 0.27261839772851204,
+    "pixel AUPRC stored": null
+   }
+  },
+  "leather": {
+   "0": {
+    "image AUROC": 1.0,
+    "pixel AUROC": 0.991155949648786,
+    "pixel AUPRO": 0.9687814813001285,
+    "pixel AUPRC": 0.4505733304044787,
+    "pixel AUPRC stored": null
+   },
+   "1": {
+    "image AUROC": 1.0,
+    "pixel AUROC": 0.99113903589847,
+    "pixel AUPRO": 0.9692317486536083,
+    "pixel AUPRC": 0.45195138591609096,
+    "pixel AUPRC stored": null
+   },
+   "2": {
+    "image AUROC": 1.0,
+    "pixel AUROC": 0.9912987509130273,
+    "pixel AUPRO": 0.9700096453829765,
+    "pixel AUPRC": 0.4547906966223139,
+    "pixel AUPRC stored": null
+   },
+   "3": {
+    "image AUROC": 1.0,
+    "pixel AUROC": 0.991236350587336,
+    "pixel AUPRO": 0.968711169715642,
+    "pixel AUPRC": 0.45169394779162536,
+    "pixel AUPRC stored": null
+   },
+   "4": {
+    "image AUROC": 1.0,
+    "pixel AUROC": 0.9913121580740502,
+    "pixel AUPRO": 0.9690722735022821,
+    "pixel AUPRC": 0.45229211948890435,
+    "pixel AUPRC stored": null
+   }
+  },
+  "tile": {
+   "0": {
+    "image AUROC": 1.0,
+    "pixel AUROC": 0.9594291820217256,
+    "pixel AUPRO": 0.8177880214103741,
+    "pixel AUPRC": 0.5972507127295076,
+    "pixel AUPRC stored": null
+   },
+   "1": {
+    "image AUROC": 1.0,
+    "pixel AUROC": 0.9593349556326144,
+    "pixel AUPRO": 0.8194998521410923,
+    "pixel AUPRC": 0.5980126031205903,
+    "pixel AUPRC stored": null
+   },
+   "2": {
+    "image AUROC": 1.0,
+    "pixel AUROC": 0.9596784246368695,
+    "pixel AUPRO": 0.8192313449772557,
+    "pixel AUPRC": 0.5973394398949621,
+    "pixel AUPRC stored": null
+   },
+   "3": {
+    "image AUROC": 1.0,
+    "pixel AUROC": 0.9586955342075024,
+    "pixel AUPRO": 0.8187523102574137,
+    "pixel AUPRC": 0.5954320184062101,
+    "pixel AUPRC stored": null
+   },
+   "4": {
+    "image AUROC": 1.0,
+    "pixel AUROC": 0.9592455693294534,
+    "pixel AUPRO": 0.8212295013064639,
+    "pixel AUPRC": 0.5962591023822615,
+    "pixel AUPRC stored": null
+   }
+  },
+  "wood": {
+   "0": {
+    "image AUROC": 1.0,
+    "pixel AUROC": 0.9213360781605815,
+    "pixel AUPRO": 0.8194229090496218,
+    "pixel AUPRC": 0.4515354363050553,
+    "pixel AUPRC stored": null
+   },
+   "1": {
+    "image AUROC": 1.0,
+    "pixel AUROC": 0.9217604873021994,
+    "pixel AUPRO": 0.8233418864006999,
+    "pixel AUPRC": 0.45246800887252164,
+    "pixel AUPRC stored": null
+   },
+   "2": {
+    "image AUROC": 1.0,
+    "pixel AUROC": 0.9218229862684513,
+    "pixel AUPRO": 0.8227120811859348,
+    "pixel AUPRC": 0.4557820626590816,
+    "pixel AUPRC stored": null
+   },
+   "3": {
+    "image AUROC": 1.0,
+    "pixel AUROC": 0.920785301385881,
+    "pixel AUPRO": 0.8229857554585411,
+    "pixel AUPRC": 0.45321125406819035,
+    "pixel AUPRC stored": null
+   },
+   "4": {
+    "image AUROC": 1.0,
+    "pixel AUROC": 0.9221047915244472,
+    "pixel AUPRO": 0.8220548772475916,
+    "pixel AUPRC": 0.45276469459470603,
+    "pixel AUPRC stored": null
+   }
+  }
+ }
+}

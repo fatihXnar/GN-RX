@@ -1,0 +1,15 @@
+{
+ "Baseline: EfficientAD-S tiles 0%": {
+  "AUPRC": 0.14845782156774662,
+  "AUROC": 0.9160014892877508,
+  "image AP (max)": 0.5301257875099531,
+  "image AP (top256)": 0.5443798824965853,
+  "image AUROC (max)": 0.875,
+  "train seconds": 838.5830338001251,
+  "inference s per image": 0.005638943985104561,
+  "parameters": 8057856,
+  "steps": 70000,
+  "penalty images": "DTD",
+  "input": "square tiles"
+ }
+}

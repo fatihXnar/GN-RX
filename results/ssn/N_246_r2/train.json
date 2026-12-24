@@ -1,0 +1,9 @@
+{
+ "train seconds": 10479.769708156586,
+ "epochs": 300,
+ "micro-batch": 8,
+ "accumulation": 4,
+ "optimizer steps": 18450,
+ "device": "NVIDIA GeForce RTX 5090",
+ "torch": "2.15.0+cu132"
+}

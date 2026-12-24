@@ -1,0 +1,74 @@
+{
+ "N_0_r1": {
+  "pixel AUPRC": 0.45370829800027657,
+  "image AP": 0.9670755344234279,
+  "image AP (largest map value)": 0.8892131748899054,
+  "test images": 1004,
+  "defective test images": 110,
+  "parameters": 33719363,
+  "parameters without the backbone": 8856835,
+  "ms per image (batch 1, 640 x 232)": 12.395672000129707,
+  "device": "NVIDIA GeForce RTX 5090",
+  "epochs": 300
+ },
+ "N_0_r2": {
+  "pixel AUPRC": 0.4212177486224029,
+  "image AP": 0.9720542511143562,
+  "image AP (largest map value)": 0.90126202578458,
+  "test images": 1004,
+  "defective test images": 110,
+  "parameters": 33719363,
+  "parameters without the backbone": 8856835,
+  "ms per image (batch 1, 640 x 232)": 12.386998999863863,
+  "device": "NVIDIA GeForce RTX 5090",
+  "epochs": 300
+ },
+ "N_0_r3": {
+  "pixel AUPRC": 0.4450622317696967,
+  "image AP": 0.9758521630227293,
+  "image AP (largest map value)": 0.9209121851940452,
+  "test images": 1004,
+  "defective test images": 110,
+  "parameters": 33719363,
+  "parameters without the backbone": 8856835,
+  "ms per image (batch 1, 640 x 232)": 12.441802999819629,
+  "device": "NVIDIA GeForce RTX 5090",
+  "epochs": 300
+ },
+ "N_246_r1": {
+  "pixel AUPRC": 0.8092377027083634,
+  "image AP": 0.9771547238669183,
+  "image AP (largest map value)": 0.9704536353657346,
+  "test images": 1004,
+  "defective test images": 110,
+  "parameters": 33719363,
+  "parameters without the backbone": 8856835,
+  "ms per image (batch 1, 640 x 232)": 12.378967000113335,
+  "device": "NVIDIA GeForce RTX 5090",
+  "epochs": 300
+ },
+ "N_246_r2": {
+  "pixel AUPRC": 0.8076115862343315,
+  "image AP": 0.9718717328611018,
+  "image AP (largest map value)": 0.9465150580360456,
+  "test images": 1004,
+  "defective test images": 110,
+  "parameters": 33719363,
+  "parameters without the backbone": 8856835,
+  "ms per image (batch 1, 640 x 232)": 12.457921500026714,
+  "device": "NVIDIA GeForce RTX 5090",
+  "epochs": 300
+ },
+ "N_246_r3": {
+  "pixel AUPRC": 0.8080644786624933,
+  "image AP": 0.97538863021699,
+  "image AP (largest map value)": 0.9585743425095375,
+  "test images": 1004,
+  "defective test images": 110,
+  "parameters": 33719363,
+  "parameters without the backbone": 8856835,
+  "ms per image (batch 1, 640 x 232)": 12.36066249985015,
+  "device": "NVIDIA GeForce RTX 5090",
+  "epochs": 300
+ }
+}

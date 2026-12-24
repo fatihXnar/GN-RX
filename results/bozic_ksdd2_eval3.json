@@ -1,0 +1,152 @@
+{
+ "N_0": {
+  "pixel AUPRC": 0.00870212955357609,
+  "image AP": 0.8135485693139256,
+  "image AP (largest pixel score)": 0.4278088176074788,
+  "test images": 1004,
+  "defective test images": 110,
+  "parameters": 15638813,
+  "ms per image (batch 1, 232 x 640)": 3.005858666729182,
+  "device": "NVIDIA GeForce RTX 5090"
+ },
+ "N_16": {
+  "pixel AUPRC": 0.4580445983145585,
+  "image AP": 0.880977427506048,
+  "image AP (largest pixel score)": 0.8822582601888959,
+  "test images": 1004,
+  "defective test images": 110,
+  "parameters": 15638813,
+  "ms per image (batch 1, 232 x 640)": 2.9238339999574237,
+  "device": "NVIDIA GeForce RTX 5090"
+ },
+ "N_53": {
+  "pixel AUPRC": 0.5348809407503069,
+  "image AP": 0.8875532749753905,
+  "image AP (largest pixel score)": 0.8978946224038964,
+  "test images": 1004,
+  "defective test images": 110,
+  "parameters": 15638813,
+  "ms per image (batch 1, 232 x 640)": 3.902498999959789,
+  "device": "NVIDIA GeForce RTX 5090"
+ },
+ "N_126": {
+  "pixel AUPRC": 0.6146467591528357,
+  "image AP": 0.9256523827974054,
+  "image AP (largest pixel score)": 0.9218414246641485,
+  "test images": 1004,
+  "defective test images": 110,
+  "parameters": 15638813,
+  "ms per image (batch 1, 232 x 640)": 3.8836070000737286,
+  "device": "NVIDIA GeForce RTX 5090"
+ },
+ "N_246": {
+  "pixel AUPRC": 0.6865214282664299,
+  "image AP": 0.9350456977393659,
+  "image AP (largest pixel score)": 0.938064063225338,
+  "test images": 1004,
+  "defective test images": 110,
+  "parameters": 15638813,
+  "ms per image (batch 1, 232 x 640)": 3.8984423333507343,
+  "device": "NVIDIA GeForce RTX 5090"
+ },
+ "N_0_r2": {
+  "pixel AUPRC": 0.009441003103053573,
+  "image AP": 0.7635286955211429,
+  "image AP (largest pixel score)": 0.31203070924858234,
+  "test images": 1004,
+  "defective test images": 110,
+  "parameters": 15638813,
+  "ms per image (batch 1, 232 x 640)": 2.9603420000057667,
+  "device": "NVIDIA GeForce RTX 5090"
+ },
+ "N_16_r2": {
+  "pixel AUPRC": 0.4483614156805676,
+  "image AP": 0.8768549723675012,
+  "image AP (largest pixel score)": 0.8694751083904598,
+  "test images": 1004,
+  "defective test images": 110,
+  "parameters": 15638813,
+  "ms per image (batch 1, 232 x 640)": 2.9883593333458216,
+  "device": "NVIDIA GeForce RTX 5090"
+ },
+ "N_53_r2": {
+  "pixel AUPRC": 0.5366925920637451,
+  "image AP": 0.8992192644403552,
+  "image AP (largest pixel score)": 0.9051805095147294,
+  "test images": 1004,
+  "defective test images": 110,
+  "parameters": 15638813,
+  "ms per image (batch 1, 232 x 640)": 2.9806250000062087,
+  "device": "NVIDIA GeForce RTX 5090"
+ },
+ "N_126_r2": {
+  "pixel AUPRC": 0.609024185617749,
+  "image AP": 0.9145386154629792,
+  "image AP (largest pixel score)": 0.9247705566538204,
+  "test images": 1004,
+  "defective test images": 110,
+  "parameters": 15638813,
+  "ms per image (batch 1, 232 x 640)": 3.0402510000082352,
+  "device": "NVIDIA GeForce RTX 5090"
+ },
+ "N_246_r2": {
+  "pixel AUPRC": 0.6763252156794405,
+  "image AP": 0.9493361550010335,
+  "image AP (largest pixel score)": 0.9446971167462254,
+  "test images": 1004,
+  "defective test images": 110,
+  "parameters": 15638813,
+  "ms per image (batch 1, 232 x 640)": 3.893769000036021,
+  "device": "NVIDIA GeForce RTX 5090"
+ },
+ "N_0_r3": {
+  "pixel AUPRC": 0.01148947317319826,
+  "image AP": 0.7136389523660223,
+  "image AP (largest pixel score)": 0.3468818033047398,
+  "test images": 1004,
+  "defective test images": 110,
+  "parameters": 15638813,
+  "ms per image (batch 1, 232 x 640)": 3.8982263333552205,
+  "device": "NVIDIA GeForce RTX 5090"
+ },
+ "N_16_r3": {
+  "pixel AUPRC": 0.4551597330809636,
+  "image AP": 0.8634041863958196,
+  "image AP (largest pixel score)": 0.8778589418129199,
+  "test images": 1004,
+  "defective test images": 110,
+  "parameters": 15638813,
+  "ms per image (batch 1, 232 x 640)": 3.8807716666876027,
+  "device": "NVIDIA GeForce RTX 5090"
+ },
+ "N_53_r3": {
+  "pixel AUPRC": 0.49753066674964563,
+  "image AP": 0.9027408390503198,
+  "image AP (largest pixel score)": 0.8980941051850988,
+  "test images": 1004,
+  "defective test images": 110,
+  "parameters": 15638813,
+  "ms per image (batch 1, 232 x 640)": 3.05696366665264,
+  "device": "NVIDIA GeForce RTX 5090"
+ },
+ "N_126_r3": {
+  "pixel AUPRC": 0.6175105713499319,
+  "image AP": 0.9170821311577824,
+  "image AP (largest pixel score)": 0.9264778974899793,
+  "test images": 1004,
+  "defective test images": 110,
+  "parameters": 15638813,
+  "ms per image (batch 1, 232 x 640)": 2.847876666637603,
+  "device": "NVIDIA GeForce RTX 5090"
+ },
+ "N_246_r3": {
+  "pixel AUPRC": 0.6663136368573691,
+  "image AP": 0.94400834506002,
+  "image AP (largest pixel score)": 0.9359857490956902,
+  "test images": 1004,
+  "defective test images": 110,
+  "parameters": 15638813,
+  "ms per image (batch 1, 232 x 640)": 2.970846000049884,
+  "device": "NVIDIA GeForce RTX 5090"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "Baseline: PW S N=33": {
+  "AUPRC": 0.6641922353845876,
+  "AUROC": 0.976400628281644,
+  "image AP (max)": 0.8972625141742787,
+  "image AP (top256)": 0.8979569586187233,
+  "image AUROC (max)": 0.9868173258003766,
+  "train seconds": 1197.7455966472626,
+  "inference s per image": 0.23572628638323614,
+  "parameters": 76225,
+  "steps": 12300,
+  "masked defective images": 34
+ },
+ "Baseline: PW tiny N=33": {
+  "AUPRC": 0.620495892444649,
+  "AUROC": 0.9721275285842923,
+  "image AP (max)": 0.9193687060066371,
+  "image AP (top256)": 0.9583165088647545,
+  "image AUROC (max)": 0.9854048964218456,
+  "train seconds": 685.4029278755188,
+  "inference s per image": 0.24358770952505224,
+  "parameters": 20485,
+  "steps": 12300,
+  "masked defective images": 34
+ }
+}

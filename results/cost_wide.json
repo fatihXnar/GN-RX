@@ -1,0 +1,175 @@
+{
+ "args": {
+  "frozen": "--mixed --pyramid 4 --dilate --img-topk 256 --epochs 200 --refine headg --pack 2",
+  "model": "gnrx",
+  "rx": "em",
+  "head_mode": "center",
+  "trim": 0.9,
+  "em_steps": 1,
+  "d": 4,
+  "gate": 0.0,
+  "act": "gelu",
+  "channels": 3,
+  "sizes": [
+   128,
+   256,
+   384,
+   768
+  ],
+  "devices": [
+   "cpu",
+   "cuda"
+  ],
+  "threads": [
+   1,
+   0
+  ],
+  "no_reference": false,
+  "step_size": 128,
+  "out": "runs/repro_32gb/cost_wide"
+ },
+ "torch": "2.15.0+cu132",
+ "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+ "cores": 20,
+ "gpu": "NVIDIA GeForce RTX 5090",
+ "parameters": 19168,
+ "feature channels": 12,
+ "RX dimension": 15,
+ "rows": [
+  {
+   "device": "CPU, 1 thread",
+   "size": 128,
+   "batch": 1,
+   "ms per image": 8.5936363638294,
+   "encoder ms per image": 7.692449999292596,
+   "reference ms per image": 15.34130833169911,
+   "max logit difference to the reference": 1.0132789611816406e-06,
+   "megapixels per second": 1.9065270284137485
+  },
+  {
+   "device": "CPU, 1 thread",
+   "size": 256,
+   "batch": 1,
+   "ms per image": 43.05552499135956,
+   "encoder ms per image": 24.0233000004082,
+   "reference ms per image": 62.80616666966428,
+   "max logit difference to the reference": 9.5367431640625e-07,
+   "megapixels per second": 1.5221275321379044
+  },
+  {
+   "device": "CPU, 1 thread",
+   "size": 384,
+   "batch": 1,
+   "ms per image": 92.51694998238236,
+   "encoder ms per image": 53.19293334226435,
+   "reference ms per image": 153.8275999482721,
+   "max logit difference to the reference": 1.4007091522216797e-06,
+   "megapixels per second": 1.5938268612192628
+  },
+  {
+   "device": "CPU, 1 thread",
+   "size": 768,
+   "batch": 1,
+   "ms per image": 599.8507999465801,
+   "encoder ms per image": 218.79640000406653,
+   "reference ms per image": 775.8767000050284,
+   "max logit difference to the reference": 3.814697265625e-06,
+   "megapixels per second": 0.9832845101690737
+  },
+  {
+   "device": "CPU, 1 thread",
+   "training step ms (4 labeled crops of 128 x 128)": 128.69009998394176,
+   "reference training step ms": 151.98809996945783
+  },
+  {
+   "device": "CPU, 20 threads",
+   "size": 128,
+   "batch": 1,
+   "ms per image": 9.118006667510297,
+   "encoder ms per image": 6.063575860401937,
+   "reference ms per image": 8.19723912939915,
+   "max logit difference to the reference": 1.0952353477478027e-06,
+   "megapixels per second": 1.7968839678940163
+  },
+  {
+   "device": "CPU, 20 threads",
+   "size": 256,
+   "batch": 1,
+   "ms per image": 16.896581816995006,
+   "encoder ms per image": 11.69358823544291,
+   "reference ms per image": 18.465372728480197,
+   "max logit difference to the reference": 2.0265579223632812e-06,
+   "megapixels per second": 3.878654316583857
+  },
+  {
+   "device": "CPU, 20 threads",
+   "size": 384,
+   "batch": 1,
+   "ms per image": 31.758666659394898,
+   "encoder ms per image": 20.54982222357972,
+   "reference ms per image": 34.85113333833093,
+   "max logit difference to the reference": 1.6093254089355469e-06,
+   "megapixels per second": 4.643016080663429
+  },
+  {
+   "device": "CPU, 20 threads",
+   "size": 768,
+   "batch": 1,
+   "ms per image": 127.31309997616336,
+   "encoder ms per image": 76.28060001297854,
+   "reference ms per image": 149.78929999051616,
+   "max logit difference to the reference": 2.086162567138672e-06,
+   "megapixels per second": 4.6328618194862266
+  },
+  {
+   "device": "CPU, 20 threads",
+   "training step ms (4 labeled crops of 128 x 128)": 65.21106668515131,
+   "reference training step ms": 61.04575001518242
+  },
+  {
+   "device": "GPU (NVIDIA GeForce RTX 5090)",
+   "size": 128,
+   "batch": 12,
+   "ms per image": 0.10089566210841922,
+   "encoder ms per image": 0.3287692176737208,
+   "reference ms per image": 0.5519455357682005,
+   "max logit difference to the reference": 7.152557373046875e-07,
+   "megapixels per second": 162.3855739446388
+  },
+  {
+   "device": "GPU (NVIDIA GeForce RTX 5090)",
+   "size": 256,
+   "batch": 3,
+   "ms per image": 0.43820760627454297,
+   "encoder ms per image": 1.3111673472100729,
+   "reference ms per image": 2.3222690471725183,
+   "max logit difference to the reference": 7.152557373046875e-07,
+   "megapixels per second": 149.5546838110811
+  },
+  {
+   "device": "GPU (NVIDIA GeForce RTX 5090)",
+   "size": 384,
+   "batch": 1,
+   "ms per image": 1.1117577140352555,
+   "encoder ms per image": 3.9849346931263505,
+   "reference ms per image": 7.883956001605838,
+   "max logit difference to the reference": 5.960464477539062e-07,
+   "megapixels per second": 132.63321507776286
+  },
+  {
+   "device": "GPU (NVIDIA GeForce RTX 5090)",
+   "size": 768,
+   "batch": 1,
+   "ms per image": 2.3078729412244523,
+   "encoder ms per image": 4.534261904024918,
+   "reference ms per image": 13.637785712489858,
+   "max logit difference to the reference": 7.152557373046875e-07,
+   "megapixels per second": 255.57039534726997
+  },
+  {
+   "device": "GPU (NVIDIA GeForce RTX 5090)",
+   "training step ms (4 labeled crops of 128 x 128)": 16.36736363765191,
+   "reference training step ms": 16.343033334123902
+  }
+ ]
+}

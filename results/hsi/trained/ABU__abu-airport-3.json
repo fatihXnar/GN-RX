@@ -1,0 +1,38 @@
+{
+ "frozen s0": {
+  "AUROC": 0.9438818742145892,
+  "AUPRC": 0.328759300642203,
+  "untrained AUROC": 0.9483570701932859,
+  "untrained AUPRC": 0.2674285667576592,
+  "train seconds": 50.74137568473816,
+  "inference seconds": 0.004244199983077124,
+  "parameters": 33712,
+  "nonfinite steps": 0,
+  "bands": 205,
+  "pixels": 10000
+ },
+ "frozen s1": {
+  "AUROC": 0.9263802285919455,
+  "AUPRC": 0.2779527707926035,
+  "untrained AUROC": 0.9483570701932859,
+  "untrained AUPRC": 0.2674285667576592,
+  "train seconds": 50.64852333068848,
+  "inference seconds": 0.004189799976302311,
+  "parameters": 33712,
+  "nonfinite steps": 0,
+  "bands": 205,
+  "pixels": 10000
+ },
+ "frozen s2": {
+  "AUROC": 0.8924510801268626,
+  "AUPRC": 0.2616927241552438,
+  "untrained AUROC": 0.9483570701932859,
+  "untrained AUPRC": 0.2674285667576592,
+  "train seconds": 50.7386372089386,
+  "inference seconds": 0.004199199989670888,
+  "parameters": 33712,
+  "nonfinite steps": 0,
+  "bands": 205,
+  "pixels": 10000
+ }
+}

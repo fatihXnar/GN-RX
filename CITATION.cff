@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "Global Neural RX: Lightweight Anomaly Detection Without Pretrained Backbones"
+type: software
+license: MIT
+repository-code: "https://github.com/fatihXnar/GN-RX"
+authors:
+  - family-names: Nar
+    given-names: Fatih
+    orcid: "https://orcid.org/0000-0002-3003-8136"
+  - family-names: Şen
+    given-names: Baha
+  - family-names: Özgür
+    given-names: Atilla

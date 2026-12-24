@@ -1,0 +1,247 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>GN-RX · Global Neural RX (infographic, A4)</title>
+<style>
+:root{--bg:#fcfcfb;--card:#ffffff;--ink:#0b0b0b;--ink2:#52514e;--ink3:#8a8984;--line:#e4e3df;
+--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s1l:#e8f1fb;--gray:#b9b8b2;--accent:#2a78d6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1123px;height:794px;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink);overflow:hidden}
+.page{padding:18px 24px 12px;height:794px;display:flex;flex-direction:column;gap:10px}
+header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:10px}
+svg{overflow:visible}
+h1{font-size:28px;font-weight:800;letter-spacing:-.5px}
+h1 span{color:var(--s1)}
+.sub{font-size:14px;color:var(--ink2);margin-top:3px}
+.chips{display:flex;gap:6px}
+.chip{font-size:11px;font-weight:600;border:1px solid var(--ink);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.chip.b{background:var(--ink);color:#fff}
+.row{display:flex;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+h2{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--ink2);margin-bottom:6px}
+h2 b{color:var(--s1);font-weight:800;margin-right:6px}
+.regime{border-left:4px solid var(--s1);padding:5px 9px;margin-bottom:6px;background:var(--s1l);border-radius:0 6px 6px 0}
+.regime .t{font-size:13px;font-weight:700}
+.regime .d{font-size:11.5px;color:var(--ink2);line-height:1.35;margin-top:2px}
+.regime .n{font-size:11.5px;margin-top:3px}
+.regime .n b{font-size:15px}
+.stat{display:flex;align-items:baseline;gap:8px;padding:3px 0;border-bottom:1px solid var(--line)}
+.stat:last-child{border:none}
+.pb{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:4px}
+.pb td{padding:1px 0;border-bottom:1px solid var(--line)}
+.pb td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.pb tr.tot td{border-bottom:none;font-weight:800;color:var(--s1)}
+.stat .v{font-size:22px;font-weight:800;min-width:92px;letter-spacing:-.5px}
+.pb~.stat .v{font-size:18px;min-width:62px}
+.pb~.stat{padding:2px 0}
+.pb~.stat .l{font-size:11px}
+.stat .l{font-size:11.5px;color:var(--ink2);line-height:1.3}
+.note{font-size:10px;color:var(--ink3);margin-top:4px;line-height:1.3}
+.ds{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
+.ds:last-of-type{border:none}
+.ds .k{width:62px;flex:none;font-size:10.5px;font-weight:700;color:var(--s1);text-transform:uppercase;letter-spacing:.3px;padding-top:2px}
+.ds .t{font-size:12.5px;font-weight:700;line-height:1.25}
+.ds .d{font-size:11px;color:var(--ink2);line-height:1.3;margin-top:1px}
+footer{display:flex;gap:12px;font-size:11px;color:var(--ink2);line-height:1.4}
+footer .lim{flex:1;border-top:1px solid var(--line);padding-top:6px}
+footer b{color:var(--ink)}
+svg text{font-family:Inter,sans-serif}
+</style></head><body><div class="page">
+
+<header>
+  <div>
+    <h1><span>GN-RX</span> · Global Neural RX</h1>
+    <div class="sub">Lightweight anomaly detection without pretrained backbones</div>
+  </div>
+  <div class="chips"><span class="chip b">19k parameters</span><span class="chip">No pretrained backbone</span><span class="chip">Any number of channels</span><span class="chip">Untrained model = RX</span></div>
+</header>
+
+<div class="row" style="height:318px">
+  <div class="card" style="flex:1.75">
+    <h2><b>1</b>How it works</h2>
+    <svg id="pipe" width="100%" height="278" viewBox="0 22 660 276">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#52514e"/></marker>
+        <clipPath id="c1"><rect x="8" y="58" width="84" height="84" rx="6"/></clipPath>
+        <clipPath id="c2"><rect x="566" y="58" width="84" height="84" rx="6"/></clipPath>
+      </defs>
+      <!-- input -->
+      <g id="tex" clip-path="url(#c1)"></g>
+      <rect x="8" y="58" width="84" height="84" rx="6" fill="none" stroke="#0b0b0b" stroke-width="1.5"/>
+      <text x="50" y="160" text-anchor="middle" font-size="12" font-weight="700">Input x</text>
+      <text x="50" y="175" text-anchor="middle" font-size="10.5" fill="#52514e">c × H × W, any c</text>
+
+      <!-- encoder -->
+      <line x1="96" y1="100" x2="124" y2="100" stroke="#52514e" stroke-width="1.5" marker-end="url(#ar)"/>
+      <polygon points="128,64 196,78 196,122 128,136" fill="#e8f1fb" stroke="#2a78d6" stroke-width="1.5"/>
+      <text x="162" y="97" text-anchor="middle" font-size="12" font-weight="700">Encoder</text>
+      <text x="162" y="112" text-anchor="middle" font-size="10.5" fill="#52514e">f = E(x)</text>
+      <text x="162" y="155" text-anchor="middle" font-size="10" fill="#52514e">3 levels, 8·16·32 ch</text>
+      <text x="162" y="168" text-anchor="middle" font-size="10" fill="#52514e">4 scales, ~400 px</text>
+
+      <!-- z -->
+      <line x1="200" y1="100" x2="226" y2="100" stroke="#52514e" stroke-width="1.5" marker-end="url(#ar)"/>
+      <path d="M50,56 C50,30 245,30 245,62" fill="none" stroke="#52514e" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+      <text x="148" y="34" text-anchor="middle" font-size="10" fill="#52514e">raw values pass through</text>
+      <rect x="230" y="66" width="34" height="68" rx="4" fill="#fff" stroke="#0b0b0b" stroke-width="1.3"/>
+      <rect x="230" y="66" width="34" height="26" rx="4" fill="#d6d5cf"/>
+      <rect x="230" y="92" width="34" height="42" fill="#cfe1f6"/>
+      <rect x="230" y="66" width="34" height="68" rx="4" fill="none" stroke="#0b0b0b" stroke-width="1.3"/>
+      <text x="247" y="83" text-anchor="middle" font-size="11" font-weight="700">x</text>
+      <text x="247" y="118" text-anchor="middle" font-size="11" font-weight="700">f</text>
+      <text x="247" y="152" text-anchor="middle" font-size="12" font-weight="700">z = [x; f]</text>
+      <text x="247" y="166" text-anchor="middle" font-size="9.5" fill="#52514e">D = c + 12</text>
+
+      <!-- global RX on z -->
+      <line x1="268" y1="100" x2="290" y2="100" stroke="#52514e" stroke-width="1.5" marker-end="url(#ar)"/>
+      <rect x="294" y="46" width="168" height="108" rx="8" fill="#0b0b0b"/>
+      <text x="378" y="65" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Global RX on z</text>
+      <text x="378" y="80" text-anchor="middle" font-size="9.2" fill="#d6d5cf">weighted μ, Σ of this image · 3 passes</text>
+      <g font-size="10.5" fill="#fff">
+        <text x="306" y="101"><tspan font-weight="700" fill="#8fbdf0">1</tspan>  ω = 1: classical RX</text>
+        <text x="306" y="119"><tspan font-weight="700" fill="#8fbdf0">2</tspan>  ω = 0 for the top 10% of u</text>
+        <text x="306" y="137"><tspan font-weight="700" fill="#8fbdf0">3</tspan>  EM: ω ← max(ω(1−P), 0.02)</text>
+      </g>
+      <!-- head -->
+      <line x1="462" y1="100" x2="496" y2="100" stroke="#52514e" stroke-width="1.5"/>
+      <circle cx="508" cy="100" r="11" fill="#fff" stroke="#0b0b0b" stroke-width="1.3"/>
+      <text x="508" y="105" text-anchor="middle" font-size="15" font-weight="700">+</text>
+      <line x1="519" y1="100" x2="562" y2="100" stroke="#52514e" stroke-width="1.5" marker-end="url(#ar)"/>
+      <text x="540" y="86" text-anchor="middle" font-size="8.5" fill="#52514e">refine 3×3</text>
+      <text x="540" y="95" text-anchor="middle" font-size="8.5" fill="#52514e">509 par.</text>
+      <rect x="470" y="130" width="76" height="34" rx="6" fill="#e8f1fb" stroke="#2a78d6" stroke-width="1.3"/>
+      <text x="508" y="144" text-anchor="middle" font-size="11" font-weight="700">Head g(f − μ<tspan font-size="8" dy="2">f</tspan><tspan dy="-2">)</tspan></text>
+      <text x="508" y="157" text-anchor="middle" font-size="9.5" fill="#52514e">centered, 13 par.</text>
+      <line x1="508" y1="130" x2="508" y2="113" stroke="#52514e" stroke-width="1.5" marker-end="url(#ar)"/>
+
+      <!-- output -->
+      <g id="map" clip-path="url(#c2)"></g>
+      <rect x="566" y="58" width="84" height="84" rx="6" fill="none" stroke="#0b0b0b" stroke-width="1.5"/>
+      <text x="608" y="160" text-anchor="middle" font-size="12" font-weight="700">Score map</text>
+      <text x="608" y="175" text-anchor="middle" font-size="10.5" fill="#52514e">every pixel scored</text>
+
+      <!-- formula -->
+      <rect x="230" y="180" width="420" height="60" rx="8" fill="#f4f3ef"/>
+      <text x="440" y="197" text-anchor="middle" font-size="12.5" font-weight="600">u = (z − μ)ᵀ Σ′⁻¹ (z − μ) / D,   Σ′ = Σ + 0.03 · (tr Σ / D) · I</text>
+      <text x="440" y="215" text-anchor="middle" font-size="12.5" font-weight="600">ℓ = a·log(1 + u) − t + g(f − μ<tspan font-size="9" dy="3">f</tspan><tspan dy="-3">) + γ·r([σ(ℓ); f]),   P = σ(ℓ)</tspan></text>
+      <text x="440" y="232" text-anchor="middle" font-size="10.5" fill="#52514e">f, g, r start at zero → <tspan font-weight="700" fill="#0b0b0b">the untrained model is RX with a robust background</tspan></text>
+      <!-- training heads -->
+      <text x="8" y="254" font-size="11" font-weight="700" fill="#52514e" letter-spacing=".5">HOW THE ENCODER IS TRAINED (Adam, 10⁻³ / 10⁻², batch 8)</text>
+      <g font-size="10.5">
+        <rect x="8" y="260" width="206" height="34" rx="6" fill="#2a78d6"/>
+        <text x="16" y="274" font-weight="700" fill="#fff">Image labels + few masks</text>
+        <text x="16" y="288" fill="#e8f1fb">½(BCE + Dice) + 0.01·TV + area hinge</text>
+        <rect x="226" y="260" width="206" height="34" rx="6" fill="#fff" stroke="#2a78d6"/>
+        <text x="234" y="274" font-weight="700">Simulated anomalies (SA)</text>
+        <text x="234" y="288" fill="#52514e">Perlin masks + DTD, 4 of 8 images</text>
+        <rect x="444" y="260" width="206" height="34" rx="6" fill="#fff" stroke="#2a78d6"/>
+        <text x="452" y="274" font-weight="700">Masked reconstruction (weight 0.1)</text>
+        <text x="452" y="288" fill="#52514e">16×16 patches, 60% hidden, 12→32→c</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="card" style="flex:1">
+    <h2><b>2</b>Fewest labels, largest gain</h2>
+    <div class="regime"><div class="t">5 masked commutators beat 33 → KolektorSDD</div>
+      <div class="n"><b>0.750</b> pixel AUPRC with masks of 5 commutators · every baseline with all 33 ≤ 0.659</div></div>
+    <div class="regime"><div class="t">Image labels only → KolektorSDD2</div>
+      <div class="n"><b>0.589</b> vs SuperSimpleNet 0.476 published, 0.475 retrained (ImageNet backbone, 33.7M) · Božič et al. 0.010; one model ahead of or level with its published pixel AP at every N</div></div>
+    <div class="regime"><div class="t">No labels, defect-free images → simulated anomalies</div>
+      <div class="n"><b>0.627</b> MVTec AD textures (held-out half) · PatchCore 0.485 · PaDiM 0.405 · ×4: 0.688</div></div>
+    <div class="regime" style="margin-bottom:0"><div class="t">No labels, no training → robust (kernel) RX</div>
+      <div class="n"><b>0.971</b> AUROC, 15 hyperspectral scenes (RX 0.959, Deep-RX 0.940, pretrained ≤ 0.846; trimming fence 0.972)</div></div></div>
+</div>
+
+<div class="row" style="height:262px">
+  <div class="card" style="flex:1.05">
+    <h2><b>3</b>Speed and calibrated masks</h2>
+    <svg id="zero" width="340" height="178"></svg>
+    <div class="note">Top: KolektorSDD2, one Ryzen 9 7950X core (Intel CPU: 7.6× and 14.5×). Bottom: MVTec AD, CFAR threshold from defect-free images; mask F1 0.550 vs ≤ 0.367.</div>
+  </div>
+  <div class="card" style="flex:1.15">
+    <h2><b>4</b>Head to head · pixel AUPRC, test</h2>
+    <svg id="h2h" width="100%" height="186" viewBox="0 0 372 186"></svg>
+    <div class="note"><span style="color:#2a78d6;font-weight:700">●</span> GN-RX (19k; ×4: 77k) &nbsp;<span style="color:#8a8984;font-weight:700">●</span> competitor. KSDD2 = KolektorSDD2, KSDD = KolektorSDD; MVTec AD: held-out half.</div>
+  </div>
+  <div class="card" style="flex:.9">
+    <h2><b>5</b>Parameter budget</h2>
+    <table class="pb">
+      <tr><td>Encoder, 3 levels of 3×3 conv.</td><td>18,408</td></tr>
+      <tr><td>Projections 8·16·32 → 4 each</td><td>236</td></tr>
+      <tr><td>Centered head g, 12 → 1</td><td>13</td></tr>
+      <tr><td>Refinement r, 13 → 4 → 1</td><td>509</td></tr>
+      <tr><td>Scalars a, t · global RX</td><td>2 · 0</td></tr>
+      <tr class="tot"><td>GN-RX, RGB (gray: 19,024)</td><td>19,168</td></tr>
+    </table>
+    <div class="stat"><span class="v">1/800</span><span class="l">parameters, 1/55 FLOP of Božič et al. (1.76 vs 96.0 GFLOP)</span></div>
+    <div class="stat"><span class="v">≤ 501</span><span class="l">cond(Σ′) ≤ D/λ + 1: float32 Cholesky of 15 × 15</span></div>
+    <div class="stat"><span class="v">35 min</span><span class="l">per KolektorSDD2 model on an 8 GB laptop GPU; 3.7 ms per image</span></div>
+  </div>
+</div>
+
+<footer>
+  <div class="lim"><b>Where it is not ahead.</b> The decision per image: the best ImageNet-pretrained detectors separate defective from defect-free images better (SuperSimpleNet image AP 0.972–0.978 vs 0.923–0.950 on KolektorSDD2; EfficientAD-S image AUROC 0.999 vs 0.971 on MVTec AD). In pixel AP, SuperSimpleNet comes level with one GN-RX model only with all 246 masks (0.813 vs 0.815; retrained 0.807; four models 0.855). On MVTec AD, EfficientAD-S leads one model in pixel AUPRC (0.652 vs 0.627); four models lead it (0.688).</div>
+  <div class="lim" style="flex:.85"><b>Model (as submitted):</b> centered head, contrast-gated 3×3 refinement below 50 masks, four-scale context (about 400 px), 19,168 parameters (18,659 from 50 masks), trimmed share 10%. KolektorSDD2 false alarms at 90% detection: 0.9–5.1% (Božič et al. 2.5–36.5%). Settings on validation data; test read once per model, second readings marked. A rerun from scratch reproduced every main result. Without any labels on KolektorSDD2: EfficientAD-S 0.465, PatchCore 0.377; KolektorSDD: PatchCore 0.160, EfficientAD-S 0.153.</div>
+</footer>
+</div>
+
+<script>
+const NS="http://www.w3.org/2000/svg";
+function el(p,t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;p.appendChild(e);return e}
+// deterministic noise
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+// texture + anomaly
+const tex=document.getElementById("tex"),map=document.getElementById("map");
+const N=21,cs=84/N;
+for(let i=0;i<N;i++)for(let j=0;j<N;j++){
+  const x=8+j*cs,y=58+i*cs;
+  const base=0.5+0.18*Math.sin(j*0.9+i*0.35)+0.12*(rnd()-.5);
+  const d=Math.hypot(i-13,j-6);const an=d<3.2;
+  let r,g,b;
+  if(an){r=200;g=110;b=60}else{const v=Math.round(120+90*base);r=v;g=v-8;b=v-22}
+  el(tex,"rect",{x:x,y:y,width:cs+.3,height:cs+.3,fill:`rgb(${r},${g},${b})`});
+  // score map: sequential blue, light->dark
+  let s=Math.exp(-(d*d)/7)+0.06*rnd();s=Math.min(1,s);
+  const L=[ [244,248,253],[42,120,214],[12,45,100] ];
+  const mix=(a,b,t)=>a.map((v,k)=>Math.round(v+(b[k]-v)*t));
+  const c=s<.6?mix(L[0],L[1],s/.6):mix(L[1],L[2],(s-.6)/.4);
+  el(map,"rect",{x:566+j*cs,y:58+i*cs,width:cs+.3,height:cs+.3,fill:`rgb(${c})`});
+}
+// head to head: dumbbells on 0..1
+const H=[["KSDD2, image labels only","Božič et al., 15.6M · p = 0.018",0.589,0.010],
+["KSDD2, 16 masks","SuperSimpleNet, 33.7M",0.620,0.591],
+["KSDD2, 246 masks, ×4","SuperSimpleNet, 33.7M",0.855,0.813],
+["KSDD, 5 commutators","PW S with all 33",0.750,0.659],
+["KSDD, all 33","Božič et al., 15.6M · p < 0.001",0.823,0.579],
+["MVTec AD, no labels","EfficientAD-S, 8.1M",0.627,0.652]];
+const hz=document.getElementById("h2h");const hx0=150,hW=176,rh=28;
+const hx=v=>hx0+v*hW;
+[0,0.5,1].forEach(v=>{el(hz,"line",{x1:hx(v),y1:4,x2:hx(v),y2:H.length*rh+2,stroke:"#e4e3df","stroke-width":1});
+  el(hz,"text",{x:hx(v),y:H.length*rh+14,"text-anchor":"middle","font-size":"9.5",fill:"#8a8984"},v.toFixed(1))});
+H.forEach((d,i)=>{const y=16+i*rh;
+  el(hz,"text",{x:hx0-8,y:y-1,"text-anchor":"end","font-size":"10.5","font-weight":700,fill:"#0b0b0b"},d[0]);
+  el(hz,"text",{x:hx0-8,y:y+10,"text-anchor":"end","font-size":"9.5",fill:"#52514e"},"vs "+d[1]);
+  el(hz,"line",{x1:hx(Math.min(d[2],d[3])),y1:y+2,x2:hx(Math.max(d[2],d[3])),y2:y+2,stroke:"#b9b8b2","stroke-width":2});
+  el(hz,"circle",{cx:hx(d[3]),cy:y+2,r:5,fill:"#b9b8b2",stroke:"#fff","stroke-width":1.5});
+  el(hz,"circle",{cx:hx(d[2]),cy:y+2,r:5.5,fill:"#2a78d6",stroke:"#fff","stroke-width":1.5});
+  const right=d[2]>=d[3];
+  el(hz,"text",{x:hx(Math.max(d[2],d[3]))+(right?9:9),y:y+5,"font-size":"10","font-weight":700,fill:"#2a78d6"},d[2].toFixed(3));
+});
+// speed bars and CFAR false-alarm ratio (log scales)
+const zs=document.getElementById("zero");const x0=140,W=150;
+function bars(rows,y0,bh,gap,scale,fmt){rows.forEach((d,i)=>{const y=y0+i*(bh+gap);
+  el(zs,"text",{x:x0-8,y:y+bh/2+4,"text-anchor":"end","font-size":"10.5","font-weight":d[2]?700:400,fill:d[2]?"#0b0b0b":"#52514e"},d[0]);
+  const w=Math.max(6,scale(d[1]));
+  el(zs,"path",{d:`M${x0},${y}h${w-3}a3,3 0 0 1 3,3v${bh-6}a3,3 0 0 1 -3,3h-${w-3}z`,fill:d[2]?"#2a78d6":"#b9b8b2"});
+  el(zs,"text",{x:x0+w+6,y:y+bh/2+4,"font-size":"11","font-weight":700,fill:"#0b0b0b"},fmt(d[1]));});}
+el(zs,"text",{x:0,y:10,"font-size":"9.5","font-weight":700,fill:"#8a8984","letter-spacing":".4"},"CPU MS PER IMAGE");
+bars([["GN-RX (19k)",93,1],["Božič et al. (15.6M)",884,0],["SuperSimpleNet (33.7M)",1622,0]],
+  16,15,5,v=>(Math.log10(v)-1)/(Math.log10(3000)-1)*W,v=>v+" ms");
+el(zs,"text",{x:x0,y:89,"font-size":"10.5",fill:"#52514e"},"9.5× and 17× faster");
+el(zs,"text",{x:0,y:106,"font-size":"9.5","font-weight":700,fill:"#8a8984","letter-spacing":".4"},"PIXEL FALSE ALARMS ÷ TARGET, α = 10⁻³");
+bars([["GN-RX",1.6,1],["PaDiM",3.6,0],["PatchCore",15,0],["EfficientAD-S",103,0]],
+  110,14,4,v=>8+Math.log10(v)/Math.log10(300)*(W-8),v=>v+"×");
+el(zs,"line",{x1:x0+8,y1:109,x2:x0+8,y2:178,stroke:"#0b0b0b","stroke-width":1,"stroke-dasharray":"2,2"});
+el(zs,"line",{x1:x0,y1:14,x2:x0,y2:76,stroke:"#0b0b0b","stroke-width":1});
+</script>
+</body></html>
