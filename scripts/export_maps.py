@@ -68,7 +68,7 @@ def main():
             arrays[f"{tag}__image"] = Xr[i, :-1].numpy()
             arrays[f"{tag}__valid"] = V[i].numpy()
             arrays[f"{tag}__mask"] = (Y[i] > 0).numpy()
-            x = (Xr[i:i + 1].float() - mean) / sd        # standardized as in training (cnrx.data.textures.load_set)
+            x = (Xr[i:i + 1].float() - mean) / sd        # standardized as in training (gnrx.data.textures.load_set)
             for name, net in nets.items():
                 arrays[f"{tag}__{name}"] = gnrx_map(net, x, a.device)[0].numpy().astype(np.float16)
             meta["ksdd2"].append({"test index": i, "defect pixels": int((Y[i] > 0).sum()), "maps": list(nets)})

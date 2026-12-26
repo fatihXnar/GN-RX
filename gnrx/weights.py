@@ -4,7 +4,7 @@ Layout: <out>/<Material>/weights/<model name>_s<seed>.pt, next to the results fi
 Each file holds the model kind, its constructor arguments, the state dict, and any statistics the model needs at
 test time (reference mean and covariance are buffers of CN-RX; Deep-RX keeps its latent RX statistics in "extra").
 
-  from cnrx.weights import load_model
+  from gnrx.weights import load_model
   m = load_model("runs/mixed_v2/supervised/Asphalt/weights/CN-RX_3_levels_10_s0.pt")   # eval mode, on the CPU
 """
 from __future__ import annotations
@@ -53,9 +53,9 @@ def load_model(path: str | Path, device: str = "cpu"):
         sys.path.insert(0, str(_SCRIPTS))
     blob = torch.load(path, map_location="cpu", weights_only=False)
     kind, args, st = blob["kind"], blob["args"], blob["state"]
-    if kind == "CNRX":
-        from train_cnrx import CNRX
-        m = CNRX(**args)
+    if kind in ("GNRXBase", "CNRX"):                    # "CNRX": the name before 26 Dec 2026
+        from train_gnrx_base import GNRXBase
+        m = GNRXBase(**args)
         m.load_state_dict({k: v.float() if v.is_floating_point() else v for k, v in st["model"].items()})
         m.crop_std = bool(blob["extra"].get("crop_std", False))   # trained on per-crop standardized crops
         return m.to(device).eval()

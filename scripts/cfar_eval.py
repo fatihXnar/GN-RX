@@ -3,7 +3,7 @@ data, and the threshold-free measures of the paper stay as they are.
 
 Rules (fixed 29 Nov ~16:30, before any result):
 * Targets: pixel false-alarm share alpha = 1e-3 and 1e-4; image false-alarm share beta = 0.05.
-* Empirical CFAR (cnrx.cfar): for every detector and every trained model (seed), the threshold t on its own score map
+* Empirical CFAR (gnrx.cfar): for every detector and every trained model (seed), the threshold t on its own score map
   is the one that a share alpha of the real pixels of defect-free CALIBRATION images exceeds; the image threshold A is
   the largest-region area (8-connected, of the mask map > t) that a share beta of the calibration images exceeds.
   The calibration images are unseen by the scored model, and the same images, rule, alpha and beta serve every
@@ -49,8 +49,8 @@ from pathlib import Path  # noqa: E402
 import numpy as np  # noqa: E402
 import torch  # noqa: E402
 
-from cnrx.cfar import cfar_report, chi2_threshold  # noqa: E402
-from cnrx.evaluate import auprc  # noqa: E402
+from gnrx.cfar import cfar_report, chi2_threshold  # noqa: E402
+from gnrx.evaluate import auprc  # noqa: E402
 
 CATS = ["carpet", "grid", "leather", "tile", "wood"]
 SHOW = ["pixel FAR", "pixel FAR, defect-free images", "recall", "precision", "F1", "IoU", "image FAR",
@@ -96,7 +96,7 @@ def gnrx_maps(path: str, X: torch.Tensor, device) -> torch.Tensor:
 
 
 def run_mvtec(a, device):
-    from cnrx.data.textures import load_set
+    from gnrx.data.textures import load_set
     import train_zero_baselines as Z
     per = {}                                      # detector -> [ {cfar, AUPRC} per (texture, seed) ] by texture
     for t in a.categories:
@@ -193,7 +193,7 @@ def hsi_u(X: torch.Tensor, kind: str, seed: int = 0):
 
 def run_hsi(a):
     import scipy.io as sio
-    from cnrx.hsi import scenes
+    from gnrx.hsi import scenes
     R = {}
     for f in scenes(Path(a.data), []):
         key = f"{f.parent.name}/{f.stem}"

@@ -31,7 +31,7 @@ Ablations: --rx robust, --refine none, --model nohead, --pyramid 3, --context of
 Running
   --pack G          G models (seeds) in one pass on the GPU; the results equal those of single training up to rounding
   --save-weights    keeps the models for load_weights and load_ensemble (GN-RX x M: the mean logit map of M seeds)
-  CNRX_POOL_CPU=1   keeps the training images in CPU memory (whole KolektorSDD2 images on 8 and 12 GB)
+  GNRX_POOL_CPU=1   keeps the training images in CPU memory (whole KolektorSDD2 images on 8 and 12 GB)
   --crop-rows R     trains on windows of R whole rows (KolektorSDD on 8 GB; its accuracy was not tested)
 Models whose results exist are skipped, so a stopped run goes on where it stopped. Results:
 <out>/<Material>/results_s<seed>.json, weights in <out>/<Material>/weights/. For KolektorSDD2 the log shows validation
@@ -40,8 +40,8 @@ covariance against its bound D / 0.03 + 1, float32 against float64, constant and
 
 Many other options (--help) were tried on validation data and are not part of the model of the paper: other heads and
 refinements, windows, pseudo-masks, feature noise, weight averaging, an ImageNet front end (--backbone), a mixture
-background. They are off by default. --draft is an earlier version. --model head and cnrx are its reference, the
-conditional RX of the package name cnrx.
+background. They are off by default. --draft is an earlier version. --model head and gnrx are its reference, the
+conditional RX of the package name gnrx.
 
 Example (KolektorSDD2, all masks, five seeds):
   python scripts/train_gnrx.py --final --mixed --refine none --pyramid 4 --dilate --img-topk 256 --epochs 200 --pack 2 \
@@ -66,12 +66,12 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
-import train_cnrx as TC
+import train_gnrx_base as TC
 import train_packed as TP
-from cnrx.data.textures import MATERIALS, load_set
-from cnrx.evaluate import auprc, pixel_metrics
-from cnrx.losses import PIXEL_EPS, dice_loss, log1mexp, pixel_loss, tv2d
-from cnrx.results import write_result
+from gnrx.data.textures import MATERIALS, load_set
+from gnrx.evaluate import auprc, pixel_metrics
+from gnrx.losses import PIXEL_EPS, dice_loss, log1mexp, pixel_loss, tv2d
+from gnrx.results import write_result
 
 RIDGE = TC.PIXEL_RIDGE          # 0.03
 ON_Z = ("gnrx", "nohead")       # models whose RX runs on z = [x; f]
@@ -583,7 +583,7 @@ def area_share(P: torch.Tensor, valid: torch.Tensor | None = None) -> torch.Tens
 
 
 def tv2d_real(P: torch.Tensor, valid: torch.Tensor | None = None) -> torch.Tensor:
-    """cnrx.losses.tv2d over the pairs of neighbouring real positions only (padded images): the mean absolute
+    """gnrx.losses.tv2d over the pairs of neighbouring real positions only (padded images): the mean absolute
     difference of vertical and of horizontal neighbours, averaged over the two directions. valid None: tv2d."""
     if valid is None:
         return tv2d(P)
@@ -919,7 +919,7 @@ def image_stats(s: torch.Tensor, f: torch.Tensor, valid: torch.Tensor | None = N
 
 
 class GNRXNet(torch.nn.Module):
-    """The CN-RX network (TC.CNRX: encoder, projections, scalars a0 and t, and for model 'head' its linear head)
+    """The CN-RX network (TC.GNRXBase: encoder, projections, scalars a0 and t, and for model 'head' its linear head)
     with the score of this study. Built like the labeled CN-RX of the paper, so the same seed gives the same
     initial encoder."""
 
@@ -933,7 +933,7 @@ class GNRXNet(torch.nn.Module):
         super().__init__()
         model = ALIASES.get(model, model)
         self.split = c if ridge_mode == "block" else 0
-        self.m = TC.CNRX(c, levels, term="cond", use_ux=True, res_head=(model != "nohead"), width=width, d=d,
+        self.m = TC.GNRXBase(c, levels, term="cond", use_ux=True, res_head=(model != "nohead"), width=width, d=d,
                          dilate=dilate)
         self.bb, self.bb_dim, self.bb_stage = (backbone if backbone not in ("", "none") else ""), int(bb_dim), int(bb_stage)
         if self.bb:                                     # --backbone: k frozen pretrained channels join the features
@@ -964,7 +964,7 @@ class GNRXNet(torch.nn.Module):
                             torch.nn.Conv2d(ci, co, 1))
         elif block != "plain":
             raise ValueError("--block: plain or ds")
-        self.on_z = model in ON_Z                       # RX of z = [x; f] (gnrx, nohead) or of the input (head, cnrx)
+        self.on_z = model in ON_Z                       # RX of z = [x; f] (gnrx, nohead) or of the input (head, base)
         self.refine = refine if refine != "none" else ""
         # valid_channel: the input carries one more channel after the c image channels, 1 at the real pixels of a
         # padded image (mirrored padding to a common size, e.g. KolektorSDD2). The encoder sees the c channels
@@ -1202,7 +1202,7 @@ class GNRXNet(torch.nn.Module):
             return fn(rx_image(Zn, self.rx, fn, self.trim, self.em_steps, self.ridge, self.split, self.info,
                                valid=valid, em_all=self.em_all, bg2=self.bg2))
         if self.rx == "plain":                          # head: in-crop RX on the input + linear head, b = 0;
-            return fn(TC.in_crop_rx(x, m.pixel_ridge))  # plain: the computation of the paper (cnrx/fastmath.py)
+            return fn(TC.in_crop_rx(x, m.pixel_ridge))  # plain: the computation of the paper (gnrx/fastmath.py)
         return fn(rx_image(x.flatten(2).transpose(1, 2), self.rx, fn, self.trim, self.em_steps, m.pixel_ridge, 0,
                            self.info))
 
@@ -1364,7 +1364,7 @@ def edge_targets(Y: torch.Tensor, dilate: int = 0, p: float = 0.0, valid: torch.
 def feature_mask_bank(H: int, W: int, n: int = 256, seed: int = 2000) -> torch.Tensor:
     """n DRAEM masks (n, H, W) bool for --feat-noise, drawn at the next multiple of 32 and cropped (the Perlin noise
     of DRAEM needs sides divisible by its largest scale)."""
-    from cnrx.data.draem import draem_mask
+    from gnrx.data.draem import draem_mask
     g = torch.Generator().manual_seed(seed)
     H2, W2 = -(-H // 32) * 32, -(-W // 32) * 32
     return torch.stack([draem_mask(H2, W2, g)[:H, :W] for _ in range(n)])
@@ -1385,7 +1385,7 @@ def train(X, Y, frac, seed, a, device, K=None, bank=None, stats=None, ignore=Non
     if S:                                                # the windows are what the model sees in training
         H = W = S
     batch = a.batch
-    torch.manual_seed(seed)                              # as train_packed.setup_cnrx: seed, labeled subset, model
+    torch.manual_seed(seed)                              # as train_packed.setup_base: seed, labeled subset, model
     labeled = labeled_subset(n, frac, seed, K, a.seen_kinds)
     if getattr(a, "labeled_mask", None) is not None:    # a fixed labeled set of the data (KolektorSDD2 splits)
         labeled = a.labeled_mask.clone()
@@ -1473,7 +1473,7 @@ def train(X, Y, frac, seed, a, device, K=None, bank=None, stats=None, ignore=Non
             x = torch.cat([x[:nl] * (1 - mk_) + mk_ * ((1 - beta) * tex + beta * x[:nl]), x[nl:]])
             y = torch.cat([mk_[:, 0], y[nl:] * 0])
         xin = torch.cat([x, v[:, None].to(x.dtype)], 1) if vc else x       # what the network reads
-        if a.model == "cnrx":                            # the computation of train_cnrx.train, for the parity test
+        if a.model == "base":                            # the computation of train_gnrx_base.train, for the parity test
             is_lab = (torch.arange(batch, device=device) < nl)[:, None, None]
             if step == 0:
                 with torch.no_grad():
@@ -1596,16 +1596,16 @@ def krx_allowed(x: torch.Tensor, q: float, valid: torch.Tensor | None = None, se
 
 
 def train_pack(data, specs, a, device, bank=None, stats=None):
-    """G models in one pass (cnrx/packed.py: every layer runs once for all models), each with its own start,
+    """G models in one pass (gnrx/packed.py: every layer runs once for all models), each with its own start,
     labeled crops, batches, masks, clipping and Adam state: the models of train() up to rounding.
 
     data: {material: (X, Y, K)} (standardized crops); specs: [(material, seed)]; bank, stats ({material: (mean,
     std)}): simulated anomalies (--sa; data holds the clean crops then). Returns the trained GNRXNet models (eval)
     and the reconstruction loss every 500 steps, one entry per spec."""
-    from cnrx.packed import Packed
+    from gnrx.packed import Packed
     a.model = ALIASES.get(a.model, a.model)
-    if a.model == "cnrx":
-        raise SystemExit("--pack: the model cnrx is the parity model of the unpacked loop")
+    if a.model == "base":
+        raise SystemExit("--pack: the model base is the parity model of the unpacked loop")
     mats = list(dict.fromkeys(m for m, _ in specs))
     if getattr(a, "img_head", False) and not getattr(a, "mixed", False):
         raise SystemExit("--img-head needs image labels (--mixed)")
@@ -2129,7 +2129,7 @@ def smooth_maps(s: torch.Tensor, sigma: float) -> torch.Tensor:
 
 
 def predict(net, X, device):
-    if net.model == "cnrx":
+    if net.model == "base":
         return TC.predict(net.m, X, device)
     t0 = time.time()
     H, W = X.shape[2:]
@@ -2344,8 +2344,8 @@ def result_name(a) -> str:
     aug = " noaug" if a.no_augment else ""
     g = "GN-RX" if model == "gnrx" else "GN-RX no head"
     if a.steps == 0:                                     # head = 0: RX on the input with the ridge of the paper
-        return f"RX on the input [train_gnrx] {rx} 0%" if model in ("head", "cnrx") else f"{g} untrained {arch} {rx} 0%"
-    if model == "cnrx":
+        return f"RX on the input [train_gnrx] {rx} 0%" if model in ("head", "base") else f"{g} untrained {arch} {rx} 0%"
+    if model == "base":
         return f"CN-RX b=0 [train_gnrx] {arch}{kinds}{aug}{st} {a.fraction:.0%}"
     if model == "head":
         return f"RX + head [train_gnrx] {arch} {rx}{kinds}{aug}{st} {a.fraction:.0%}"
@@ -2538,7 +2538,7 @@ def apply_pseudo(Y: torch.Tensor, labeled: torch.Tensor | None, path: str):
 def load_material(a, sets, mat):
     """The crops of one material: training (the clean crops for --sa), test, validation, shift validation."""
     d = {}
-    if os.environ.get("CNRX_POOL_CPU") == "1":          # 8 Dec 2026 (16 GB laptop): the float16 values of the CPU pool,
+    if os.environ.get("GNRX_POOL_CPU") == "1":          # 8 Dec 2026 (16 GB laptop): the float16 values of the CPU pool,
         X, Y, K = TP.load_train(sets / mat)              # standardized in chunks: the same values as load_set followed
     else:                                                # by Pool(...).half(), without the float32 copy (5.8 GB, KSDD2)
         X, Y, K = load_set(sets / mat, "Train")
@@ -2571,7 +2571,7 @@ def load_material(a, sets, mat):
 
 def real_only(s: torch.Tensor, X: torch.Tensor, valid_channel: bool) -> torch.Tensor:
     """Score maps s (n, H, W) with the padded positions (valid channel of X below 0.5) set to NaN, which the metrics
-    leave out (cnrx.evaluate drops non-finite scores). Unchanged without a valid-pixel channel."""
+    leave out (gnrx.evaluate drops non-finite scores). Unchanged without a valid-pixel channel."""
     if not valid_channel:
         return s
     return s.masked_fill(X[:, -1].reshape(s.shape) < 0.5, float("nan"))
@@ -2692,10 +2692,10 @@ def finish(a, net, hist, t_train, mat, seed, name, d, device):
         ss = predict(net, Xs, device)[0]
         r["shift validation AUPRC"], r["shift validation per kind"], _ = pixel_metrics(ss, Ys, Ks, device, roc=False)
     t_checks = time.time()
-    if not a.no_checks and a.model != "cnrx":
+    if not a.no_checks and a.model != "base":
         r["numeric"] = numeric_checks(net, Xt, Yt, device, steps=a.steps)
     t_extra = time.time()
-    for spec in a.extra_test if a.model != "cnrx" else []:
+    for spec in a.extra_test if a.model != "base" else []:
         nm, tmpl = spec.split("=", 1)
         r.setdefault("extra tests", {})[nm] = extra_test(net, tmpl.format(mat=mat), *d["stats"], device)
         w0 = net.window
@@ -2709,7 +2709,7 @@ def finish(a, net, hist, t_train, mat, seed, name, d, device):
     path = Path(a.out) / mat / f"results_s{seed}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     if a.save_weights:                                   # the trained model, for figures and later tests
-        from cnrx.weights import weight_path
+        from gnrx.weights import weight_path
         wp = weight_path(a.out, mat, name, seed)
         wp.parent.mkdir(parents=True, exist_ok=True)
         torch.save({"kind": "gnrx", "name": name, "material": mat, "seed": seed, "channels": int(Xt.shape[1]),
@@ -2734,7 +2734,7 @@ def load_weights(path, device="cpu"):
 class Ensemble(torch.nn.Module):
     """GN-RX with M models (26 Nov 2026): the mean of the logit maps of M independently trained seeds, M x 19,168
     parameters; M = 1 is the single model (the default everywhere). A size the user chooses, like the width of a
-    network: nothing is tuned. With M > 1 the models run as one packed network (cnrx.packed: every convolution one
+    network: nothing is tuned. With M > 1 the models run as one packed network (gnrx.packed: every convolution one
     grouped convolution, one pass for all M), which gives the same maps as M separate calls."""
 
     def __init__(self, nets: list, packed: bool = True):
@@ -2743,7 +2743,7 @@ class Ensemble(torch.nn.Module):
         self.M, self.model = len(nets), nets[0].model
         self._packed = None
         if packed and self.M > 1:
-            from cnrx.packed import Packed
+            from gnrx.packed import Packed
             self._packed = Packed(list(nets))
 
     def parameter_count(self) -> int:
@@ -2868,8 +2868,8 @@ def build_parser(sets_required: bool = True) -> argparse.ArgumentParser:
     ap.add_argument("--materials", nargs="+", default=["all"])
     ap.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
     ap.add_argument("--fraction", type=float, default=0.0)
-    ap.add_argument("--model", choices=["gnrx", "nohead", "head", "cnrx", "grxh", "grx"], default="gnrx",
-                    help="gnrx: GN-RX (the main model); nohead: without the head; head: RX on the input + head; cnrx: "
+    ap.add_argument("--model", choices=["gnrx", "nohead", "head", "base", "grxh", "grx"], default="gnrx",
+                    help="gnrx: GN-RX (the main model); nohead: without the head; head: RX on the input + head; base: "
                          "that model with plain RX computed by this script's training loop, for the parity test "
                          "against train_packed; grxh, grx: the earlier names of gnrx, nohead")
     ap.add_argument("--rx", choices=["plain", "robust", "em"], default="em")
@@ -3123,7 +3123,7 @@ def finish_args(a):
 
 def main():
     a = finish_args(build_parser().parse_args(expand_presets(sys.argv[1:])))
-    if a.model == "cnrx" and (a.steps == 0 or a.rx != "plain"):
+    if a.model == "base" and (a.steps == 0 or a.rx != "plain"):
         a.rx = "plain"
     if a.sa and (a.fraction > 0 or a.model not in ON_Z):
         raise SystemExit("--sa is the zero-label setting of the models gnrx and nohead")
@@ -3170,14 +3170,14 @@ def main():
             path = Path(a.out) / mat / f"results_s{seed}.json"
             if not (path.exists() and name in json.loads(path.read_text())):
                 todo.append((mat, seed))
-    if a.pack and a.steps > 0 and a.model != "cnrx":      # packs on the device: no worker processes
+    if a.pack and a.steps > 0 and a.model != "base":      # packs on the device: no worker processes
         print(f"{name}: {len(todo)} models to train in packs of {a.pack}", flush=True)
         if a.threads:
             torch.set_num_threads(a.threads)
-        from cnrx.gpu import limit_gpu_memory
+        from gnrx.gpu import limit_gpu_memory
         limit_gpu_memory(a.device)
         if torch.device(a.device).type == "cuda":
-            torch.backends.cudnn.benchmark = os.environ.get("CNRX_DETERMINISTIC") != "1"
+            torch.backends.cudnn.benchmark = os.environ.get("GNRX_DETERMINISTIC") != "1"
             torch.backends.cuda.preferred_linalg_library("cusolver")
         if todo:
             run_packed(a, todo, name, sets)
@@ -3200,10 +3200,10 @@ def main():
         torch.set_num_threads(a.threads)
     elif a.shard:
         torch.set_num_threads(1)                         # N workers: one CPU thread each (the GPU does the work)
-    from cnrx.gpu import limit_gpu_memory
+    from gnrx.gpu import limit_gpu_memory
     limit_gpu_memory(a.device)
     if torch.device(a.device).type == "cuda":
-        torch.backends.cudnn.benchmark = os.environ.get("CNRX_DETERMINISTIC") != "1"
+        torch.backends.cudnn.benchmark = os.environ.get("GNRX_DETERMINISTIC") != "1"
         torch.backends.cuda.preferred_linalg_library("cusolver")       # small batched factorizations
     run(a, todo, name, sets)
 

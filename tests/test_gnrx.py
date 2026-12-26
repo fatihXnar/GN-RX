@@ -1,6 +1,6 @@
 """GN-RX (scripts/train_gnrx.py; the studies R and S of the suite).
 
-1. The training loop of train_gnrx.py is the one of the paper: with --model cnrx it gives the same model as
+1. The training loop of train_gnrx.py is the one of the paper: with --model base it gives the same model as
    train_packed.py --variant rxp (float64: the same computation must agree to about 1e-9).
 2. The RX functions: classical RX of the paper for mode plain, affine invariance, the EM step removes the
    contamination of the background by the anomalies, the untrained model is RX on the input.
@@ -24,7 +24,7 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT)]
-import train_cnrx as TC    # noqa: E402
+import train_gnrx_base as TC    # noqa: E402
 import train_gnrx as TG    # noqa: E402
 import train_packed as TP  # noqa: E402
 
@@ -62,7 +62,7 @@ def float64(monkeypatch):
 
 
 @pytest.mark.parametrize("frac", [0.25, 1.0])
-def test_loop_gives_the_packed_cnrx(float64, monkeypatch, frac):
+def test_loop_gives_the_packed_base(float64, monkeypatch, frac):
     X, Y, _ = toy(dtype=torch.float64)
     monkeypatch.setitem(TP.ARCH, "width", 8)
     monkeypatch.setitem(TP.ARCH, "d", 8)
@@ -70,9 +70,9 @@ def test_loop_gives_the_packed_cnrx(float64, monkeypatch, frac):
     monkeypatch.setattr(TP, "FIXED_B", [0.0])
     monkeypatch.setattr(TP, "MLP_IN", [None])
     steps, seed = 8, 3
-    packed, _, _, _ = TP.train_cnrx_packed(TP.Pool({"T": (X, Y)}, "cpu"), [("T", seed, frac)], steps, "cpu", False,
+    packed, _, _, _ = TP.train_base_packed(TP.Pool({"T": (X, Y)}, "cpu"), [("T", seed, frac)], steps, "cpu", False,
                                            term="cond", use_ux=True, res_head=True)
-    net, _ = TG.train(X, Y, frac, seed, args(model="cnrx", rx="plain", steps=steps, fraction=frac), "cpu")
+    net, _ = TG.train(X, Y, frac, seed, args(model="base", rx="plain", steps=steps, fraction=frac), "cpu")
     a, b = packed[0].state_dict(), net.m.state_dict()
     worst = max(float((a[k] - b[k]).abs().max() / a[k].abs().max().clamp(min=1e-12))
                 for k in a if a[k].is_floating_point())

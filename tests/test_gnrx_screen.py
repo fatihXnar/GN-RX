@@ -1,5 +1,4 @@
-"""The options of the tuning screen of GN-RX (scripts/train_gnrx.py), its numerical checks, and the screen itself
-(scripts/gnrx_screen.py).
+"""The options of GN-RX (scripts/train_gnrx.py) and its numerical checks.
 
 1. Every option keeps the start of the model: the untrained model is RX on the input with the robust background.
 2. Without the decoder, a random start of the head gives the features their first gradient; with a zero head the
@@ -275,7 +274,7 @@ def test_results_carry_checks_and_shift_validation(tmp_path, monkeypatch):
 def test_histogram_ap_and_extra_tests(tmp_path, monkeypatch):
     """The histogram AUPRC equals the exact one up to the bin width; --extra-test scores images of another size with
     the statistics of the training set."""
-    from cnrx.evaluate import auprc
+    from gnrx.evaluate import auprc
     g = torch.Generator().manual_seed(0)
     y = torch.rand(30, 1024, generator=g) < 0.05
     sc = torch.randn(30, 1024, generator=g) * 3 + y.float() * 4
@@ -419,7 +418,7 @@ def test_crop_batch_and_offsets():
 
 
 def test_pool2_is_max_pool2d():
-    import train_cnrx as TC
+    import train_gnrx_base as TC
     for shape in ((2, 8, 64, 64), (1, 5, 30, 46), (1, 3, 31, 46)):
         h = torch.randn(shape, generator=torch.Generator().manual_seed(0))
         h[0, 0, :4, :4] = 1.0                            # ties
@@ -940,10 +939,10 @@ def test_safe_head_centres_over_the_real_pixels():
 
 
 def test_one_sort_metrics_equal_the_reference():
-    """cnrx.evaluate.pixel_metrics (one sort, any order inside a block of ties) gives the values of auprc_and_kinds
+    """gnrx.evaluate.pixel_metrics (one sort, any order inside a block of ties) gives the values of auprc_and_kinds
     (stable mergesort) and auroc (rankdata): identical AP and per-kind AP, AUROC up to the last rounding; with many
     ties, non-finite scores, and labels of three kinds."""
-    from cnrx.evaluate import auprc_and_kinds, auroc, pixel_metrics
+    from gnrx.evaluate import auprc_and_kinds, auroc, pixel_metrics
     g = torch.Generator().manual_seed(3)
     for tied in (False, True):
         s = torch.randn(30000, generator=g)

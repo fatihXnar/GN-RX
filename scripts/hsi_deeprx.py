@@ -7,7 +7,7 @@ lambda2 = 0.9; 300 epochs; then RX (eq. 4: background mean and covariance of the
 pixel. The paper leaves open the activation, the optimizer, the learning rate, the batch size, the preprocessing and
 whether RX reads the sampled code or its mean; here: ReLU, Adam with learning rate 1e-3, batches of 256 pixels,
 bands standardized over the scene (as every other detector in scripts/hsi_kernel_rx.py), and the latent mean (the
-deterministic code). RX: classical global RX with a negligible ridge (cnrx.evaluate.raw_rx, 1e-6 x mean variance).
+deterministic code). RX: classical global RX with a negligible ridge (gnrx.evaluate.raw_rx, 1e-6 x mean variance).
 Each scene is its own training set (transductive, no labels), several seeds.
 
 The convolutional Deep-RX of scripts/train_zero_baselines.py is our adaptation of the same idea to RGB images (a
@@ -32,7 +32,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 
-from cnrx.evaluate import auprc, auroc, raw_rx
+from gnrx.evaluate import auprc, auroc, raw_rx
 
 HIDDEN, LATENT, LAM_REC, LAM_KL, EPOCHS = (128, 64, 32), 10, 0.1, 0.9, 300
 
@@ -91,7 +91,7 @@ def deeprx_scene(X: torch.Tensor, seed: int, epochs: int = EPOCHS, batch: int = 
 
 
 def main():
-    from cnrx.hsi import scenes
+    from gnrx.hsi import scenes
     import scipy.io as sio
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="../Data/Real")

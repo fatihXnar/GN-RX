@@ -234,11 +234,11 @@ function bars(rows,y0,bh,gap,scale,fmt){rows.forEach((d,i)=>{const y=y0+i*(bh+ga
   const w=Math.max(6,scale(d[1]));
   el(zs,"path",{d:`M${x0},${y}h${w-3}a3,3 0 0 1 3,3v${bh-6}a3,3 0 0 1 -3,3h-${w-3}z`,fill:d[2]?"#2a78d6":"#b9b8b2"});
   el(zs,"text",{x:x0+w+6,y:y+bh/2+4,"font-size":"11","font-weight":700,fill:"#0b0b0b"},fmt(d[1]));});}
-el(zs,"text",{x:0,y:10,"font-size":"9.5","font-weight":700,fill:"#8a8984","letter-spacing":".4"},"CPU MS PER IMAGE");
+el(zs,"text",{x:0,y:10,"font-size":"9.5","font-weight":700,fill:"#8a8984","letter-spacing":".4"},"CPU MS PER IMAGE (LOG SCALE)");
 bars([["GN-RX (19k)",93,1],["Božič et al. (15.6M)",884,0],["SuperSimpleNet (33.7M)",1622,0]],
   16,15,5,v=>(Math.log10(v)-1)/(Math.log10(3000)-1)*W,v=>v+" ms");
 el(zs,"text",{x:x0,y:89,"font-size":"10.5",fill:"#52514e"},"9.5× and 17× faster");
-el(zs,"text",{x:0,y:106,"font-size":"9.5","font-weight":700,fill:"#8a8984","letter-spacing":".4"},"PIXEL FALSE ALARMS ÷ TARGET, α = 10⁻³");
+el(zs,"text",{x:0,y:106,"font-size":"9.5","font-weight":700,fill:"#8a8984","letter-spacing":".4"},"PIXEL FALSE ALARMS ÷ TARGET, α = 10⁻³ (LOG SCALE)");
 bars([["GN-RX",1.6,1],["PaDiM",3.6,0],["PatchCore",15,0],["EfficientAD-S",103,0]],
   110,14,4,v=>8+Math.log10(v)/Math.log10(300)*(W-8),v=>v+"×");
 el(zs,"line",{x1:x0+8,y1:109,x2:x0+8,y2:178,stroke:"#0b0b0b","stroke-width":1,"stroke-dasharray":"2,2"});

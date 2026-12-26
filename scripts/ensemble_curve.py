@@ -47,7 +47,7 @@ SHOWN = ("pixel AUPRC", "image AP", "pixel AUROC", "AUPRO", "image AUROC")   # t
 def score_mvtec(s: torch.Tensor, T: dict) -> dict:
     """score plus the MVTec AD measures of the paper (eval_mvtec_metrics.py): pixel AUROC, AUPRO up to FPR 0.3, and
     image AUROC with the image score of every model there (the maximum of the map after a Gaussian blur, sigma 4)."""
-    from cnrx.evaluate import auroc
+    from gnrx.evaluate import auroc
     from eval_mvtec_metrics import aupro, image_scores
     r = score(s, T)
     v, y = T["V"], T["Y"]
@@ -78,7 +78,7 @@ def model_maps(path: str, X: torch.Tensor, device, views: int = 1) -> tuple[torc
             from flip_select import view_maps
             return view_maps(lambda Z: logit_maps(net, Z, device), X, views)[views], net.n_parameters()
         return logit_maps(net, X, device), net.n_parameters()
-    from cnrx.weights import load_model
+    from gnrx.weights import load_model
     import train_fair as TF
     import train_packed as TP
     m = load_model(path, device)

@@ -1,6 +1,6 @@
 import torch
 
-from cnrx.data.illumination import (IlluminationConfig, fractal_perlin_2d, illuminate, illumination_field,
+from gnrx.data.illumination import (IlluminationConfig, fractal_perlin_2d, illuminate, illumination_field,
                                     perlin_2d)
 
 

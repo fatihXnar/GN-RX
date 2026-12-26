@@ -20,7 +20,7 @@ Everything else is train_gnrx.train with the given model options (default: the f
 of the scene (default 48; the scenes are 80 to 150 pixels on a side).
 
 Scores per scene: AUROC and AUPRC of the trained model, and of the untrained one (the same seed) for reference.
-Development / held-out scenes: cnrx/splits.py (--part dev | held | all).
+Development / held-out scenes: gnrx/splits.py (--part dev | held | all).
 
     python scripts/hsi_gnrx_train.py --data ../Data/Real --out runs/hsi_train --part dev --seeds 0 1 2 [model options]
 """
@@ -42,9 +42,9 @@ import scipy.io as sio
 import torch
 
 import train_gnrx as TG
-from cnrx.evaluate import auprc, auroc
-from cnrx.splits import HSI_DEV, HSI_HELD
-from cnrx.hsi import scenes
+from gnrx.evaluate import auprc, auroc
+from gnrx.splits import HSI_DEV, HSI_HELD
+from gnrx.hsi import scenes
 
 
 def spectral_bank(R: torch.Tensor, mean: torch.Tensor, std: torch.Tensor, size: int, n: int, seed: int):

@@ -1,7 +1,7 @@
-"""The speed-up of Nov. 2026 (cnrx/fastmath.py) computes the same CN-RX as before (CNRX_LEGACY=1).
+"""The speed-up of Nov. 2026 (gnrx/fastmath.py) computes the same CN-RX as before (GNRX_LEGACY=1).
 
 In float64 the fast and the legacy computation must agree to rounding (about 1e-9 relative or better), for the
-scores, the gradients and complete packed training runs. Data tests need the 64 x 64 crops (CNRX_SETS, default
+scores, the gradients and complete packed training runs. Data tests need the 64 x 64 crops (GNRX_SETS, default
 ../Data/Suite/syn64) and are skipped without them.
   python -m pytest tests/test_fast_exact.py -q
 """
@@ -16,11 +16,11 @@ sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "scripts"))
 import pytest
 import torch
 
-from cnrx.fastmath import schur_map, spd_inverse
-from cnrx.fastmath import chol_inverse
-import train_cnrx as TC
+from gnrx.fastmath import schur_map, spd_inverse
+from gnrx.fastmath import chol_inverse
+import train_gnrx_base as TC
 
-SETS = Path(os.environ.get("CNRX_SETS", ROOT.parent / "Data/Suite/syn64"))
+SETS = Path(os.environ.get("GNRX_SETS", ROOT.parent / "Data/Suite/syn64"))
 
 
 @pytest.fixture()
@@ -32,7 +32,7 @@ def legacy_switch():
 
 def model(dt, width=8, head=True):
     torch.manual_seed(0)
-    m = TC.CNRX(3, levels=3, res_head=head, width=width, d=8).to(dt)
+    m = TC.GNRXBase(3, levels=3, res_head=head, width=width, d=8).to(dt)
     with torch.no_grad():
         for p in m.parameters():
             p.add_(0.05 * torch.randn_like(p))
@@ -94,24 +94,24 @@ def test_eval_keeps_no_features():
 
 
 @pytest.mark.skipif(not (SETS / "Asphalt" / "train.pt").exists(), reason="no data")
-@pytest.mark.parametrize("kind", ["cnrx", "mae_robust"])
+@pytest.mark.parametrize("kind", ["base", "mae_robust"])
 def test_packed_training_fast_equals_legacy(legacy_switch, monkeypatch, kind):
     import train_packed as TP
-    from cnrx.data.textures import load_set
+    from gnrx.data.textures import load_set
     torch.set_default_dtype(torch.float64)
     monkeypatch.setattr(torch.Tensor, "float", lambda self, *a, **k: self.double())
     try:
         d = {m: tuple(t.double() if i == 0 else t for i, t in enumerate(load_set(SETS / m, "Train")[:2]))
              for m in ("Asphalt",)}
-        specs = [("Asphalt", 0, 0.05 if kind == "cnrx" else 0.0)]
+        specs = [("Asphalt", 0, 0.05 if kind == "base" else 0.0)]
         res = {}
         for leg in (True, False):
             legacy_switch[0] = leg
             pool = TP.Pool(d, "cpu")
-            if kind == "cnrx":
-                ms, *_ = TP.train_cnrx_packed(pool, specs, 8, "cpu", False, res_head=True)
+            if kind == "base":
+                ms, *_ = TP.train_base_packed(pool, specs, 8, "cpu", False, res_head=True)
             else:
-                ms, *_ = TP.train_cnrx_packed(pool, specs, 8, "cpu", True, 1.0, 16, 0.6, robust=2.0)
+                ms, *_ = TP.train_base_packed(pool, specs, 8, "cpu", True, 1.0, 16, 0.6, robust=2.0)
             res[leg] = ms[0].state_dict()
         for k, v in res[True].items():
             if v.is_floating_point():
@@ -122,23 +122,23 @@ def test_packed_training_fast_equals_legacy(legacy_switch, monkeypatch, kind):
 
 
 @pytest.mark.skipif(not (SETS / "Asphalt" / "train.pt").exists(), reason="no data")
-@pytest.mark.parametrize("kind", ["cnrx", "mae_robust"])
+@pytest.mark.parametrize("kind", ["base", "mae_robust"])
 def test_step_graph_logic_equals_eager(kind):
     """The CUDA-graph runner of train_packed (warm-up, check from a saved state, fixed input buffers, replay) with
     an eager stand-in for the graph (CPU): the trained models equal plain eager training exactly."""
     import train_packed as TP
-    from cnrx.data.textures import load_set
+    from gnrx.data.textures import load_set
     d = {m: load_set(SETS / m, "Train")[:2] for m in ("Asphalt",)}
-    specs = [("Asphalt", 0, 0.05 if kind == "cnrx" else 0.0), ("Asphalt", 1, 0.05 if kind == "cnrx" else 0.0)]
+    specs = [("Asphalt", 0, 0.05 if kind == "base" else 0.0), ("Asphalt", 1, 0.05 if kind == "base" else 0.0)]
     res = {}
     for test in (False, True):
         TP.GRAPH_TEST[0] = test
         try:
             pool = TP.Pool(d, "cpu")
-            if kind == "cnrx":
-                ms, *_ = TP.train_cnrx_packed(pool, specs, 9, "cpu", False, res_head=True)
+            if kind == "base":
+                ms, *_ = TP.train_base_packed(pool, specs, 9, "cpu", False, res_head=True)
             else:
-                ms, *_ = TP.train_cnrx_packed(pool, specs, 9, "cpu", True, 1.0, 16, 0.6, robust=2.0)
+                ms, *_ = TP.train_base_packed(pool, specs, 9, "cpu", True, 1.0, 16, 0.6, robust=2.0)
         finally:
             TP.GRAPH_TEST[0] = False
         res[test] = [m.state_dict() for m in ms]
@@ -153,7 +153,7 @@ def test_cuda_graph_training_close_to_eager():
     """On a GPU: packed CN-RX training with the CUDA graph is used (not the eager fallback) and gives the same
     models as eager training up to rounding (scores of the trained models on held-out crops)."""
     import train_packed as TP
-    from cnrx.data.textures import load_set
+    from gnrx.data.textures import load_set
     d = {m: load_set(SETS / m, "Train")[:2] for m in ("Asphalt",)}
     Xv = load_set(SETS / "Asphalt", "Validation")[0][:16].cuda()
     specs = [("Asphalt", s, 0.05) for s in range(4)]
@@ -162,7 +162,7 @@ def test_cuda_graph_training_close_to_eager():
         TP.GRAPH[0] = g
         try:
             pool = TP.Pool(d, "cuda")
-            ms, *_ = TP.train_cnrx_packed(pool, specs, 60, "cuda", False, res_head=True)
+            ms, *_ = TP.train_base_packed(pool, specs, 60, "cuda", False, res_head=True)
         finally:
             TP.GRAPH[0] = True
         with torch.no_grad():
@@ -177,7 +177,7 @@ def test_fold_and_layout_equal(width, head, dilate):
     """The merged inference maps (FOLD) and the channels-last layout (CL) give the same scores (float64)."""
     dt = torch.float64
     torch.manual_seed(0)
-    m = TC.CNRX(3, levels=3, res_head=head, width=width, d=8, dilate=dilate).to(dt)
+    m = TC.GNRXBase(3, levels=3, res_head=head, width=width, d=8, dilate=dilate).to(dt)
     with torch.no_grad():
         for p in m.parameters():
             p.add_(0.05 * torch.randn_like(p))

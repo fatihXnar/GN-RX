@@ -88,7 +88,7 @@ def test_epochs_in_train_packed(tmp_path, monkeypatch):
     d.mkdir(parents=True)
     for split in ("train", "validation", "test"):
         torch.save({"X": X, "Y": Y, "K": K, "train_mean": torch.zeros(3), "train_std": torch.ones(3)}, d / f"{split}.pt")
-    monkeypatch.setenv("CNRX_POOL_CPU", "0")
+    monkeypatch.setenv("GNRX_POOL_CPU", "0")
     monkeypatch.setattr(sys, "argv", ["train_packed.py", "--sets", str(tmp_path / "sets"), "--materials", "T",
                                       "--seeds", "0", "--kind", "PW", "--fraction", "0.25", "--epochs", "3",
                                       "--device", "cpu", "--out", str(tmp_path / "o")])

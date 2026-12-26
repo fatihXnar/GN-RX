@@ -30,7 +30,7 @@ from pathlib import Path
 import torch
 
 import train_zero_baselines as Z
-from cnrx.evaluate import auprc, auroc
+from gnrx.evaluate import auprc, auroc
 
 
 def load(sets: Path, split: str, material: str = "KSDD2"):

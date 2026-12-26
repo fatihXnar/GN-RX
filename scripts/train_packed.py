@@ -1,11 +1,11 @@
 """Packed training of the synthetic texture study: all materials and seeds of one model and one label fraction in
-one process and one pass per step (cnrx/packed.py).
+one process and one pass per step (gnrx/packed.py).
 
 Kinds and the scripts they replace (same models, same batches, same results files and names):
-  cnrx   scripts/train_cnrx.py --levels 3                       fractions > 0
+  base   scripts/train_gnrx_base.py --levels 3                       fractions > 0
   PW, UN scripts/train_fair.py --variants PW / UN               fractions > 0
-  mae    scripts/train_cnrx_ae.py --configs 1:0 (0% labels, reconstruction head)
-  pre    scripts/train_cnrx_ae.py --configs 0:0 --pretrain-steps N (pretrained with the head, then fine-tuned)
+  mae    scripts/train_gnrx_ae.py --configs 1:0 (0% labels, reconstruction head)
+  pre    scripts/train_gnrx_ae.py --configs 0:0 --pretrain-steps N (pretrained with the head, then fine-tuned)
 Each model keeps its own initialization, batches, masks, gradient clipping, and Adam state, so the results equal
 those of the separate scripts up to floating-point rounding (tests/test_packed.py).
 Models that are already in their results file are skipped. --pack limits the number of models per pass. Packing only
@@ -14,11 +14,11 @@ on its own already fills the GPU, so these are always trained one model per pass
 memory).
 Speed (Nov. 2026; the same training up to rounding): the CN-RX step is computed without host syncs, recorded once as
 a CUDA graph and replayed for crops below PACK_MAX_SIDE (StepGraph, checked against the eager step at the start of
-each run), and Adam is fused on CUDA. Switches: CNRX_CUDA_GRAPH=0, CNRX_FUSED_ADAM=0, CNRX_LEGACY=1.
-The weights of every model are saved to <out>/<Material>/weights/ (cnrx/weights.py, load_model).
+each run), and Adam is fused on CUDA. Switches: GNRX_TRAIN_GRAPH=0, GNRX_FUSED_ADAM=0, GNRX_LEGACY=1.
+The weights of every model are saved to <out>/<Material>/weights/ (gnrx/weights.py, load_model).
 "train seconds" is the packed training time divided by the number of models in the pass.
 Example:
-  python scripts/train_packed.py --kind cnrx --fraction 0.1 --sets ../Data/Synthetic/Cache/mixed_v2 \
+  python scripts/train_packed.py --kind base --fraction 0.1 --sets ../Data/Synthetic/Cache/mixed_v2 \
       --out runs/mixed_v2/supervised --device cuda
 """
 from __future__ import annotations
@@ -38,18 +38,18 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
-from cnrx.data.textures import MATERIALS, load_set
-from cnrx.evaluate import auprc, auroc
-from cnrx.fastmath import schur_map, spd_inverse
-from cnrx.packed import Packed, stacked_chol_inverse
-from cnrx.results import write_result
-from cnrx.weights import save_weights, weight_path
-import train_cnrx as TC
-import train_cnrx_ae as AE
-import train_cnrx_g as TG
+from gnrx.data.textures import MATERIALS, load_set
+from gnrx.evaluate import auprc, auroc
+from gnrx.fastmath import schur_map, spd_inverse
+from gnrx.packed import Packed, stacked_chol_inverse
+from gnrx.results import write_result
+from gnrx.weights import save_weights, weight_path
+import train_gnrx_base as TC
+import train_gnrx_ae as AE
+import train_gnrx_g as TG
 import train_fair as TF
-from cnrx.losses import pixel_loss, tv2d
-from cnrx.evaluate import per_kind
+from gnrx.losses import pixel_loss, tv2d
+from gnrx.evaluate import per_kind
 
 SCALARS = ("m.a0", "m.b", "m.t")
 
@@ -91,9 +91,9 @@ class Pool:
 
     def __init__(self, data: dict, device):
         self.off, xs, ys, o = {}, [], [], 0
-        # CNRX_POOL_CPU=1: the crops stay in CPU memory in float16 and each batch is moved to the device (for large
+        # GNRX_POOL_CPU=1: the crops stay in CPU memory in float16 and each batch is moved to the device (for large
         # inputs, e.g. 768 x 768 images, that do not fit into the GPU memory)
-        self.cpu = os.environ.get("CNRX_POOL_CPU") == "1"
+        self.cpu = os.environ.get("GNRX_POOL_CPU") == "1"
         self.dev = torch.device(device)
         for mat, (X, Y) in data.items():
             self.off[mat] = o
@@ -140,15 +140,15 @@ def nl_of(n_lab, n_unl, batch):
 
 
 # ----------------------------------------------------------------------------------------------- CN-RX family
-def setup_cnrx(c, n, seed, fraction, device, mae_family, init=None, levels=3, term="cond", use_ux=True,
+def setup_base(c, n, seed, fraction, device, mae_family, init=None, levels=3, term="cond", use_ux=True,
                res_head=False):
-    """As the start of train_cnrx.train (mae_family=False) or train_cnrx_ae.train (True), same RNG order."""
+    """As the start of train_gnrx_base.train (mae_family=False) or train_gnrx_ae.train (True), same RNG order."""
     torch.manual_seed(seed)
     labeled = torch.zeros(n, dtype=torch.bool)
     if fraction > 0:
         labeled[torch.randperm(n, generator=torch.Generator().manual_seed(seed + 23))[:round(fraction * n)]] = True
     L_idx, U_idx = labeled.nonzero()[:, 0], (~labeled).nonzero()[:, 0]
-    m = (TG.CNRXG if mae_family else TC.CNRX)(c, levels, term=term, use_ux=use_ux, res_head=res_head,
+    m = (TG.GNRXBaseG if mae_family else TC.GNRXBase)(c, levels, term=term, use_ux=use_ux, res_head=res_head,
                                               mlp_in=MLP_IN[0], **ARCH)
     dec = None
     if mae_family:
@@ -197,17 +197,17 @@ def crop_standardize(X: torch.Tensor, eps: float = CROP_STD_EPS) -> torch.Tensor
 
 
 ARCH = {"width": 16, "d": 8, "dilate": False, "attn": 0}      # encoder size, set from the command line in main()
-MLP_IN = [None]       # the MLP head of --variant mlp_* (train_cnrx.CNRX mlp_in), None: the linear residual head
+MLP_IN = [None]       # the MLP head of --variant mlp_* (train_gnrx_base.GNRXBase mlp_in), None: the linear residual head
 SYN = {"bank": None, "stats": {}}                             # simulated anomalies (--kind syn)
 
 
 STEPS_TAG = [""]                                              # " 6000 steps" when --steps is not 3000
 LR = [1e-3]                                                   # encoder / network learning rate (--lr)
 # Speed (Nov. 2026), the same training up to float rounding; environment switches for timing comparisons:
-#   CNRX_CUDA_GRAPH=0   no CUDA graph for the packed CN-RX training step (StepGraph)
-#   CNRX_FUSED_ADAM=0   the default multi-tensor Adam instead of the fused one (CUDA)
-GRAPH = [os.environ.get("CNRX_CUDA_GRAPH", "1") == "1"]
-FUSED_ADAM = [os.environ.get("CNRX_FUSED_ADAM", "1") == "1"]
+#   GNRX_TRAIN_GRAPH=0   no CUDA graph for the packed CN-RX training step (StepGraph)
+#   GNRX_FUSED_ADAM=0   the default multi-tensor Adam instead of the fused one (CUDA)
+GRAPH = [os.environ.get("GNRX_TRAIN_GRAPH", "1") == "1"]
+FUSED_ADAM = [os.environ.get("GNRX_FUSED_ADAM", "1") == "1"]
 GRAPH_TEST = [False]            # tests only: the graph logic with an eager stand-in (CPU)
 LAST_STEP_MODE = [""]           # how the last packed CN-RX training ran: "eager", "graph", "eager (graph failed)"
 
@@ -229,7 +229,7 @@ class StepGraph:
 
     Small models on 64 x 64 crops leave the GPU waiting for the CPU, which launches hundreds of tiny kernels per
     step. A CUDA graph records the step once and then launches it as one unit. The step must not wait for the GPU
-    (cnrx/fastmath.py) and its shapes must not change; the inputs are copied into fixed buffers before each replay.
+    (gnrx/fastmath.py) and its shapes must not change; the inputs are copied into fixed buffers before each replay.
     The first WARM steps run eagerly on a side stream (lazy initialization, Adam state). At the next step the graph
     is checked: the same step is run eagerly from a saved state and then from the graph, and the losses, reference
     statistics and parameter updates must agree up to rounding. If capture fails or the check does not pass, the
@@ -361,7 +361,7 @@ def ARCH_TAG():
 
 
 def make_bank(dtd_root, size, n=4000, seed=0):
-    """A pool of simulated anomalies exactly as DRAEM (Zavrtanik et al., 2021; cnrx/data/draem.py): Perlin masks with
+    """A pool of simulated anomalies exactly as DRAEM (Zavrtanik et al., 2021; gnrx/data/draem.py): Perlin masks with
     independent row and column scales 2^0 ... 2^5, rotated by U(-90, 90) degrees, threshold 0.5 (a mask may be
     empty: the crop then stays clean, as in DRAEM); DTD textures resized without antialiasing (cv2.resize) and
     changed by three distinct augmenters of DRAEM's list; the opacity beta ~ U(0, 0.8). A crop x gets
@@ -369,10 +369,10 @@ def make_bank(dtd_root, size, n=4000, seed=0):
     Returns masks (n, H, W) bool, textures (n, 3, H, W) uint8, beta (n,). Before 2026-11-16: isotropic Perlin
     noise, rotations by multiples of 90 degrees, other texture augmentations, empty masks skipped."""
     import train_zero_baselines as TZ
-    from cnrx.data.draem import draem_augment, draem_mask
+    from gnrx.data.draem import draem_augment, draem_mask
     # textures of at most 256 px (DRAEM's size), enlarged for larger images (DTD at 768 px would need 10 GB)
     tsize = min(size, 256)
-    dtd = TZ.load_dtd(Path(dtd_root), size=tsize, noise_fallback=os.environ.get("CNRX_NOISE_TEXTURES") == "1")
+    dtd = TZ.load_dtd(Path(dtd_root), size=tsize, noise_fallback=os.environ.get("GNRX_NOISE_TEXTURES") == "1")
     g = torch.Generator().manual_seed(seed)
     M, T, Bt = [], [], []
     n = n if size <= 64 else (1500 if size <= 256 else 400)        # GPU memory at 256 px and above
@@ -387,19 +387,19 @@ def make_bank(dtd_root, size, n=4000, seed=0):
     return torch.stack(M), torch.stack(T), torch.tensor(Bt)
 
 
-def train_cnrx_packed(pool, specs, steps, device, mae_family, lam_r=0.0, patch=8, ratio=0.4, inits=None,
+def train_base_packed(pool, specs, steps, device, mae_family, lam_r=0.0, patch=8, ratio=0.4, inits=None,
                       batch=8, lam_tv=0.01, lam_area=1.0, rho=0.10, levels=3, term="cond", use_ux=True,
                       res_head=False, robust=0.0, synthetic=False):
     """synthetic=True (0% labels): half of each batch gets simulated anomalies (SYN["bank"]) and is trained like
     labeled crops with their masks; the other half only updates the reference, as unlabeled crops.
-    specs: list of (material, seed, fraction). Returns the trained CNRX / CNRXG models (eval), the L_R history,
+    specs: list of (material, seed, fraction). Returns the trained GNRXBase / GNRXBaseG models (eval), the L_R history,
     and the first-layer low-pass shares before and after training, one entry per spec."""
     c, H, W = pool.X.shape[1:]
     N, G = H * W, len(specs)
     wraps, IDX, MASKS, nls = [], [], [], set()
     for g, (mat, seed, frac) in enumerate(specs):
         n = pool_len(pool, mat)
-        w, L_idx, U_idx, gen, mgen = setup_cnrx(c, n, seed, frac, device, mae_family,
+        w, L_idx, U_idx, gen, mgen = setup_base(c, n, seed, frac, device, mae_family,
                                                None if inits is None else inits[g], levels, term, use_ux,
                                                res_head)
         nl = batch // 2 if synthetic else nl_of(len(L_idx), len(U_idx), batch)
@@ -526,7 +526,7 @@ def train_cnrx_packed(pool, specs, steps, device, mae_family, lam_r=0.0, patch=8
             Phi = phi(x, P.call("features", x, enc_keys))
             Cr = C + ridge * C.diagonal(dim1=1, dim2=2).mean(1)[:, None, None] * eye
             if term == "cond" and not TC.LEGACY[0]:
-                # direct Schur form (cnrx/fastmath.py): u_fx = |G z + g|^2 / d_f, the same value as the difference of
+                # direct Schur form (gnrx/fastmath.py): u_fx = |G z + g|^2 / d_f, the same value as the difference of
                 # the two distances below, without host syncs; the joint distance only where it is needed
                 Gm, gv = schur_map(Cr, mu, c, fails)                            # (G, df, D), (G, df)
                 r = Phi @ Gm.transpose(1, 2)[:, None] + gv[:, None, None]        # (G, B, N, df)
@@ -709,7 +709,7 @@ def result_name(kind, frac, patch, ratio, pretrain_steps, clean=False, variant="
     if ROBUST_OPTS["crop"] > 0:
         rob += f" cropclean{ROBUST_OPTS['crop']:g}"
     lv = f"({levels} levels)"
-    if kind == "cnrx":
+    if kind == "base":
         return f"CN-RX {lv}{ARCH_TAG()}{VARIANT_TAGS[variant]}{rob}{AUG_TAG()} {frac:.0%}"
     if kind in ("PW", "UN", "PWRX"):
         wtag = "" if ARCH["width"] == 16 else f" w{ARCH['width']}"                   # matched sizes (--width)
@@ -732,9 +732,9 @@ def crop_side(folder):
 
 
 def load_train(folder):
-    """load_set(folder, "Train"); with CNRX_POOL_CPU=1 standardized in chunks into float16 (large images: the float32
+    """load_set(folder, "Train"); with GNRX_POOL_CPU=1 standardized in chunks into float16 (large images: the float32
     copies of load_set would need several times the memory)."""
-    if os.environ.get("CNRX_POOL_CPU") != "1":
+    if os.environ.get("GNRX_POOL_CPU") != "1":
         return load_set(folder, "Train")
     d = torch.load(Path(folder) / "train.pt", weights_only=False)
     X, m, sd = d["X"], d["train_mean"].view(1, -1, 1, 1), d["train_std"].view(1, -1, 1, 1)
@@ -748,7 +748,7 @@ def evaluate(kind, m, mat, seed, frac, a, sets, t_train, hist=None, lp=None):
     Xt, Yt, Kt = load_set(sets / mat, "Test")
     if CROP_STD[0]:
         Xt = crop_standardize(Xt)
-    if kind in ("cnrx", "syn"):
+    if kind in ("base", "syn"):
         s, t_inf = TC.predict(m, Xt, a.device)
         n = sum(p.numel() for p in m.parameters() if p.requires_grad)
         return {"AUPRC": auprc(s, Yt), "AUROC": auroc(s, Yt), "per kind": per_kind(s, Yt, Kt), "parameters": n,
@@ -783,7 +783,7 @@ def evaluate(kind, m, mat, seed, frac, a, sets, t_train, hist=None, lp=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--kind", required=True, choices=["cnrx", "PW", "UN", "PWRX", "mae", "pre", "syn"],
+    ap.add_argument("--kind", required=True, choices=["base", "PW", "UN", "PWRX", "mae", "pre", "syn"],
                     help="syn: 0%% labels, trained with the simulated anomalies of DRAEM (DTD textures, --dtd); "
                          "with --syn-recon also with the masked-reconstruction loss")
     ap.add_argument("--sets", required=True)
@@ -808,7 +808,7 @@ def main():
                     help="also retrain finished models that have no saved weights (same seed). Their reported result "
                          "is kept, the weights and the AUPRC of the rerun are added to it")
     ap.add_argument("--variant", choices=list(VARIANTS), default="cond",
-                    help="ablation of CN-RX (--kind cnrx): cond = CN-RX; feat = feature term not conditioned on the "
+                    help="ablation of CN-RX (--kind base): cond = CN-RX; feat = feature term not conditioned on the "
                          "pixels; joint = one Mahalanobis distance of pixels and features; noux = no in-crop RX term; res = CN-RX+P "
                          "(residual pointwise head); rxp = in-crop RX + pointwise head only (no feature distance, b = 0)")
     ap.add_argument("--robust", type=float, default=0.0,
@@ -825,7 +825,7 @@ def main():
                          "them for CN-RX, PW, U-Net, and --kind syn). Results are named '... noaug ...'")
     ap.add_argument("--crop-std", action="store_true",
                     help="standardize every crop per channel with its own mean and std (training and test; "
-                         "--kind cnrx, PW, UN): unaffected by per-channel gain and offset")
+                         "--kind base, PW, UN): unaffected by per-channel gain and offset")
     ap.add_argument("--width", type=int, default=16, help="channels of the first encoder level (doubled per level)")
     ap.add_argument("--d", type=int, default=8, help="feature channels per level")
     ap.add_argument("--dilate", action="store_true", help="dilation 2 in the last encoder level")
@@ -838,38 +838,38 @@ def main():
     ap.add_argument("--threads", type=int, default=0)
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     a = ap.parse_args()
-    from cnrx.gpu import limit_gpu_memory
+    from gnrx.gpu import limit_gpu_memory
     limit_gpu_memory(a.device)
     if a.threads:
         torch.set_num_threads(a.threads)
     if torch.device(a.device).type == "cuda":
         # fastest convolution kernels for the fixed batch shapes, unless repeatable training is asked for
-        torch.backends.cudnn.benchmark = os.environ.get("CNRX_DETERMINISTIC") != "1"
+        torch.backends.cudnn.benchmark = os.environ.get("GNRX_DETERMINISTIC") != "1"
     if a.kind == "mae":
         a.fraction = 0.0
-    if a.kind in ("cnrx", "PW", "UN", "PWRX", "pre") and a.fraction <= 0:
+    if a.kind in ("base", "PW", "UN", "PWRX", "pre") and a.fraction <= 0:
         raise SystemExit("this kind needs --fraction > 0")
     sets = Path(a.sets)
     mats = [m for m in MATERIALS if (sets / m / "train.pt").exists()] if a.materials == ["all"] else a.materials
     if a.clean and a.kind not in ("mae", "syn"):
         raise SystemExit("--clean is the one-class setting of the 0% head (--kind mae)")
-    if a.variant != "cond" and a.kind != "cnrx":
-        raise SystemExit("--variant is an ablation of CN-RX with labels (--kind cnrx)")
-    if a.robust > 0 and a.kind not in ("cnrx", "mae"):
-        raise SystemExit("--robust is for --kind cnrx or mae")
+    if a.variant != "cond" and a.kind != "base":
+        raise SystemExit("--variant is an ablation of CN-RX with labels (--kind base)")
+    if a.robust > 0 and a.kind not in ("base", "mae"):
+        raise SystemExit("--robust is for --kind base or mae")
     ROBUST_OPTS.update(on=a.robust_on, crop=a.robust_crop, aug=not a.no_augment)
-    if a.crop_std and a.kind not in ("cnrx", "PW", "UN", "PWRX"):
-        raise SystemExit("--crop-std is for the labeled models (--kind cnrx, PW, UN)")
-    if a.crop_std and os.environ.get("CNRX_POOL_CPU") == "1":
-        raise SystemExit("--crop-std is not supported with CNRX_POOL_CPU=1 (large images)")
+    if a.crop_std and a.kind not in ("base", "PW", "UN", "PWRX"):
+        raise SystemExit("--crop-std is for the labeled models (--kind base, PW, UN)")
+    if a.crop_std and os.environ.get("GNRX_POOL_CPU") == "1":
+        raise SystemExit("--crop-std is not supported with GNRX_POOL_CPU=1 (large images)")
     CROP_STD[0] = a.crop_std
     ARCH.update(width=a.width, d=a.d, dilate=a.dilate, attn=a.attn)
     LR[0] = a.lr
     STEPS_TAG[0] = (f" {a.epochs:g} epochs" if a.epochs else f" {a.steps} steps" if a.steps != 3000 else "") \
-        if a.kind in ("cnrx", "mae", "syn") else ""
+        if a.kind in ("base", "mae", "syn") else ""
     SYN["recon"] = a.syn_recon
-    if a.levels != 3 and a.kind not in ("cnrx", "mae", "syn"):
-        raise SystemExit("--levels is for --kind cnrx, mae or syn")
+    if a.levels != 3 and a.kind not in ("base", "mae", "syn"):
+        raise SystemExit("--levels is for --kind base, mae or syn")
     name = result_name(a.kind, a.fraction, a.patch, a.ratio, a.pretrain_steps, a.clean, a.variant, a.robust,
                        a.levels)
     todo = []
@@ -911,27 +911,27 @@ def main():
 
 def train_pack(a, pool, specs):
     hist = lp0 = lp1 = None
-    if a.kind == "cnrx":
+    if a.kind == "base":
         term, use_ux, res = VARIANTS[a.variant]
         FIXED_B[0] = 0.0 if a.variant in ("rxp", "head") or a.variant in MLP_VARIANTS else float("inf")
         MLP_IN[0] = MLP_VARIANTS.get(a.variant)
-        models, _, _, _ = train_cnrx_packed(pool, specs, a.steps, a.device, False, batch=a.batch, term=term,
+        models, _, _, _ = train_base_packed(pool, specs, a.steps, a.device, False, batch=a.batch, term=term,
                                             use_ux=use_ux, res_head=res, robust=a.robust, levels=a.levels)
     elif a.kind in ("PW", "UN", "PWRX"):
         models = train_fair_packed(pool, a.kind, specs, a.steps, a.device, batch=a.batch)
     elif a.kind == "syn":
         rec = SYN.get("recon", False)
-        models, _, _, _ = train_cnrx_packed(pool, specs, a.steps, a.device, rec, 1.0 if rec else 0.0, a.patch,
+        models, _, _, _ = train_base_packed(pool, specs, a.steps, a.device, rec, 1.0 if rec else 0.0, a.patch,
                                             a.ratio, batch=a.batch, robust=a.robust, levels=a.levels,
                                             res_head=True, synthetic=True)
     elif a.kind == "mae":
-        models, hist, lp0, lp1 = train_cnrx_packed(pool, specs, a.steps, a.device, True, 1.0, a.patch, a.ratio,
+        models, hist, lp0, lp1 = train_base_packed(pool, specs, a.steps, a.device, True, 1.0, a.patch, a.ratio,
                                                    batch=a.batch, robust=a.robust, levels=a.levels)
     else:
         pre = [(m, s, 0.0) for m, s, _ in specs]
-        inits, _, _, _ = train_cnrx_packed(pool, pre, a.pretrain_steps, a.device, True, 1.0, a.patch, a.ratio,
+        inits, _, _, _ = train_base_packed(pool, pre, a.pretrain_steps, a.device, True, 1.0, a.patch, a.ratio,
                                           batch=a.batch)
-        models, hist, lp0, lp1 = train_cnrx_packed(pool, specs, a.steps, a.device, True, 0.0, a.patch, a.ratio,
+        models, hist, lp0, lp1 = train_base_packed(pool, specs, a.steps, a.device, True, 0.0, a.patch, a.ratio,
                                                    inits=inits)
     return models, hist, lp0, lp1
 
@@ -968,7 +968,7 @@ def run_pack(a, pool, specs, sets, name):
                               {"in_channels": int(pool.X.shape[1]), "width": ARCH["width"]}, {"model": m},
                               {"crop_std": True} if CROP_STD[0] else None)
         else:
-            wp = save_weights(weight_path(a.out, mat, name, seed), "CNRX",
+            wp = save_weights(weight_path(a.out, mat, name, seed), "GNRXBase",
                               {"in_channels": m.c, "levels": len(m.blocks), "term": m.term, "use_ux": m.use_ux,
                                "res_head": m.res_head, "width": m.width, "d": m.d, "dilate": m.dilate,
                                "attn": m.n_attn, "mlp_in": m.mlp_in},

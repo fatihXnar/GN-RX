@@ -237,7 +237,7 @@ def run_hsi(root: Path) -> tuple[dict, list[str]]:
     mean, for the chi-square(dof), eigen (Gaussian) and t laws (nu from the kurtosis of the scene's own distances)."""
     import numpy as np
     import scipy.io as sio
-    from cnrx.hsi import scenes
+    from gnrx.hsi import scenes
     R = {}
     for f in scenes(root, []):
         d = sio.loadmat(f)
@@ -290,7 +290,7 @@ def main(argv=None):
     t0 = time.time()
     R, sims = {}, {}
     if a.mvtec_cal:
-        from cnrx.data.textures import load_set
+        from gnrx.data.textures import load_set
         for t in a.categories:
             X, _, _ = load_set(Path(a.mvtec_cal) / t, "Validation")
             files = sorted(glob.glob(a.mvtec_weights.format(t=t)))

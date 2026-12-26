@@ -49,7 +49,7 @@ from pathlib import Path  # noqa: E402
 
 import torch  # noqa: E402
 
-from cnrx.image_metrics import METRICS, metrics  # noqa: E402
+from gnrx.image_metrics import METRICS, metrics  # noqa: E402
 
 K = 256          # the frozen image score: mean of the 256 largest values
 

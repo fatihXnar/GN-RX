@@ -2,7 +2,7 @@
 import pytest
 import torch
 
-import cnrx.data.textures as T
+import gnrx.data.textures as T
 
 
 def _source(seed=0, n=256):

@@ -1,4 +1,4 @@
-"""CN-RX + Gaussianization (calibration) loss. Test script, the main model stays in train_cnrx.py.
+"""CN-RX + Gaussianization (calibration) loss. Test script, the main model stays in train_gnrx_base.py.
 
 Idea: train the encoder so that the conditional feature term of the background follows the chi-square law that
 RX assumes. If the background features are Gaussian, q = 24 u(f | x) ~ chi2(24). The Wilson-Hilferty transform
@@ -14,7 +14,7 @@ Loss L_G (no labels needed, all crops of the batch):
     so the "sphere" solution (all background at one radius) is not rewarded.
 Only the encoder gets gradient from L_G (x has no parameters). The pixel term u(x) is untouched.
 
-Total loss: supervised loss on labeled crops (as in train_cnrx.py) + lam_g L_G.
+Total loss: supervised loss on labeled crops (as in train_gnrx_base.py) + lam_g L_G.
 At 0%: the encoder is trained with L_G alone (3000 steps). The logit keeps b = 0 (exactly RX). The tuning-free
 "sum" score c u(x) + df u(f | x) (the joint Mahalanobis distance, both parts chi-square scaled) is the main
 0% score. The "equal" score log(1 + u(x)) + log(1 + u(f | x)) (both terms with mean about 1) is reported too.
@@ -26,7 +26,7 @@ Validation AUPRC is stored as well, so lam_g can be chosen on validation.
 
 Results: <out>/<Material>/results_s<seed>.json, names "CN-RX+G <lam> (3 levels) <frac>".
 Example:
-  python scripts/train_cnrx_g.py --sets ../Data/Synthetic/Cache/mixed_v1 --out runs/gauss --materials Wood --lams 0 0.3
+  python scripts/train_gnrx_g.py --sets ../Data/Synthetic/Cache/mixed_v1 --out runs/gauss --materials Wood --lams 0 0.3
 """
 from __future__ import annotations
 
@@ -44,12 +44,12 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
-from cnrx.data.textures import MATERIALS, load_set
-from cnrx.evaluate import auprc, auroc
-from train_cnrx import CNRX
-from cnrx.fastmath import chol_inverse
-from cnrx.losses import pixel_loss, tv2d
-from cnrx.evaluate import per_kind
+from gnrx.data.textures import MATERIALS, load_set
+from gnrx.evaluate import auprc, auroc
+from train_gnrx_base import GNRXBase
+from gnrx.fastmath import chol_inverse
+from gnrx.losses import pixel_loss, tv2d
+from gnrx.evaluate import per_kind
 
 
 def wilson_hilferty(q: torch.Tensor, k: int) -> torch.Tensor:
@@ -86,7 +86,7 @@ def gauss_loss(Phi: torch.Tensor, w: torch.Tensor, c: int, ridge: float = 1e-3, 
     return ((z[keep] - target[keep]) ** 2).mean()
 
 
-class CNRXG(CNRX):
+class GNRXBaseG(GNRXBase):
     """CN-RX that keeps the features of the last forward pass with gradient (for L_G, no second pass)."""
     def phi(self, x):
         P = super().phi(x)
@@ -100,7 +100,7 @@ def train(X, Y, fraction, steps, seed, device, lam_g, levels=3, batch=8, lam_tv=
     labeled = torch.zeros(n, dtype=torch.bool)
     labeled[torch.randperm(n, generator=torch.Generator().manual_seed(seed + 23))[:round(fraction * n)]] = True
     L_idx, U_idx = labeled.nonzero()[:, 0], (~labeled).nonzero()[:, 0]
-    m = CNRXG(X.shape[1], levels).to(device)
+    m = GNRXBaseG(X.shape[1], levels).to(device)
     params = [p for p in m.parameters() if p.requires_grad]
     scal = [m.a0, m.b, m.t]
     opt = torch.optim.Adam([{"params": [p for p in params if all(p is not q for q in scal)], "lr": 1e-3},

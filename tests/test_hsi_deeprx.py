@@ -10,7 +10,7 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT)]
 import hsi_deeprx as DR  # noqa: E402
-from cnrx.evaluate import auroc  # noqa: E402
+from gnrx.evaluate import auroc  # noqa: E402
 
 
 def test_architecture_and_loss():

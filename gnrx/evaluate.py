@@ -42,7 +42,7 @@ def auroc(scores, labels) -> float:
 @torch.no_grad()
 def per_kind(s: torch.Tensor, Y: torch.Tensor, K: torch.Tensor) -> dict[str, float]:
     """AUPRC of each synthetic anomaly kind against the background pixels (other kinds left out)."""
-    from cnrx.data.textures import KINDS
+    from gnrx.data.textures import KINDS
     res = {}
     for code, name in enumerate(KINDS):
         if code == 0 or not bool((K == code).any()):
@@ -78,7 +78,7 @@ def auprc_and_kinds(scores, Y, K=None) -> tuple[float, dict[str, float]]:
     total = _ap_sorted(s, y)
     kinds = {}
     if k is not None:
-        from cnrx.data.textures import KINDS
+        from gnrx.data.textures import KINDS
         k = k[order]
         for code, name in enumerate(KINDS):
             if code == 0 or not bool((k == code).any()):
@@ -136,7 +136,7 @@ def pixel_metrics(scores, Y, K=None, device=None, roc: bool = True):
     total = _ap_sorted(s, y)
     kinds = {}
     if k is not None:
-        from cnrx.data.textures import KINDS
+        from gnrx.data.textures import KINDS
         k = k[order].numpy()
         for code, name in enumerate(KINDS):
             if code == 0 or not bool((k == code).any()):

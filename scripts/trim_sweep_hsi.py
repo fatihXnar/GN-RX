@@ -25,7 +25,7 @@ import torch  # noqa: E402
 
 import train_gnrx as TG  # noqa: E402
 import train_packed as TP  # noqa: E402
-from cnrx.evaluate import auprc, auroc  # noqa: E402
+from gnrx.evaluate import auprc, auroc  # noqa: E402
 
 FIXED = (0.0, 0.01, 0.02, 0.05, 0.10, 0.20)
 FENCES = (1.5, 3.0)

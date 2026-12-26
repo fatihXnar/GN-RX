@@ -6,7 +6,7 @@ Their code resizes every image to 232 x 640 (cv2.resize, colour as cv2 reads it)
 1/8 of that size and an image score from the classification head. Here:
   pixel AUPRC   their segmentation logits, bilinearly upsampled to each original image size, against the original
                 masks (not dilated; the dilation of 15 px is a training device of theirs), all test pixels pooled
-                (cnrx.evaluate.auprc, as for GN-RX on the real pixels)
+                (gnrx.evaluate.auprc, as for GN-RX on the real pixels)
   image AP      from their classification output (their metric) and, for reference, from the largest pixel score
   cost          parameters; ms per image at batch 1 on the GPU (after a warm-up, synchronized), input 232 x 640
 
@@ -28,7 +28,7 @@ import torch
 import torch.nn.functional as F
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from cnrx.evaluate import auprc  # noqa: E402
+from gnrx.evaluate import auprc  # noqa: E402
 
 W_IN, H_IN = 232, 640
 

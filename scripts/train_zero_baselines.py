@@ -23,7 +23,7 @@ PatchCore (Roth et al., CVPR 2022)
   sigma 4, resized to the input. No training. Needs the torchvision Wide-ResNet-50-2 weights (--prepare).
 DRAEM (Zavrtanik et al., ICCV 2021)
   Reconstructive sub-network (encoder-decoder without skips, base width 128) and discriminative U-Net (6 input
-  channels, base width 64), trained with simulated anomalies exactly as its reference code (cnrx/data/draem.py,
+  channels, base width 64), trained with simulated anomalies exactly as its reference code (gnrx/data/draem.py,
   from 2026-11-16): Perlin noise with independent row and column scales 2^0 to 2^5, rotated by U(-90, 90) degrees,
   threshold 0.5; textures from the Describable Textures Dataset (DTD) resized like cv2.resize, three of DRAEM's ten
   augmenters; opacity beta in [0, 0.8]; no anomaly in half of the images. (Before 2026-11-16: isotropic noise,
@@ -62,12 +62,12 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from cnrx.data.illumination import perlin_2d
-from cnrx.data.textures import MATERIALS, gaussian_blur, load_set
-from cnrx.results import write_result
-from cnrx.weights import save_weights, weight_path
-from cnrx.evaluate import auprc, auroc
-from cnrx.evaluate import per_kind
+from gnrx.data.illumination import perlin_2d
+from gnrx.data.textures import MATERIALS, gaussian_blur, load_set
+from gnrx.results import write_result
+from gnrx.weights import save_weights, weight_path
+from gnrx.evaluate import auprc, auroc
+from gnrx.evaluate import per_kind
 
 IMNET_MEAN = torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1)
 IMNET_STD = torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1)
@@ -292,7 +292,7 @@ def focal_loss(logits, mask, gamma=2.0):
 def load_dtd(root: Path, size=64, noise_fallback=False, n_noise=2000):
     """DTD images resized to size x size as DRAEM does (cv2.resize: bilinear, no antialiasing), uint8 (N, 3, size,
     size). Cached as <root>/dtd_cv2_<size>.pt."""
-    from cnrx.data.draem import resize_texture
+    from gnrx.data.draem import resize_texture
     cache = root / f"dtd_cv2_{size}.pt"              # 2026-11-16: resized as DRAEM (dtd_<size>.pt: antialiased)
     if cache.exists():
         return torch.load(cache)
@@ -318,13 +318,13 @@ def load_dtd(root: Path, size=64, noise_fallback=False, n_noise=2000):
 def draem_batch(x: torch.Tensor, dtd: torch.Tensor, g: torch.Generator):
     """Simulated anomalies exactly as DRAEM: x (B, 3, H, W) in [0, 1] -> augmented images and masks (B, H, W).
     Half of the images (on average) stay clean, as in DRAEM's data loader."""
-    from cnrx.data.draem import draem_augment, draem_mask
+    from gnrx.data.draem import draem_augment, draem_mask
     B, _, H, W = x.shape
     xa, masks = x.clone(), torch.zeros(B, H, W)
     for b in range(B):
         if float(torch.rand((), generator=g)) < 0.5:
             continue
-        m = draem_mask(H, W, g).float()                  # exactly as DRAEM (cnrx/data/draem.py; may be empty)
+        m = draem_mask(H, W, g).float()                  # exactly as DRAEM (gnrx/data/draem.py; may be empty)
         tex = draem_augment(dtd[int(torch.randint(len(dtd), (), generator=g))], g).float() / 255.0
         beta = 0.8 * float(torch.rand((), generator=g))
         mm = m[None]
@@ -375,7 +375,7 @@ def draem(Xtr, Xte, seed, device, steps, dtd, batch=8, size=None, amp=False):
 class ConvVAE(nn.Module):
     def __init__(self, c=3, w=16, d=8):
         super().__init__()
-        from cnrx.controls import _double_conv
+        from gnrx.controls import _double_conv
         self.enc = nn.ModuleList([_double_conv(c, w), _double_conv(w, 2 * w), _double_conv(2 * w, 4 * w)])
         self.mu, self.logvar = nn.Conv2d(4 * w, d, 1), nn.Conv2d(4 * w, d, 1)
         self.dec_in = nn.Conv2d(d, 4 * w, 1)
@@ -465,7 +465,7 @@ def main():
                     help="retrain finished DRAEM and Deep-RX models without saved weights (same seed); the reported "
                          "result is kept and the weights and the AUPRC of the rerun are added")
     a = ap.parse_args()
-    from cnrx.gpu import limit_gpu_memory
+    from gnrx.gpu import limit_gpu_memory
     limit_gpu_memory(a.device)
     if a.prepare:
         load_dtd(Path(a.dtd))

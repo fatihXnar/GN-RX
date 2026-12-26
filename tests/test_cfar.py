@@ -1,4 +1,4 @@
-"""CFAR thresholding (cnrx/cfar.py, scripts/cfar_eval.py): the empirical and analytic thresholds hold their
+"""CFAR thresholding (gnrx/cfar.py, scripts/cfar_eval.py): the empirical and analytic thresholds hold their
 false-alarm share, the region and mask measures, and the hyperspectral RX scores of cfar_eval."""
 import sys
 from pathlib import Path
@@ -10,7 +10,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from cnrx import cfar  # noqa: E402
+from gnrx import cfar  # noqa: E402
 
 
 def test_empirical_threshold_share():

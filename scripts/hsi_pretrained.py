@@ -29,8 +29,8 @@ import torch
 
 import efficientad as EA
 import train_zero_baselines as Z
-from cnrx.evaluate import auprc, auroc
-from cnrx.hsi import crops, scenes
+from gnrx.evaluate import auprc, auroc
+from gnrx.hsi import crops, scenes
 
 
 def pca3(cube: np.ndarray) -> torch.Tensor:

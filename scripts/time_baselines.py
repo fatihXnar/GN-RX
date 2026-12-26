@@ -34,7 +34,7 @@ import torch.nn.functional as F
 import efficientad as EA
 import time_ksdd2 as TK
 import train_zero_baselines as Z
-from cnrx.data.textures import gaussian_blur
+from gnrx.data.textures import gaussian_blur
 
 
 def padim_fn(net_size, device):

@@ -11,7 +11,7 @@ Masked reconstruction (training only):
   * L_R = mean squared error on the masked pixels only.
   The decoder is dropped after training. The inference model is CN-RX unchanged.
 Per step: one forward pass on the masked crop (L_R) and the usual pass on the full crop (reference statistics and,
-if lam_g > 0, the Gaussianization loss L_G of train_cnrx_g.py). Loss = lam_r L_R + lam_g L_G.
+if lam_g > 0, the Gaussianization loss L_G of train_gnrx_g.py). Loss = lam_r L_R + lam_g L_G.
 
 0% scores: "logit" (b = 0, exactly RX), "sum" c u(x) + df u(f | x), "equal" log(1 + u(x)) + log(1 + u(f | x)),
 "dimw" (c log(1 + u(x)) + df log(1 + u(f | x))) / (c + df), each term weighted by its number of dimensions
@@ -42,13 +42,13 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
-from cnrx.data.textures import load_set
-from cnrx.evaluate import auprc
-from cnrx.results import write_result
-from cnrx.weights import save_weights, weight_path
-from train_cnrx_g import CNRXG, gauss_loss, predict, diagnostics
-from cnrx.losses import pixel_loss, tv2d
-from cnrx.evaluate import per_kind
+from gnrx.data.textures import load_set
+from gnrx.evaluate import auprc
+from gnrx.results import write_result
+from gnrx.weights import save_weights, weight_path
+from train_gnrx_g import GNRXBaseG, gauss_loss, predict, diagnostics
+from gnrx.losses import pixel_loss, tv2d
+from gnrx.evaluate import per_kind
 
 
 def patch_mask(B, H, W, patch=8, ratio=0.4, device="cpu"):
@@ -80,14 +80,14 @@ def train(X, steps, seed, device, lam_r, lam_g, levels=3, batch=8, patch=8, rati
           lam_tv=0.01, lam_area=1.0, rho=0.10, init=None):
     """fraction = 0: label-free (L_R, L_G only). fraction > 0: the CN-RX batches (4 labeled + 4 unlabeled, or 8
     labeled at 100%) and the CN-RX supervised loss on the labeled crops, plus lam_r L_R (all crops of the batch)
-    and lam_g L_G. The labeled subset is the same seeded subset as train_cnrx.py."""
+    and lam_g L_G. The labeled subset is the same seeded subset as train_gnrx_base.py."""
     torch.manual_seed(seed)
     n = len(X)
     labeled = torch.zeros(n, dtype=torch.bool)
     if fraction > 0:
         labeled[torch.randperm(n, generator=torch.Generator().manual_seed(seed + 23))[:round(fraction * n)]] = True
     L_idx, U_idx = labeled.nonzero()[:, 0], (~labeled).nonzero()[:, 0]
-    m = CNRXG(X.shape[1], levels).to(device)
+    m = GNRXBaseG(X.shape[1], levels).to(device)
     if init is not None:                                # pretrained encoder and reference statistics, fresh scalars
         m.load_state_dict(init.state_dict())
         with torch.no_grad():
@@ -162,7 +162,7 @@ def main():
     ap.add_argument("--threads", type=int, default=0)
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     a = ap.parse_args()
-    from cnrx.gpu import limit_gpu_memory
+    from gnrx.gpu import limit_gpu_memory
     limit_gpu_memory(a.device)
     if a.threads:
         torch.set_num_threads(a.threads)
@@ -217,7 +217,7 @@ def main():
                     r["AUPRC"] = r["AUPRC equal"] if frac == 0 else r["AUPRC logit"]
                     r["validation AUPRC"] = r["validation AUPRC equal"] if frac == 0 else r["validation AUPRC logit"]
                     r["AUPRC logit (= RX)" if frac == 0 else "AUPRC logit"] = r.pop("AUPRC logit")
-                    wp = save_weights(weight_path(a.out, mat, name, seed), "CNRX",
+                    wp = save_weights(weight_path(a.out, mat, name, seed), "GNRXBase",
                                       {"in_channels": m.c, "levels": len(m.blocks)}, {"model": m})
                     r["weights"] = str(wp.relative_to(a.out))
                     write_result(path, name, r, float(Yt.float().mean()))   # locked, atomic (several jobs write here)

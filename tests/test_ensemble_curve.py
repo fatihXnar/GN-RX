@@ -35,7 +35,7 @@ def test_curve_mean_of_maps_and_summary():
 def test_model_maps_baseline_and_gnrx(tmp_path):
     import train_fair as TF
     import train_gnrx as TG
-    from cnrx.weights import save_weights
+    from gnrx.weights import save_weights
     torch.manual_seed(0)
     X = torch.randn(3, 3, 64, 64)
     m = TF.build("PW", 3, 4).eval()

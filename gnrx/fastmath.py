@@ -3,8 +3,8 @@
 The original code inverted the covariances with chol_inverse (below; the legacy path), which asks the GPU whether the Cholesky
 factorization failed (bool(info.any())): the CPU then waits for the GPU two to three times per training step or
 inference call, and torch.compile has to split the graph there. The functions below give the same values without
-waiting: a failed factorization is replaced on the device (torch.where) by one with a larger ridge, as in
-cnrx/cnrx_fast.py. Failures do not occur with the ridges of CN-RX; they are counted on the device (fails) and can be
+waiting: a failed factorization is replaced on the device (torch.where) by one with a larger ridge.
+Failures do not occur with the ridges of CN-RX; they are counted on the device (fails) and can be
 checked once at the end of a run.
 
 schur_map gives the feature term of CN-RX in its direct form. For the joint vector z = [x, f] and the regularized
@@ -90,7 +90,7 @@ def schur_map(Cr: torch.Tensor, mu: torch.Tensor, c: int, fails: torch.Tensor | 
 def chol_inverse(C: torch.Tensor) -> torch.Tensor:
     """Inverse of a symmetric positive definite matrix (or a batch) via Cholesky, with a host sync. If the
     factorization fails, the ridge is raised 10x (at most 4 times), so a rare ill-conditioned batch cannot stop a run
-    (the legacy path, train_cnrx.LEGACY; the default path uses spd_inverse)."""
+    (the legacy path, train_gnrx_base.LEGACY; the default path uses spd_inverse)."""
     eye = torch.eye(C.shape[-1], device=C.device, dtype=C.dtype)
     scale = C.diagonal(dim1=-2, dim2=-1).mean(-1)[..., None, None].clamp(min=1e-12)
     for k in range(5):

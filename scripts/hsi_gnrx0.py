@@ -28,8 +28,8 @@ import scipy.io as sio
 import torch
 
 import train_gnrx as TG
-from cnrx.evaluate import auprc, auroc
-from cnrx.hsi import scenes
+from gnrx.evaluate import auprc, auroc
+from gnrx.hsi import scenes
 
 
 def main():

@@ -1,8 +1,8 @@
 """Two-stage decomposition (Z^T Z eigendecomposition + CholeskyQR2) against the thin SVD."""
 import torch
 
-from cnrx.layer import LRRX
-from cnrx.layer import LowRankRXFunction, two_stage_svd
+from gnrx.layer import LRRX
+from gnrx.layer import LowRankRXFunction, two_stage_svd
 
 
 def _features(seed=0, N=2048, d=6, D=48):

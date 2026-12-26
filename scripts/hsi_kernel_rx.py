@@ -4,10 +4,10 @@ kernel RX approximations RRX, ORX, NRX and RLR-RX, and the untrained GN-RX, with
 Per scene, transductive and without training, as in scripts/hsi_gnrx0.py: the bands are standardized over the
 scene, and every detector fits its background to all pixels of the scene and scores the same pixels.
   RX               classical global RX (mean and covariance of all pixels; ridge 0.03 x mean variance)
-  RRX              random Fourier features, D = 256, ridge 1e-3 (cnrx.baselines.rrx)
-  ORX              orthogonal random features, D = 256, ridge 1e-3 (cnrx.baselines.rrx, orthogonal=True)
-  NRX              Nystrom features, 256 landmarks, ridge 1e-3 (cnrx.baselines.nrx)
-  RLR-RX           random Fourier features, D = 64, with the adaptive low-rank rule (cnrx.baselines.rlr_rx)
+  RRX              random Fourier features, D = 256, ridge 1e-3 (gnrx.baselines.rrx)
+  ORX              orthogonal random features, D = 256, ridge 1e-3 (gnrx.baselines.rrx, orthogonal=True)
+  NRX              Nystrom features, 256 landmarks, ridge 1e-3 (gnrx.baselines.nrx)
+  RLR-RX           random Fourier features, D = 64, with the adaptive low-rank rule (gnrx.baselines.rlr_rx)
   GN-RX untrained  the final model with no training (10% trimmed background, one EM step; features zero)
   GN-RX untrained, m=2c / m=4c   the same with the input map --rff-map m (z = [orf(x); f], m = 2c or 4c orthogonal
                    random features; mean over the seeds)
@@ -35,10 +35,10 @@ import torch
 
 import train_gnrx as TG
 import train_packed as TP
-from cnrx.baselines import nrx, rlr_rx, rrx
-from cnrx.evaluate import auprc, auroc
-from cnrx.splits import HSI_DEV, HSI_HELD
-from cnrx.hsi import scenes
+from gnrx.baselines import nrx, rlr_rx, rrx
+from gnrx.evaluate import auprc, auroc
+from gnrx.splits import HSI_DEV, HSI_HELD
+from gnrx.hsi import scenes
 
 def detectors(scale: float):
     return {"RRX": lambda x, s: rrx(x, scale=scale, D=256, seed=s),

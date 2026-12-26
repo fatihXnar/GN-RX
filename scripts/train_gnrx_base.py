@@ -12,7 +12,7 @@ Model (all scores at the input resolution, 64x64):
   feature   u_fx = u_ref([x, f]) - u_ref(x): what the features add beyond the pixels, against a reference
             background (exact Mahalanobis split for a concatenated vector, one joint covariance for all levels)
   logit     a log(1 + u_x) + b (log(1 + u_fx) - log 2) - t,   a = exp(a0) > 0,   b >= 0 starts at 0
-  computed  u_fx in the direct Schur form |G [x, f] + g|^2 / d_f (cnrx/fastmath.py), the same value without the
+  computed  u_fx in the direct Schur form |G [x, f] + g|^2 / d_f (gnrx/fastmath.py), the same value without the
             subtraction; the input covariance inverted in closed form for 3 channels; at test time the maps of each
             level are merged (FOLD) and, on the CPU, the encoder runs channels-last (CL). LEGACY = the earlier
             computation (difference of two distances, chol_inverse), for timing and tests.
@@ -27,7 +27,7 @@ Batches: 8 labeled crops (100%), 4 labeled + 4 unlabeled (10%, 25%), 8 unlabeled
 Loss on the labeled crops only: 0.5 (BCE + Dice) + 0.01 TV + relu(mean P - 0.10). No self-training.
 Labeled subset: the same seeded subset as train_fair.py.
 Example:
-  python scripts/train_cnrx.py --sets ../Data/Synthetic/Cache/mixed_v1 --out runs/supervised --materials Asphalt
+  python scripts/train_gnrx_base.py --sets ../Data/Synthetic/Cache/mixed_v1 --out runs/supervised --materials Asphalt
 """
 from __future__ import annotations
 
@@ -45,34 +45,34 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
-from cnrx.controls import _double_conv
-from cnrx.data.textures import MATERIALS, load_set
-from cnrx.evaluate import auprc, auroc
-from cnrx.layer import flatten_positions
-from cnrx.results import write_result
-from cnrx.weights import save_weights, weight_path
-from cnrx.fastmath import schur_map, spd_inverse
-from cnrx.fastmath import chol_inverse
-from cnrx.losses import pixel_loss, tv2d
-from cnrx.evaluate import per_kind
+from gnrx.controls import _double_conv
+from gnrx.data.textures import MATERIALS, load_set
+from gnrx.evaluate import auprc, auroc
+from gnrx.layer import flatten_positions
+from gnrx.results import write_result
+from gnrx.weights import save_weights, weight_path
+from gnrx.fastmath import schur_map, spd_inverse
+from gnrx.fastmath import chol_inverse
+from gnrx.losses import pixel_loss, tv2d
+from gnrx.evaluate import per_kind
 
 
-PIXEL_RIDGE = float(__import__("os").environ.get("CNRX_PIXEL_RIDGE", 0.03))  # in-crop pixel RX: ridge * (trace / c) I,
-#   chosen on the validation split; CNRX_PIXEL_RIDGE overrides it (tests only)
+PIXEL_RIDGE = float(__import__("os").environ.get("GNRX_PIXEL_RIDGE", 0.03))  # in-crop pixel RX: ridge * (trace / c) I,
+#   chosen on the validation split; GNRX_PIXEL_RIDGE overrides it (tests only)
 REF_RIDGE = 1e-3       # reference covariance of [x, f]: ridge * (mean diagonal) I
-# CNRX_LEGACY=1 (or LEGACY[0] = True): the computation before the Nov. 2026 speed-up (same model and values up to
-# float rounding; for timing comparisons and tests). The default is the faster, exact form (cnrx/fastmath.py).
-LEGACY = [__import__("os").environ.get("CNRX_LEGACY") == "1"]
-# FOLD[0] (CNRX_FOLD=1 sets it, CNRX_FOLD=0 clears it): in evaluation mode, the projection of each level, the
+# GNRX_LEGACY=1 (or LEGACY[0] = True): the computation before the Nov. 2026 speed-up (same model and values up to
+# float rounding; for timing comparisons and tests). The default is the faster, exact form (gnrx/fastmath.py).
+LEGACY = [__import__("os").environ.get("GNRX_LEGACY") == "1"]
+# FOLD[0] (GNRX_FOLD=1 sets it, GNRX_FOLD=0 clears it): in evaluation mode, the projection of each level, the
 # feature part of the Schur map and the residual head are merged into one 1 x 1 map per level, applied at the
 # resolution of that level before the bilinear resizing (all linear, so the same values up to rounding; see
-# CNRX.score_folded).
-FOLD = [__import__("os").environ.get("CNRX_FOLD", "1") == "1"]
+# GNRXBase.score_folded).
+FOLD = [__import__("os").environ.get("GNRX_FOLD", "1") == "1"]
 # CL[0]: the encoder runs in the channels-last memory layout (NHWC). True / False, or None (default, "auto"): on the
 # CPU only, where it was measured faster (oneDNN; e.g. CN-RX S at 512 x 512, one thread: 230 -> 155 ms, the same
-# values); on the GPU after the timing (benchmark_models --speed-variants). CNRX_CHANNELS_LAST=1 / 0 forces it.
+# values); on the GPU after the timing (benchmark_models --speed-variants). GNRX_CHANNELS_LAST=1 / 0 forces it.
 # Same values up to rounding; not inside packed (vmap) training.
-CL = [{"1": True, "0": False}.get(__import__("os").environ.get("CNRX_CHANNELS_LAST", "auto"))]
+CL = [{"1": True, "0": False}.get(__import__("os").environ.get("GNRX_CHANNELS_LAST", "auto"))]
 
 
 MLP_TERMS = {"ufx": 1, "uf": 1, "ms": 3}          # inputs of the MLP head besides f and log1p(u_x)
@@ -81,7 +81,7 @@ MS_WINDOWS = (8, 16, 32)
 
 def local_rx_terms(x: torch.Tensor, ridge: float = PIXEL_RIDGE) -> torch.Tensor:
     """log1p of the input RX in local windows of 8, 16, 32 pixels, minus log 2: (B, c, H, W) -> (B, 3, H, W)."""
-    from cnrx.local_rx import local_rx
+    from gnrx.local_rx import local_rx
     return torch.stack([torch.log1p(local_rx(x, w, ridge).to(x.dtype)) for w in MS_WINDOWS], 1) - math.log(2.0)
 
 
@@ -108,7 +108,7 @@ def _proj(conv: torch.nn.Conv2d, h: torch.Tensor) -> torch.Tensor:
 
 def in_crop_rx(x: torch.Tensor, ridge: float = PIXEL_RIDGE) -> torch.Tensor:
     """Classical RX on the pixels, each crop its own background. x (B, c, H, W) -> u (B, N), mean about 1.
-    Computed in image layout with a closed-form inverse for up to 3 channels and no host sync (cnrx/fastmath.py);
+    Computed in image layout with a closed-form inverse for up to 3 channels and no host sync (gnrx/fastmath.py);
     LEGACY: positions first, Cholesky inverse with a sync."""
     if not LEGACY[0]:
         B, c = x.shape[:2]
@@ -141,7 +141,7 @@ def feature_term(term, u_joint, u_xref, Z, C, c, df):
 
 
 def stacked_inv(C):
-    from cnrx.packed import stacked_chol_inverse
+    from gnrx.packed import stacked_chol_inverse
     return stacked_chol_inverse(C)
 
 
@@ -247,7 +247,7 @@ def pool2(h: torch.Tensor) -> torch.Tensor:
                          torch.maximum(h[..., 1::2, ::2], h[..., 1::2, 1::2]))
 
 
-class CNRX(torch.nn.Module):
+class GNRXBase(torch.nn.Module):
     def __init__(self, in_channels: int, levels: int = 4, width: int = 16, d: int = 8, momentum: float = 0.02,
                  ridge: float = REF_RIDGE, pixel_ridge: float = PIXEL_RIDGE, term: str = "cond", use_ux: bool = True,
                  res_head: bool = False, dilate: bool = False, attn: int = 0, mlp_in: tuple | list | None = None,
@@ -326,7 +326,7 @@ class CNRX(torch.nn.Module):
         return torch.cat(out, 1)
 
     def linear_map(self):
-        """(G, g) of the conditional feature term, u_fx = |G [x, f] + g|^2 / d_f (cnrx/fastmath.schur_map), from
+        """(G, g) of the conditional feature term, u_fx = |G [x, f] + g|^2 / d_f (gnrx/fastmath.schur_map), from
         the current reference. In evaluation mode it is kept until the reference changes."""
         key = (self.C._version, self.mu._version, self.C.data_ptr(), self.C.dtype, self.C.device)
         cache = getattr(self, "_lmap", None)
@@ -457,7 +457,7 @@ class CNRX(torch.nn.Module):
         G, g = self.linear_map()
         c = self.c
         if self.training:
-            Phi = self.phi(x)                           # (B, N, c + df); subclasses may keep it (train_cnrx_g)
+            Phi = self.phi(x)                           # (B, N, c + df); subclasses may keep it (train_gnrx_g)
             self.last_phi = Phi.detach()
             r = Phi @ G.transpose(0, 1) + g             # (B, N, df)
             u_fx = (r * r).sum(-1).view(B, H, W) / self.df
@@ -510,7 +510,7 @@ class CNRX(torch.nn.Module):
     def _score_legacy(self, x, u_x):
         B, _, H, W = x.shape
         u_x = u_x.reshape(B, H * W)
-        Phi = self.phi(x)                               # (B, N, c + df); subclasses may keep it (train_cnrx_g)
+        Phi = self.phi(x)                               # (B, N, c + df); subclasses may keep it (train_gnrx_g)
         self.last_phi = Phi.detach()
         C = self.C + self.ridge * self.C.diagonal().mean() * torch.eye(self.C.shape[0], device=x.device)
         Z = Phi - self.mu
@@ -536,7 +536,7 @@ def train(X, Y, fraction, steps, seed, device, levels=4, batch=8, lam_tv=0.01, l
     labeled = torch.zeros(n, dtype=torch.bool)
     labeled[torch.randperm(n, generator=torch.Generator().manual_seed(seed + 23))[:round(fraction * n)]] = True
     L_idx, U_idx = labeled.nonzero()[:, 0], (~labeled).nonzero()[:, 0]
-    m = CNRX(X.shape[1], levels).to(device)
+    m = GNRXBase(X.shape[1], levels).to(device)
     params = [p for p in m.parameters() if p.requires_grad]
     scal = [m.a0, m.b, m.t]
     opt = torch.optim.Adam([{"params": [p for p in params if all(p is not q for q in scal)], "lr": 1e-3},
@@ -596,7 +596,7 @@ def main():
     ap.add_argument("--threads", type=int, default=0)
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     a = ap.parse_args()
-    from cnrx.gpu import limit_gpu_memory
+    from gnrx.gpu import limit_gpu_memory
     limit_gpu_memory(a.device)
     if a.threads:
         torch.set_num_threads(a.threads)
@@ -626,7 +626,7 @@ def main():
                 r = {"AUPRC": auprc(s, Yt), "AUROC": auroc(s, Yt), "per kind": per_kind(s, Yt, Kt), "parameters": n,
                      "steps": a.steps, "train seconds": time.time() - t0, "inference ms per crop": 1000 * t_inf,
                      "a": float(torch.exp(m.a0).detach()), "b": float(m.b.detach())}
-                wp = save_weights(weight_path(a.out, mat, name, a.seed), "CNRX", {"in_channels": m.c, "levels": L},
+                wp = save_weights(weight_path(a.out, mat, name, a.seed), "GNRXBase", {"in_channels": m.c, "levels": L},
                                   {"model": m})
                 r["weights"] = str(wp.relative_to(a.out))
                 write_result(path, name, r, float(Yt.float().mean()))   # locked, atomic (several jobs write here)

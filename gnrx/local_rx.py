@@ -6,7 +6,7 @@ import os
 import torch
 import torch.nn.functional as F
 
-PIXEL_RIDGE = float(os.environ.get("CNRX_PIXEL_RIDGE", 0.03))      # the ridge of the RX on the input (train_cnrx.PIXEL_RIDGE)
+PIXEL_RIDGE = float(os.environ.get("GNRX_PIXEL_RIDGE", 0.03))      # the ridge of the RX on the input (train_gnrx_base.PIXEL_RIDGE)
 
 
 def _box_mean(v: torch.Tensor, win: int) -> torch.Tensor:
@@ -35,13 +35,13 @@ def local_rx(x: torch.Tensor, win: int = 64, ridge: float = PIXEL_RIDGE, precisi
     precision: "float64" (integral images in float64; exact, the reference), "float32" (each window summed directly
     in float32: less than half the memory; median relative difference to float64 about 1e-6, at most a few percent
     on rare, nearly constant pixels), or "auto" (default): float64 on the CPU, float32 on a GPU, where memory is
-    the limit. The environment variable CNRX_LOCAL_RX_PRECISION overrides "auto"."""
+    the limit. The environment variable GNRX_LOCAL_RX_PRECISION overrides "auto"."""
     B, c, H, W = x.shape
     if win >= H and win >= W:                     # one window = the whole image: the in-crop RX of training
-        from train_cnrx import in_crop_rx
+        from train_gnrx_base import in_crop_rx
         return in_crop_rx(x.float(), ridge).view(B, H, W).to(x.dtype)
     if precision == "auto":
-        precision = os.environ.get("CNRX_LOCAL_RX_PRECISION") or ("float64" if x.device.type == "cpu" else "float32")
+        precision = os.environ.get("GNRX_LOCAL_RX_PRECISION") or ("float64" if x.device.type == "cpu" else "float32")
     if precision not in ("float64", "float32"):
         raise ValueError(f"precision must be float64, float32 or auto, not {precision}")
     xd = x.double() if precision == "float64" else x.float()

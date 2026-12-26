@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "cnrx"
+name = "gnrx"
 version = "1.0.0"
 description = "GN-RX: global neural RX for pixel-level anomaly detection with zero to full labels"
 license = "MIT"
@@ -14,7 +14,7 @@ dependencies = ["torch>=2.1", "torchvision", "numpy", "scipy", "matplotlib", "pi
 test = ["pytest"]
 
 [tool.setuptools]
-packages = ["cnrx", "cnrx.data"]
+packages = ["gnrx", "gnrx.data"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

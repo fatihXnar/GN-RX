@@ -8,7 +8,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-import train_cnrx as TC  # noqa: E402
+import train_gnrx_base as TC  # noqa: E402
 
 
 def _block(dev):

@@ -54,7 +54,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from cnrx.evaluate import auprc, auroc
+from gnrx.evaluate import auprc, auroc
 
 TEACHER_URL = "https://github.com/nelson1425/EfficientAD/raw/main/models/teacher_small.pth"
 MEAN = torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1)

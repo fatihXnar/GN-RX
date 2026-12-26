@@ -5,7 +5,7 @@ Its preprocessing (albumentations Resize to 640 x 232 (h x w), ImageNet normaliz
 inference output: the anomaly map (logits of the segmentation head on the 1/4 feature grid, upscaled to 640 x 232 and
 blurred with sigma 4, as its AnomalyMapGenerator) and the image score (logit of its classification head). Here:
   pixel AUPRC   the map bilinearly resized to each original image size, against the original masks, all test pixels
-                pooled (cnrx.evaluate.auprc, as for GN-RX)
+                pooled (gnrx.evaluate.auprc, as for GN-RX)
   image AP      from its image score (its metric) and, for reference, from the largest map value
   cost          parameters (all, and without the frozen backbone); ms per image at batch 1 on the GPU
 
@@ -26,7 +26,7 @@ import torch
 import torch.nn.functional as F
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from cnrx.evaluate import auprc  # noqa: E402
+from gnrx.evaluate import auprc  # noqa: E402
 
 H_IN, W_IN = 640, 232
 MEAN, STD = np.array([0.485, 0.456, 0.406], np.float32), np.array([0.229, 0.224, 0.225], np.float32)

@@ -1,8 +1,8 @@
 """Checks of the classical RX baselines: shapes, agreement between exact and approximate kernel RX."""
 import torch
 
-from cnrx.baselines import krx, nrx, rlr_rx, rrx
-from cnrx.evaluate import raw_rx
+from gnrx.baselines import krx, nrx, rlr_rx, rrx
+from gnrx.evaluate import raw_rx
 
 
 def _image(seed=0, n=16):

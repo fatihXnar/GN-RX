@@ -16,11 +16,11 @@ itself, estimated in three passes. Dashed: training only.*
 | Folder | Content |
 |---|---|
 | `scripts/` | the model (`train_gnrx.py`), the baselines, the evaluation, and `reproduce.py`, which holds every experiment |
-| `cnrx/` | shared parts: RX, metrics, thresholds, packed training |
+| `gnrx/` | shared parts: RX, metrics, thresholds, packed training |
 | `tests/` | the tests (`python -m pytest`) |
 | `reproduce_*.bat`, `reproduce_*.sh` | one command for all experiments of the paper, by GPU memory, for Windows and Linux |
 | [`results/`](results/) | the result files of a full rerun from scratch, next to the numbers of the paper |
-| [`presentation/`](presentation/) | an explainer video of 7 minutes with AI-generated narration (`Global Neural RX.mp4`), a one-page summary (`Infographic.png`, or `Infographic.html` for a browser), and a step-by-step tutorial of the paper with every derivation (`Paper presentation.pdf`, 116 slides) |
+| [`presentation/`](presentation/) | an explainer video of 7 minutes with AI-generated narration ([watch it in the browser](https://fatihxnar.github.io/GN-RX/presentation/Global%20Neural%20RX.mp4)), a one-page summary ([Infographic](https://fatihxnar.github.io/GN-RX/presentation/Infographic.html)), and a step-by-step tutorial of the paper with every derivation ([PDF, 116 slides](https://fatihxnar.github.io/GN-RX/presentation/Paper%20presentation.pdf)) |
 
 ## Results in brief
 
@@ -155,8 +155,9 @@ once; second readings (ensembles, flipped views, binary masks) are marked in the
 
 ## Names in the code
 
-The package `cnrx` is named after an earlier model, the conditional neural RX (`scripts/train_cnrx*.py`), which the training
-code still shares parts with.
+`scripts/train_gnrx.py` is the model of the paper. `scripts/train_gnrx_base.py` holds its base network (encoder and
+projections) and comes from an earlier model, the conditional neural RX (CN-RX), as do `train_gnrx_g.py` and
+`train_gnrx_ae.py`; the training code still uses parts of them.
 
 ## License and citation
 

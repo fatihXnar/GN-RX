@@ -12,7 +12,7 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT)]
-from cnrx.data import draem as D  # noqa: E402
+from gnrx.data import draem as D  # noqa: E402
 
 
 def rand_perlin_2d_np_reference(shape, res, angles, fade=lambda t: 6 * t ** 5 - 15 * t ** 4 + 10 * t ** 3):
@@ -97,7 +97,7 @@ def test_resize_texture_no_antialias():
 
 def test_bank_uses_draem_generator(monkeypatch):
     import train_packed as TP
-    monkeypatch.setenv("CNRX_NOISE_TEXTURES", "1")
+    monkeypatch.setenv("GNRX_NOISE_TEXTURES", "1")
     import train_zero_baselines as TZ
     monkeypatch.setattr(TZ, "load_dtd", lambda root, size, noise_fallback=False: torch.randint(
         0, 256, (20, 3, size, size), generator=torch.Generator().manual_seed(0), dtype=torch.uint8))

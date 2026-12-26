@@ -69,7 +69,7 @@ def test_estimate_positive_and_ordered(profile):
 def test_memory_limits_of_the_profiles():
     """Measured on the RTX 3080 Ti (2 Dec): GN-RX on KolektorSDD does not fit 12 GB, the other GN-RX jobs do with the
     training images in CPU memory. The 8 and 12 GB profiles leave those jobs and their evaluations out, set
-    CNRX_POOL_CPU=1 on the GPU jobs of this project, and keep every competitor but DRAEM on 8 GB."""
+    GNRX_POOL_CPU=1 on the GPU jobs of this project, and keep every competitor but DRAEM on 8 GB."""
     n = {}
     for p in R.PROFILES:
         a = args(p, screens=False)
@@ -78,7 +78,7 @@ def test_memory_limits_of_the_profiles():
         small = p in ("8gb", "12gb")
         assert any(s.startswith("ksdd_fold") for s in skipped) == small
         assert ("draem_carpet" in skipped) == (p == "8gb")
-        assert all((j.env.get("CNRX_POOL_CPU") == "1") == (small and j.kind in ("gnrx", "infer")) for j in J)
+        assert all((j.env.get("GNRX_POOL_CPU") == "1") == (small and j.kind in ("gnrx", "infer")) for j in J)
         assert sum(j.name.startswith(("bozic_", "pw_", "zero_", "effad_", "ssn_N")) for j in J) == \
             sum(j.name.startswith(("bozic_", "pw_", "zero_", "effad_", "ssn_N")) for j in R.jobs(a))
     assert n == {"8gb": 235, "12gb": 237, "32gb": 246, "h100": 246}
@@ -157,3 +157,23 @@ def test_job_env_and_output_folders(tmp_path):
               "", str(tmp_path), {})
     R.out_dir(t)                                          # ksdd_stats.py --tex (failed on the 32 GB run, 9 Dec)
     assert (tmp_path / "runs/r/tables").is_dir()
+
+
+@pytest.mark.parametrize("smoke", [False, True])
+def test_no_job_misses_a_required_option(smoke):
+    """The required options of each script, read from its source, are in the command of every job."""
+    import ast
+    required = {}
+    for p in R.PROFILES:
+        J = R.jobs(args(p))
+        for j in R.rehearsal(J) if smoke else J:
+            k = max((i for i, c in enumerate(j.cmd) if c.startswith("scripts/") and c.endswith(".py")), default=None)
+            if k is None or "cfar_eval" in j.cmd[k]:         # code of a compared method; sub-commands with their own options
+                continue
+            if j.cmd[k] not in required:
+                calls = [c for c in ast.walk(ast.parse((ROOT / j.cmd[k]).read_text(encoding="utf-8")))
+                         if isinstance(c, ast.Call) and getattr(c.func, "attr", "") == "add_argument"]
+                required[j.cmd[k]] = {c.args[0].value for c in calls if isinstance(c.args[0], ast.Constant) and any(
+                    w.arg == "required" and getattr(w.value, "value", False) is True for w in c.keywords)}
+            assert required[j.cmd[k]] <= set(j.cmd), (j.name, required[j.cmd[k]] - set(j.cmd))
+    assert sum(map(len, required.values())) > 20

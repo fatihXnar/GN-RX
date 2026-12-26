@@ -36,7 +36,7 @@ import torch.nn.functional as F
 
 import train_gnrx as TG
 import train_packed as TP
-from cnrx.losses import pixel_loss
+from gnrx.losses import pixel_loss
 from ksdd2_zero import metrics
 from train_fair import build
 

@@ -1,4 +1,4 @@
-"""Distillation of a teacher ensemble into one GN-RX (scripts/distill_targets.py, train_gnrx.py --distill), on small
+"""Distillation of a teacher ensemble into one GN-RX (scripts/train_gnrx.py --distill), on small
 fake KolektorSDD sets (25 Nov 2026)."""
 from __future__ import annotations
 

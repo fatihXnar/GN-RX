@@ -27,7 +27,7 @@ from pathlib import Path  # noqa: E402
 import torch  # noqa: E402
 
 import train_gnrx as TG  # noqa: E402
-from cnrx.evaluate import auprc, auroc  # noqa: E402
+from gnrx.evaluate import auprc, auroc  # noqa: E402
 
 CATS = ["carpet", "grid", "leather", "tile", "wood"]
 
@@ -62,7 +62,7 @@ def maps(net, X, device, kind, val, bs=4):
 
 def ksdd2_group(weights, ksdd2, device, A):
     from postproc_eval import load_split
-    from cnrx.image_metrics import average_precision as ap, topk_score
+    from gnrx.image_metrics import average_precision as ap, topk_score
     va = load_split(ksdd2, "validation")
     X, Y, V = va["X"], va["Y"], va["V"]
     ydef = Y.flatten(1).any(1)
@@ -81,7 +81,7 @@ def ksdd2_group(weights, ksdd2, device, A):
 
 
 def mvtec_group(weights, mvtec_dev, device, A, cats):
-    from cnrx.data.textures import load_set
+    from gnrx.data.textures import load_set
     from eval_mvtec_metrics import image_scores
     per = []
     for t in cats:

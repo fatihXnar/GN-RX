@@ -1,8 +1,8 @@
 """Controls: shapes, parameter counts, and local RX on a bright patch."""
 import torch
 
-from cnrx.networks import NetConfig
-from cnrx.controls import CompactUNet, PointwiseModel, local_rx
+from gnrx.networks import NetConfig
+from gnrx.controls import CompactUNet, PointwiseModel, local_rx
 
 
 def test_shapes():

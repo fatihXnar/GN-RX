@@ -11,7 +11,7 @@ Every crop follows the same chain, in this order:
                      4 line     a thin curve beyond the crop's normal range (bright on dark, dark on bright)
                      5 smooth   the texture is blurred inside the mask (worn or polished area)
                    Shapes: ellipse, Perlin blob, spot cluster, or curve.
-  3. illumination  Perlin gain x * (1 + a p) (cnrx.data.illumination).
+  3. illumination  Perlin gain x * (1 + a p) (gnrx.data.illumination).
   4. noise         white Gaussian noise per channel and pixel, sigma = r * std(crop), r in [0.02, 0.04].
 
 Masks: a position is anomalous where the soft weight of an anomaly is at least 0.25. Weights below 0.1 are

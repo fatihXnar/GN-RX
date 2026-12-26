@@ -17,12 +17,12 @@ Encoder: the Compact U-Net down path exactly (double 3x3 conv, widths 16, 32, 64
 
 Everything else is the same for all four models:
   steps 3000, batch 8, Adam 1e-3, gradient clipping 1, seed, and the labeled crops (the seeded subset used in
-  train_cnrx.py). With labels (fraction > 0) the models train on the labeled crops only.
+  train_gnrx_base.py). With labels (fraction > 0) the models train on the labeled crops only.
   Loss: 0.5 (BCE + Dice)(P, y) + 0.01 TV(P) + relu(mean P - 0.10), plus 0.1 L_var for the RX models (the scale
   of the features entering the fixed RFF map). No deep supervision.
   Zero labels (RX models only): all crops, the supervised term replaced by self-training
   BCE(P, sg[sigmoid(4 (mean_k log(1 + u_k) - log 4))]).
-Results go to the same <out>/<Material>/results_s<seed>.json as train_cnrx.py. Example:
+Results go to the same <out>/<Material>/results_s<seed>.json as train_gnrx_base.py. Example:
   python scripts/train_fair.py --sets ../Data/Synthetic/Cache/mixed_v1 --out runs/supervised --materials Asphalt
 Unknown result names are skipped, so a run can be extended with more variants, fractions or seeds.
 """
@@ -42,15 +42,15 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
-from cnrx.controls import CompactUNet, _double_conv
-from cnrx.data.textures import MATERIALS, load_set
-from cnrx.evaluate import auprc, auroc
-from cnrx.layer import LRRX, Status, flatten_positions
-from cnrx.losses import var_loss
-from cnrx.results import write_result
-from cnrx.weights import save_weights, weight_path
-from cnrx.losses import pixel_loss, tv2d
-from cnrx.evaluate import per_kind
+from gnrx.controls import CompactUNet, _double_conv
+from gnrx.data.textures import MATERIALS, load_set
+from gnrx.evaluate import auprc, auroc
+from gnrx.layer import LRRX, Status, flatten_positions
+from gnrx.losses import var_loss
+from gnrx.results import write_result
+from gnrx.weights import save_weights, weight_path
+from gnrx.losses import pixel_loss, tv2d
+from gnrx.evaluate import per_kind
 
 NAMES = {"PW": "Fair: U-Net encoder + pointwise", "RXE": "Fair: U-Net encoder + RX",
          "UN": "Fair: Compact U-Net", "URX": "Fair: Compact U-Net + RX head",
@@ -223,7 +223,7 @@ class UNetRX(CompactUNet):
 class PWInCropRX(torch.nn.Module):
     """PWRX (Nov. 2026, the reviewer's baseline "add RX to a segmentation network"): PW plus the in-crop RX term of
     CN-RX, logit = exp(a0) log(1 + u_x) - t + PW(x), with u_x classical RX against the statistics of each crop
-    (train_cnrx.in_crop_rx) and the fusion layer of PW at zero, so the untrained model is classical RX, as CN-RX.
+    (train_gnrx_base.in_crop_rx) and the fusion layer of PW at zero, so the untrained model is classical RX, as CN-RX.
     The difference to CN-RX is the network: the PW encoder and heads instead of the CN-RX encoder, reference
     statistics and Schur feature term."""
 
@@ -236,7 +236,7 @@ class PWInCropRX(torch.nn.Module):
         self.t = torch.nn.Parameter(torch.tensor(math.log1p(3.0)))
 
     def forward(self, x):
-        from train_cnrx import in_crop_rx
+        from train_gnrx_base import in_crop_rx
         B, _, H, W = x.shape
         u_x = in_crop_rx(x).view(B, H, W)
         return torch.exp(self.a0) * torch.log1p(u_x) - self.t + self.pw(x)[0], None, None, False
@@ -263,7 +263,7 @@ def rx_heads(m):
 def train(kind: str, X, Y, fraction: float, steps: int, seed: int, device: str, batch: int = 8,
           lam_tv=0.01, lam_area=1.0, rho=0.10, u_ref=3.0, u_slope=4.0):
     torch.manual_seed(seed)
-    if fraction > 0:                                         # the labeled crops only, the subset of train_cnrx
+    if fraction > 0:                                         # the labeled crops only, the subset of train_gnrx_base
         keep = torch.randperm(len(X), generator=torch.Generator().manual_seed(seed + 23))[:round(fraction * len(X))]
         X, Y = X[keep], Y[keep]
     m = build(kind, X.shape[1]).to(device)
@@ -351,7 +351,7 @@ def main():
     ap.add_argument("--threads", type=int, default=0)
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     a = ap.parse_args()
-    from cnrx.gpu import limit_gpu_memory
+    from gnrx.gpu import limit_gpu_memory
     limit_gpu_memory(a.device)
     if a.threads:
         torch.set_num_threads(a.threads)

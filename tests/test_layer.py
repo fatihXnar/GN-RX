@@ -7,9 +7,9 @@ import math
 import pytest
 import torch
 
-from cnrx.layer import (LRRX, FP32_EPS, LowRankRXFunction, Status, flatten_positions,
+from gnrx.layer import (LRRX, FP32_EPS, LowRankRXFunction, Status, flatten_positions,
                         frozen_basis_scores, select_rank, unflatten_positions)
-from cnrx.rff import estimate_bandwidth
+from gnrx.rff import estimate_bandwidth
 
 
 
@@ -232,7 +232,7 @@ def test_covariance_term_matters():
 def test_rff_kernel_and_row_norms():
     """Eq. 2 approximates exp(-||x-y||^2/(2 sigma^2)), and rows have squared norm close to one."""
     rff_dim = 20000
-    from cnrx.rff import RFFMap
+    from gnrx.rff import RFFMap
     m = RFFMap(4, rff_dim)
     x = torch.randn(400, 4)
     m.initialize(x, seed=3)

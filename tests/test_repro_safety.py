@@ -197,7 +197,8 @@ def test_every_evaluation_knows_the_jobs_it_reads():
     assert P["ssn_eval"] == {f"ssn_N{n}_r{r}" for n in ("0", "246") for r in "123"}
     assert P["cfar_mvtec"] == {"mvtec_a", "mvtec_b"} | {f"effad_mvtec_s{s}" for s in "01234"}
     assert P["draem_metrics"] == {"draem_carpet"} and P["mvtec_zero_metrics"] == {"zero_mvtec"}
-    assert P["fig_maps"] == {"maps"} and P["trim_rgb"] == {"refine_on_N0"}
+    assert P["fig_maps"] == {"maps"}
+    assert P["trim_rgb"] == {"refine_on_N0", "refine_off_N53", "refine_off_N246", "mvtec_a", "mvtec_b"}
     assert len(P["appendix"]) > 200
     for j in J:                                           # training, data and timing read nothing of another job
         if j.stage in ("data", "gnrx", "ablations", "hsi", "cost"):

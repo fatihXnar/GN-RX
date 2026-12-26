@@ -1,4 +1,4 @@
-"""Untested candidates of 30 Nov: --sa-krx (krx_allowed), --sa-self, --pseudo (apply_pseudo, make_pseudo.py)."""
+"""Untested candidates of 30 Nov: --sa-krx (krx_allowed), --sa-self, --pseudo (apply_pseudo)."""
 from __future__ import annotations
 
 import json

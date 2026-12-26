@@ -25,7 +25,7 @@ import torch
 import torch.nn.functional as F
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from cnrx.evaluate import auprc  # noqa: E402
+from gnrx.evaluate import auprc  # noqa: E402
 
 W_IN, H_IN = 512, 1408
 

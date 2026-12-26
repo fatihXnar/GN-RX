@@ -32,10 +32,10 @@ import numpy as np
 import torch
 from scipy import ndimage
 
-from cnrx.data.textures import gaussian_blur, load_set
-from cnrx.evaluate import auprc, auroc
-from cnrx.weights import load_model
-import train_cnrx as TC
+from gnrx.data.textures import gaussian_blur, load_set
+from gnrx.evaluate import auprc, auroc
+from gnrx.weights import load_model
+import train_gnrx_base as TC
 import train_zero_baselines as Z
 
 CATS = ["carpet", "grid", "leather", "tile", "wood"]
@@ -103,10 +103,10 @@ def maps_for(label, runs, cat, seed, sets, dev):
         Xtr, _, _ = load_set(folder, "Train", standardize=False)
         Xte, _, _ = load_set(folder, "Test", standardize=False)
         return Z.patchcore(Xtr, Xte, seed, dev, PRETRAINED[0], batch=16)[0].float(), stored(runs, part, cat, seed, name)
-    if part == "gnrx":                           # GN-RX: train_gnrx.py weights (cnrx.weights.weight_path)
+    if part == "gnrx":                           # GN-RX: train_gnrx.py weights (gnrx.weights.weight_path)
         import train_gnrx as TG
         import train_packed as TP
-        from cnrx.weights import weight_path
+        from gnrx.weights import weight_path
         p = base(runs, part) / cat / f"results_s{seed}.json"
         found = [k for k in (json.loads(p.read_text()) if p.exists() else {}) if k.startswith(name)]
         if not found:

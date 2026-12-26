@@ -1,8 +1,8 @@
 """Figure of the data (paper Fig. on the data sets): synthetic sources and test crops, and KolektorSDD2 images.
 
 Row 1: a central 64 x 64 window (--detail, the size of the test crops) of one test source image of each material, at native resolution.
-Row 2: one 64 x 64 test crop of each material, regenerated exactly as in the test sets (cnrx/data/textures.py,
-       make_split with the defaults of scripts/make_texture_sets.py). The anomaly kinds cycle over the materials
+Row 2: one 64 x 64 test crop of each material, regenerated exactly as in the test sets (gnrx/data/textures.py,
+       make_split). The anomaly kinds cycle over the materials
        (foreign, size, color, line, smooth, none); for each material the test crop with the largest anomaly
        whose pixels are all of its kind is shown (the first crop without anomaly for "none").
 Row 3: six KolektorSDD2 training images (--ksdd2-ids), turned to landscape: one without a defect and five
@@ -26,7 +26,7 @@ from pathlib import Path
 
 import numpy as np
 
-from cnrx.data.textures import KINDS, MATERIALS, list_sources, load_source, make_split
+from gnrx.data.textures import KINDS, MATERIALS, list_sources, load_source, make_split
 
 CYCLE = ("foreign", "size", "color", "line", "smooth", "none")
 

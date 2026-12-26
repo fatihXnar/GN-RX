@@ -36,7 +36,7 @@ External code and data (paths relative to the Code folder; override with the opt
   --bozic-small-repo    the same with every channel count x 0.0375 (size-matched; scripts/ssn_shim is not needed)
   --ssn-repo            SuperSimpleNet (its code), its venv python: --ssn-python (anomalib replaced by scripts/ssn_shim)
 
-Memory: on 8 and 12 GB the training images stay in CPU memory (CNRX_POOL_CPU=1, as the paper's 12 GB runs), and GN-RX
+Memory: on 8 and 12 GB the training images stay in CPU memory (GNRX_POOL_CPU=1, as the paper's 12 GB runs), and GN-RX
 on KolektorSDD (180 models; 504 x 1288 images) does not fit even one model at a time (measured on the RTX 3080 Ti), so
 those profiles skip it and the evaluations that need it (ens_ksdd_*, stats_ksdd): run it on a 32 GB or larger GPU,
 e.g. --profile 32gb --only ksdd "ksdd_fold*" "ens_ksdd_*". Of the 510 competitor models and fits, SuperSimpleNet's
@@ -76,7 +76,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 PROFILES = {
     #        GN-RX models per pack: KolektorSDD2, KolektorSDD, MVTec AD; SuperSimpleNet micro-batch x accumulation
-    # pool_cpu: CNRX_POOL_CPU=1 (training images in CPU memory, as the paper's 12 GB runs); ksdd: GN-RX on KolektorSDD
+    # pool_cpu: GNRX_POOL_CPU=1 (training images in CPU memory, as the paper's 12 GB runs); ksdd: GN-RX on KolektorSDD
     # (its 504 x 1288 images do not fit 12 GB even one model at a time; the paper trained them on the 32 GB machine)
     "8gb":  {"pack_k2": 1, "pack_k": 1, "pack_mv": 1, "ssn_batch": 4, "ssn_accum": 8, "pool_cpu": True, "ksdd": False, "gpu": "8 GB GPU"},
     "12gb": {"pack_k2": 2, "pack_k": 1, "pack_mv": 2, "ssn_batch": 8, "ssn_accum": 4, "pool_cpu": True, "ksdd": False, "gpu": "RTX 3080 Ti 12 GB"},
@@ -144,7 +144,7 @@ def jobs(a) -> list[Job]:
     def add(stage, name, cmd, minutes, kind, note="", cwd="", env=None):
         env = dict(env or {})
         if P["pool_cpu"] and kind in ("gnrx", "infer"):
-            env["CNRX_POOL_CPU"] = "1"
+            env["GNRX_POOL_CPU"] = "1"
         J.append(Job(stage, name, [str(c) for c in cmd], minutes, kind, note, cwd, env))
 
     # ---- data (README "Reproducing the paper"); first everything that needs the internet
@@ -324,7 +324,10 @@ def jobs(a) -> list[Job]:
                 "--pack", "1", "--sets", f"{S}/real", "--materials", "KSDD2", "--seeds", "0", "1", "2", "--seg-split", n,
                 "--out", f"{R}/screens/w16/seg{n}", "--workers", "1"], 3 * 8.5, "gnrx", "")
         add("screens", "trim_rgb", py + ["scripts/trim_sweep_rgb.py", "--ksdd2", f"{S}/real/KSDD2", "--ksdd2-train", f"{S}/real/KSDD2/train.pt",
-            "--ksdd2-weights", f"0={R}/ablations/refine_on/seg0/KSDD2/weights/*.pt", "--out", f"{R}/screens/trim_rgb"], 60, "infer", "")
+            "--ksdd2-weights", f"0={R}/ablations/refine_on/seg0/KSDD2/weights/*.pt",
+            *(f"{n}={R}/ablations/refine_off/seg{n}/KSDD2/weights/*.pt" for n in ("53", "246")),
+            "--mvtec-dev", f"{S}/real/MVTec_256_dev", "--mvtec-weights", f"{R}/gnrx/mvtec/{{t}}/weights/*.pt",
+            "--out", f"{R}/screens/trim_rgb"], 60, "infer", "")
 
     # ---- optional (--practical, for an 8 GB GPU): GN-RX only. Seeds 0-2 of the final KolektorSDD2 models with 0, 53 and 246 masks and seed 0 of
     # the MVTec AD textures (the settings and seeds of the final models, so the 12 and 32 GB runs give the comparison
